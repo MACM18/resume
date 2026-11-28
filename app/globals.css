@@ -1732,6 +1732,17 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-proof-traverse-glow{stroke-width:11}
 }
 
+/* Practice chapter: a stair shaped light trail connects the milestones. */
+.cinematic-achievements-art img{filter:saturate(.7) brightness(.68) contrast(1.1)}
+.cinematic-achievements-grading{background:linear-gradient(90deg,rgba(3,5,9,.84),rgba(3,5,9,.58) 49%,rgba(3,5,9,.25) 80%,rgba(3,5,9,.1)),linear-gradient(0deg,rgba(3,5,9,.84),transparent 48%,rgba(3,5,9,.34))}
+.cinematic-achievements-trace{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;mask-image:linear-gradient(180deg,transparent 5%,black 24%,black 86%,transparent 98%)}
+.cinematic-achievements-trace path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cinematic-achievements-trace-glow{stroke:rgba(44,129,244,.34);stroke-width:17;filter:blur(12px)}
+.cinematic-achievements-trace-line{stroke:rgba(140,194,255,.68);stroke-width:1.7;filter:drop-shadow(0 0 9px rgba(62,139,242,.9))}
+.cinematic-achievement-shot-metric{color:#fbfcff;text-shadow:0 10px 65px rgba(0,0,0,.68),0 0 80px rgba(44,129,244,.24)}
+.cinematic-achievement-shot-copy{backdrop-filter:blur(1px)}
+@media(max-width:767px){.cinematic-achievements-trace{inset:0 -20%;width:140%}.cinematic-achievements-trace-glow{stroke-width:12}.cinematic-achievements-grading{background:linear-gradient(90deg,rgba(3,5,9,.88),rgba(3,5,9,.68) 58%,rgba(3,5,9,.24)),linear-gradient(0deg,rgba(3,5,9,.92),transparent 56%,rgba(3,5,9,.26))}}
+
 /* Skills play as one pinned sequence, with each discipline entering as a new shot. */
 .cinematic-capabilities{position:relative;min-height:0;margin:0;padding:0;background:#05080d;color:#f7f9fc;scroll-margin-top:0}
 .cinematic-capabilities-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#05080d}

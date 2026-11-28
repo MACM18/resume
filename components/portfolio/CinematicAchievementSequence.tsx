@@ -77,6 +77,8 @@ export function CinematicAchievementSequence({ achievements }: { achievements: A
   const artworkScale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.02, 1.05] : [1.03, 1.2]);
   const artworkX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vw", "-1vw"] : ["2vw", "-4vw"]);
   const artworkY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1vh", "-1vh"] : ["5vh", "-6vh"]);
+  const traceLength = useTransform(scrollYProgress, [0.04, 0.94], [0, 1]);
+  const traceOpacity = useTransform(scrollYProgress, [0, 0.12, 0.84, 1], [0, 0.78, 0.62, 0]);
 
   if (items.length === 0) return null;
 
@@ -94,6 +96,10 @@ export function CinematicAchievementSequence({ achievements }: { achievements: A
           <Image src="/images/cinematic-practice-v2.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
         </motion.div>
         <div className="cinematic-achievements-grading" aria-hidden="true" />
+        <motion.svg className="cinematic-achievements-trace" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" style={{ opacity: traceOpacity }}>
+          <motion.path className="cinematic-achievements-trace-glow" d="M-60 1010 C220 1000 310 820 495 824 S710 928 850 760 S975 530 1135 540 S1332 752 1470 598 S1660 276 1980 156" style={{ pathLength: traceLength }} />
+          <motion.path className="cinematic-achievements-trace-line" d="M-60 1010 C220 1000 310 820 495 824 S710 928 850 760 S975 530 1135 540 S1332 752 1470 598 S1660 276 1980 156" style={{ pathLength: traceLength }} />
+        </motion.svg>
         <div className="cinematic-achievements-topline">
           <p><span>03</span> / The practice</p>
           <p><motion.span>{current}</motion.span> / {String(items.length).padStart(2, "0")}</p>
