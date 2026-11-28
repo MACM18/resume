@@ -2382,6 +2382,11 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-site-footer-brand,.cinematic-site-footer-top,.cinematic-site-footer-top svg{transition:none}
 }
 
+.ui-skeleton{position:relative;isolation:isolate;overflow:hidden;border:1px solid hsl(var(--foreground)/.045);background:hsl(var(--muted)/.72);animation:none}
+.ui-skeleton::after{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 24%,hsl(var(--foreground)/.09) 48%,transparent 72%);content:"";transform:translateX(-100%);animation:ui-skeleton-shimmer 1.9s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
+@keyframes ui-skeleton-shimmer{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.ui-skeleton::after{animation:none;transform:none;opacity:.35}}
+
 /* Give display type more breathing room throughout every public portfolio route. */
 .cinematic-opening-title,
 .cinematic-reel-title-link h3,
