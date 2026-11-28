@@ -27,11 +27,13 @@ function CinematicProjectScene({
     target: sceneRef,
     offset: ["start 95%", "end 5%"],
   });
-  const progress = reducedMotion ? verticalProgress : scrollYProgress;
+  // A one-project reel has no horizontal travel; animate that sole scene as it
+  // crosses the viewport instead of tying it to a progress value that never moves.
+  const progress = reducedMotion || count === 1 ? verticalProgress : scrollYProgress;
   const image = projectImageUrl(project.image);
   const reverse = index % 2 === 1;
   const sceneProgress = useTransform(progress, (value) => {
-    if (reducedMotion) return Math.max(0, Math.min(1, value));
+    if (reducedMotion || count === 1) return Math.max(0, Math.min(1, value));
     return scrollSceneActivity(value, index, count);
   });
   const contentY = useTransform(sceneProgress, [0, 0.62, 1], reducedMotion ? ["1rem", "0.35rem", "0px"] : ["16vh", "2vh", "0vh"]);
@@ -56,6 +58,17 @@ function CinematicProjectScene({
   );
   const indexOpacity = useTransform(sceneProgress, [0, 0.45, 1], [0.12, 0.62, 1]);
   const indexY = useTransform(sceneProgress, [0, 1], reducedMotion ? ["0.4rem", "0rem"] : ["2rem", "0rem"]);
+  const metaY = useTransform(sceneProgress, [0, 1], reducedMotion ? ["0.5rem", "0rem"] : ["3vh", "0vh"]);
+  const metaOpacity = useTransform(sceneProgress, [0, 0.32, 1], reducedMotion ? [0.35, 0.82, 1] : [0, 0.8, 1]);
+  const titleReveal = useTransform(
+    sceneProgress,
+    [0, 0.56, 0.84, 1],
+    reverse
+      ? ["inset(0 0 0 100%)", "inset(0 0 0 18%)", "inset(0 0 0 0)", "inset(0 0 0 0)"]
+      : ["inset(0 100% 0 0)", "inset(0 18% 0 0)", "inset(0 0 0 0)", "inset(0 0 0 0)"],
+  );
+  const detailY = useTransform(sceneProgress, [0.18, 0.76, 1], reducedMotion ? ["0.6rem", "0rem", "0rem"] : ["5vh", "0vh", "0vh"]);
+  const detailOpacity = useTransform(sceneProgress, [0.22, 0.64, 1], reducedMotion ? [0.25, 0.9, 1] : [0, 0.78, 1]);
 
   return (
     <article ref={sceneRef} className={`cinematic-reel-scene${image ? " cinematic-reel-scene--with-image" : " cinematic-reel-scene--no-image"}${reverse ? " cinematic-reel-scene--reverse" : ""}`}>
@@ -73,17 +86,19 @@ function CinematicProjectScene({
       )}
       <div className="cinematic-reel-shade" />
       <motion.div className="cinematic-reel-content" style={{ opacity: contentOpacity, y: contentY, x: contentX, scale: contentScale }}>
-        <div className="cinematic-reel-meta">
+        <motion.div className="cinematic-reel-meta" style={{ opacity: metaOpacity, y: metaY }}>
           <span>{String(index + 1).padStart(2, "0")}</span>
           <span>{project.featured ? "Featured work" : "Selected project"}</span>
           {project.tech[0] && <span>{project.tech[0]}</span>}
-        </div>
-        <Link href={`/projects/${project.id}`} className="cinematic-reel-title-link">
-          <h3>{project.title}</h3>
-          <ArrowUpRight aria-hidden="true" />
-        </Link>
-        <p className="cinematic-reel-description">{project.description}</p>
-        <div className="cinematic-reel-bottom">
+        </motion.div>
+        <motion.div className="cinematic-reel-title-reveal" style={{ clipPath: titleReveal }}>
+          <Link href={`/projects/${project.id}`} className="cinematic-reel-title-link">
+            <h3>{project.title}</h3>
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </motion.div>
+        <motion.p className="cinematic-reel-description" style={{ opacity: detailOpacity, y: detailY }}>{project.description}</motion.p>
+        <motion.div className="cinematic-reel-bottom" style={{ opacity: detailOpacity, y: detailY }}>
           <div className="cinematic-reel-tags" aria-label="Technologies">
             {project.tech.slice(0, 5).map((tech) => <span key={tech}>{tech}</span>)}
           </div>
@@ -96,7 +111,7 @@ function CinematicProjectScene({
               </a>
             )}
           </div>
-        </div>
+        </motion.div>
       </motion.div>
       {!image && (
         <motion.aside className="cinematic-reel-brief" style={{ opacity: contentOpacity, y: contentY, x: contentX }} aria-label={`Details for ${project.title}`}>
@@ -139,7 +154,7 @@ export function CinematicProjectSequence({ projects, chapterNumber = "03" }: { p
       data-chapter="work"
       ref={ref}
       className={`cinematic-reel${reducedMotion ? " cinematic-reel--reduced" : ""}`}
-      style={{ height: `${Math.max(2, projects.length) * 100}svh` }}
+      style={{ height: `${Math.max(1, projects.length) * 100}svh` }}
       aria-label="Selected projects"
     >
       <div className="cinematic-reel-stage">
