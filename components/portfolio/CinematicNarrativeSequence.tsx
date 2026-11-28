@@ -130,7 +130,7 @@ function CinematicNarrativeScene({
     >
       <div className="cinematic-narrative-stage">
         <motion.div className="cinematic-narrative-art" aria-hidden="true" style={{ scale: artScale, x: artX, y: artY }}>
-          <Image src="/images/cinematic-about-v1.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
+          <Image src="/images/cinematic-scroll-atmosphere-v1.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
         </motion.div>
         <div className="cinematic-narrative-grade" aria-hidden="true" />
         <motion.div className="cinematic-narrative-light" aria-hidden="true" style={{ x: lightX, opacity: lightOpacity }} />

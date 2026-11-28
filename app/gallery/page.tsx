@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import type { Metadata } from "next";
 import { getProfileDataServer } from "@/lib/profile.server";
 import {
   listGalleryImagesForUser,
@@ -12,6 +13,10 @@ import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFr
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Visual archive",
+  robots: { index: false, follow: false },
+};
 
 type GalleryPageProps = {
   searchParams?: Promise<{ album?: string } | undefined>;

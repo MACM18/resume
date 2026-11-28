@@ -33,7 +33,9 @@ function CinematicProjectShot({
   const reduceMotion = useReducedMotion();
   const image = projectImageUrl(project.image);
   const active = useTransform(progress, (value) => count === 1 ? Math.max(0, Math.min(1, value)) : scrollSceneActivity(value, index, count));
-  const opacity = useTransform(active, [0, 0.22, 0.82, 1], reduceMotion ? [0.08, 1, 1, 0.08] : [0, 1, 1, 0]);
+  // scrollSceneActivity is strongest in the middle of a shot (value 1), then
+  // fades back to 0 as it hands off. Keep the shot visible at that peak.
+  const opacity = useTransform(active, [0, 0.2, 1], reduceMotion ? [0.22, 1, 1] : [0, 1, 1]);
   const scale = useTransform(active, [0, 0.45, 1], reduceMotion ? [0.99, 1, 0.99] : [0.94, 1, 1.035]);
   const y = useTransform(active, [0, 0.42, 1], reduceMotion ? ["1rem", "0rem", "-0.5rem"] : ["7vh", "0vh", "-5vh"]);
   const artX = useTransform(active, [0, 0.62, 1], reduceMotion ? ["2vw", "0vw", "-1vw"] : [index % 2 ? "10vw" : "-10vw", "0vw", index % 2 ? "-4vw" : "4vw"]);
@@ -42,11 +44,11 @@ function CinematicProjectShot({
     ? ["inset(0 0 0 75%)", "inset(0 0 0 12%)", "inset(0)", "inset(0)"]
     : ["inset(0 75% 0 0)", "inset(0 12% 0 0)", "inset(0)", "inset(0)"]);
   const copyX = useTransform(active, [0, 0.45, 1], reduceMotion ? ["1rem", "0rem", "0rem"] : [index % 2 ? "-9vw" : "9vw", "0vw", index % 2 ? "2vw" : "-2vw"]);
-  const copyOpacity = useTransform(active, [0, 0.24, 0.74, 1], reduceMotion ? [0.35, 1, 1, 0.35] : [0, 1, 1, 0]);
+  const copyOpacity = useTransform(active, [0, 0.24, 1], reduceMotion ? [0.5, 1, 1] : [0, 1, 1]);
   const titleReveal = useTransform(active, [0.12, 0.58, 0.82, 1], [index % 2 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)", "inset(0)", "inset(0)", "inset(0)"]);
   const shutter = useTransform(active, [0.14, 0.64, 0.84, 1], [1, 0, 0, 0]);
   const traceProgress = useTransform(active, [0.08, 0.9], [0, 1]);
-  const traceOpacity = useTransform(active, [0, 0.18, 0.8, 1], [0, 0.88, 0.6, 0]);
+  const traceOpacity = useTransform(active, [0, 0.18, 1], [0, 0.88, 0.58]);
 
   return (
     <motion.article className={`cinematic-project-film-shot${!image ? " cinematic-project-film-shot--no-image" : ""}`} style={{ opacity, scale, y }} aria-label={`${String(index + 1).padStart(2, "0")} ${project.title}`}>

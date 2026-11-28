@@ -6,11 +6,10 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
 const routes = [
-  ["/", "Opening"],
-  ["/projects", "Selected work"],
-  ["/about", "The story"],
-  ["/resume", "Experience"],
-  ["/gallery", "Visual archive"],
+  ["/", "Home"],
+  ["/projects", "Projects"],
+  ["/about", "About"],
+  ["/resume", "Resume"],
   ["/contact", "Contact"],
 ] as const;
 
@@ -26,7 +25,7 @@ export function CinematicRouteIndex() {
     <div className="cinematic-route-index" onKeyDown={(event) => { if (event.key === "Escape" && open) { setOpen(false); triggerRef.current?.focus(); } }}>
       <button ref={triggerRef} type="button" className="cinematic-route-index-trigger" aria-expanded={open} aria-controls="cinematic-route-index-menu" onClick={() => setOpen((value) => !value)}>
         <span className="cinematic-route-index-brand">MACM <i>—</i> PORTFOLIO</span>
-        <span className="cinematic-route-index-current">{current?.[1] || "Scene index"}</span>
+        <span className="cinematic-route-index-current">{current?.[1] || "Menu"}</span>
         <span className={`cinematic-route-index-caret${open ? " is-open" : ""}`} aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
       <motion.nav
