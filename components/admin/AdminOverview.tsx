@@ -13,6 +13,7 @@ import {
   FiUser as UserRound,
 } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getCurrentUserProfile } from "@/lib/profile";
 import { getProjectsForCurrentUser } from "@/lib/projects";
 import { getResumesForCurrentUser } from "@/lib/resumes";
@@ -32,7 +33,30 @@ export function AdminOverview({ onNavigate }: { onNavigate: (section: string) =>
   const galleryQuery = useQuery({ queryKey: ["galleryImages"], queryFn: getGalleryImages });
 
   const isLoading = [profileQuery, projectsQuery, workQuery, resumesQuery, galleryQuery].some((query) => query.isLoading);
-  if (isLoading) return <div className='space-y-8'><AdminSectionHeader eyebrow='Workspace overview' title='Your portfolio at a glance' description='Loading your content and publication status.' /><div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>{[1, 2, 3, 4].map((item) => <div key={item} className='h-28 animate-pulse border-t border-foreground/10 bg-foreground/[0.03]' />)}</div></div>;
+  if (isLoading) return <div className='space-y-8' aria-busy='true' aria-label='Loading workspace overview'>
+    <p className='sr-only' role='status'>Loading your portfolio overview</p>
+    <div className='flex flex-wrap items-end justify-between gap-5'>
+      <div className='space-y-3'><Skeleton className='h-3 w-32' /><Skeleton className='h-10 w-64 max-w-[75vw]' /><Skeleton className='h-4 w-80 max-w-[82vw]' /></div>
+      <Skeleton className='h-10 w-32 rounded-md' />
+    </div>
+    <div className='grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4'>
+      {["projects", "experience", "resumes", "gallery"].map((item) => <div key={item} className='space-y-3 border-t border-foreground/15 pt-4'>
+        <div className='flex items-center justify-between'><Skeleton className='h-3 w-24' /><Skeleton className='h-4 w-4 rounded-sm' /></div>
+        <Skeleton className='h-9 w-16' /><Skeleton className='h-3 w-28' />
+      </div>)}
+    </div>
+    <div className='grid gap-8 lg:grid-cols-[1.1fr_0.9fr]'>
+      <div className='space-y-7 border border-foreground/10 bg-foreground/[0.02] p-6 md:p-8'>
+        <div className='flex items-start justify-between gap-4'><div className='space-y-3'><Skeleton className='h-3 w-32' /><Skeleton className='h-7 w-52' /></div><Skeleton className='h-7 w-28 rounded-full' /></div>
+        <Skeleton className='h-2 w-full rounded-full' />
+        <div className='grid gap-4 sm:grid-cols-2'>{["identity", "tagline", "contact", "work"].map((item) => <div key={item} className='flex items-center gap-3 border-t border-foreground/10 pt-3'><Skeleton className='h-4 w-4 rounded-full' /><Skeleton className='h-4 w-28' /></div>)}</div>
+      </div>
+      <div className='space-y-5 border border-foreground/10 bg-foreground/[0.02] p-6 md:p-8'>
+        <Skeleton className='h-3 w-32' /><Skeleton className='h-7 w-40' />
+        <div className='divide-y divide-foreground/10'>{["profile", "home", "project", "resume"].map((item) => <div key={item} className='flex items-center justify-between gap-4 py-4'><div className='space-y-2'><Skeleton className='h-4 w-36' /><Skeleton className='h-3 w-44 max-w-[55vw]' /></div><Skeleton className='h-4 w-4 rounded-sm' /></div>)}</div>
+      </div>
+    </div>
+  </div>;
   const failedQuery = [profileQuery, projectsQuery, workQuery, resumesQuery, galleryQuery].find((query) => query.isError);
   if (failedQuery) return <div className='space-y-8'><AdminSectionHeader eyebrow='Workspace overview' title='Your portfolio at a glance' description='The overview could not load all workspace data.' /><AdminErrorState onRetry={() => { void Promise.all([profileQuery.refetch(), projectsQuery.refetch(), workQuery.refetch(), resumesQuery.refetch(), galleryQuery.refetch()]); }} label='Some workspace data could not be loaded.' /></div>;
 

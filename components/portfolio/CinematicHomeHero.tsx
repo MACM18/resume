@@ -71,7 +71,7 @@ export function CinematicHomeHero({
         <motion.div className="cinematic-opening-horizon" aria-hidden="true" style={{ scaleX: horizonLine }} />
         <CinematicOpeningFrame progress={scrollYProgress} className="cinematic-opening-frame">
           <div className="cinematic-opening-topline">
-            <span><b>MACM</b> <i aria-hidden="true">/</i> Independent digital practice <i aria-hidden="true">/</i> Sri Lanka</span>
+            <span><b>MACM</b> <i aria-hidden="true">/</i> <span className="cinematic-opening-context">Independent digital practice <i aria-hidden="true">/</i> Sri Lanka</span></span>
             {data.availability_status?.show && <span className="cinematic-availability">{data.availability_status.message}</span>}
           </div>
           <div className="cinematic-opening-copy">

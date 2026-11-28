@@ -39,7 +39,7 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
         className="cinematic-page-progress"
         style={{ scaleY: scrollYProgress }}
       />
-      <nav className="cinematic-chapter-rail" aria-label="Portfolio chapters">
+      <nav className="cinematic-chapter-rail" data-active-chapter={active} aria-label="Portfolio chapters">
         <motion.svg className="cinematic-chapter-thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
           <path className="cinematic-chapter-thread-track" d="M50 0 C50 70 85 70 85 145 S15 220 15 290 S82 365 82 435 S20 510 20 580 S80 655 80 725 S35 800 35 870 S50 930 50 1000" />
           <motion.path className="cinematic-chapter-thread-draw" d="M50 0 C50 70 85 70 85 145 S15 220 15 290 S82 365 82 435 S20 510 20 580 S80 655 80 725 S35 800 35 870 S50 930 50 1000" style={{ pathLength: scrollYProgress }} />
