@@ -1723,19 +1723,45 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-narrative-beats article>p{font-size:clamp(1.05rem,4.8vw,1.35rem);line-height:1.55}
   .cinematic-narrative-footer span:last-child{display:none}
 }
-.cinematic-studio-invite{background:#06080d;color:#f7f9fc}
-.cinematic-studio-invite-art{inset:-14% -8%;z-index:-2;opacity:.66}
-.cinematic-studio-invite-art .cinematic-artwork-image{object-position:center 55%;filter:saturate(.7) brightness(.52)}
-.cinematic-studio-invite-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.94),rgba(3,5,9,.7) 52%,rgba(3,5,9,.27)),linear-gradient(0deg,rgba(3,5,9,.86),transparent 62%);pointer-events:none}
-.cinematic-studio-invite-copy h2{max-width:9ch;margin:1.2rem 0 0;color:#f8faff;font-size:clamp(4.5rem,11vw,11rem);font-weight:500;line-height:.78;letter-spacing:-.105em}
-.cinematic-studio-invite-copy>p:not(.cinematic-overline){max-width:34rem;margin:1.7rem 0 0;color:rgba(242,246,251,.69);font-size:clamp(1rem,1.45vw,1.3rem);line-height:1.7}
-.cinematic-studio-invite-copy>a{display:inline-flex;align-items:center;gap:.65rem;margin-top:1.8rem;color:#f5f8fc;font-size:.7rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase}
-.cinematic-studio-invite-copy>a:hover{color:#9bcaff}
+.cinematic-studio-invite{position:relative;margin:0;padding:0;background:#06080d;color:#f7f9fc;scroll-margin-top:0}
+.cinematic-studio-invite-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#06080d}
+.cinematic-studio-invite-art{position:absolute;z-index:-2;inset:-16% -8%;overflow:hidden;pointer-events:none;will-change:transform}
+.cinematic-studio-invite-art img{object-fit:cover;object-position:center 53%;filter:saturate(.85) brightness(.76) contrast(1.08)}
+.cinematic-studio-invite-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.93),rgba(3,5,9,.79) 36%,rgba(3,5,9,.36) 72%,rgba(3,5,9,.18)),linear-gradient(0deg,rgba(3,5,9,.79),transparent 58%),radial-gradient(ellipse at 81% 40%,rgba(236,164,94,.12),transparent 39%);pointer-events:none}
+.cinematic-studio-invite-light{position:absolute;z-index:1;top:-35%;bottom:-35%;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(79,167,237,.05) 30%,rgba(225,241,255,.34) 52%,rgba(245,177,111,.12) 71%,transparent);filter:blur(15px);mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity}
+.cinematic-studio-invite-topline,.cinematic-studio-invite-footer{position:absolute;z-index:5;right:clamp(1.4rem,7vw,8rem);left:clamp(1.4rem,7vw,8rem);display:flex;align-items:center;justify-content:space-between;color:rgba(244,247,251,.57);font-size:.64rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
+.cinematic-studio-invite-topline{top:clamp(1.4rem,4vh,3rem)}
+.cinematic-studio-invite-topline p,.cinematic-studio-invite-footer span{display:flex;align-items:center;gap:.8rem;margin:0}
+.cinematic-studio-invite-topline p span,.cinematic-studio-invite-footer i{color:#e6b37d;font-style:normal}
+.cinematic-studio-invite-topline>span{color:rgba(244,247,251,.42)}
+.cinematic-studio-invite-copy{position:absolute;z-index:3;top:24%;left:clamp(1.4rem,8vw,9rem);width:min(74vw,1050px)}
+.cinematic-studio-invite-copy>.cinematic-overline{color:rgba(244,247,251,.62)}
+.cinematic-studio-invite-copy>.cinematic-overline span{color:#e6b37d}
+.cinematic-studio-invite-copy h2{max-width:10ch;margin:1.25rem 0 0;color:#f8faff;font-size:clamp(4.5rem,10vw,10.5rem);font-weight:500;line-height:.79;letter-spacing:-.105em;text-wrap:balance}
+.cinematic-studio-invite-copy h2>span{display:block;width:fit-content;max-width:100%;overflow:hidden}
+.cinematic-studio-invite-description{max-width:34rem;margin:1.6rem 0 0;color:rgba(242,246,251,.72);font-size:clamp(1rem,1.45vw,1.3rem);line-height:1.7}
+.cinematic-studio-invite-action{display:flex;align-items:center;gap:1.4rem;margin-top:1.8rem}
+.cinematic-studio-invite-action a{display:inline-flex;align-items:center;gap:.75rem;padding-bottom:.55rem;border-bottom:1px solid rgba(230,179,125,.7);color:#fff;font-size:.72rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;transition:gap .3s,color .3s}
+.cinematic-studio-invite-action a:hover{gap:1.05rem;color:#f2c38d}
+.cinematic-studio-invite-action>span{color:rgba(244,247,251,.42);font-size:.56rem;letter-spacing:.13em;text-transform:uppercase}
+.cinematic-studio-invite-action>span i{padding:0 .25rem;color:#e6b37d;font-style:normal}
+.cinematic-studio-invite-footer{bottom:clamp(1.2rem,4vh,3rem)}
+.cinematic-studio-invite-footer span:last-child{color:rgba(244,247,251,.48);font-size:.58rem}
+.cinematic-studio-invite-footer b{display:inline-grid;width:1.65rem;height:1.65rem;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;color:#e6b37d;font-size:.85rem}
+.cinematic-studio-invite-progress{position:absolute;z-index:7;right:clamp(1.4rem,7vw,8rem);bottom:0;left:clamp(1.4rem,7vw,8rem);height:1px;background:rgba(255,255,255,.2)}
+.cinematic-studio-invite-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#d89759,#e2d3c0);transform-origin:left}
 @media(max-width:767px){
-  .cinematic-studio-invite{min-height:70svh;padding:5rem 1.35rem}
-  .cinematic-studio-invite-art{inset:-8% -36%;opacity:.75}
-  .cinematic-studio-invite-copy h2{font-size:clamp(4rem,17vw,6.5rem)}
-  .cinematic-studio-invite-copy>p:not(.cinematic-overline){font-size:1rem}
+  .cinematic-studio-invite-art{inset:-8% -38%;opacity:.94}
+  .cinematic-studio-invite-art img{object-position:72% center}
+  .cinematic-studio-invite-shade{background:linear-gradient(90deg,rgba(3,5,9,.88),rgba(3,5,9,.52)),linear-gradient(0deg,rgba(3,5,9,.9),transparent 68%)}
+  .cinematic-studio-invite-light{width:65%;filter:blur(18px)}
+  .cinematic-studio-invite-topline,.cinematic-studio-invite-footer{right:1.25rem;left:1.25rem;font-size:.51rem;letter-spacing:.12em}
+  .cinematic-studio-invite-topline>span,.cinematic-studio-invite-footer span:last-child{display:none}
+  .cinematic-studio-invite-copy{top:27%;right:1.25rem;left:1.25rem;width:auto}
+  .cinematic-studio-invite-copy h2{font-size:clamp(4rem,16vw,6.5rem)}
+  .cinematic-studio-invite-description{font-size:1rem}
+  .cinematic-studio-invite-action{align-items:flex-start;flex-direction:column;gap:.85rem}
+  .cinematic-studio-invite-progress{right:1.25rem;left:1.25rem}
 }
 
 /* The gallery becomes a scroll-led exhibition instead of a static photo grid. */
