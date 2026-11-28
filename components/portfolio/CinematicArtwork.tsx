@@ -7,13 +7,13 @@ import { useRef } from "react";
 type ArtworkVariant = "hero" | "opening" | "work" | "story" | "skills" | "contact" | "atmosphere";
 
 const artwork = {
-  hero: "/images/cinematic-hero-scene.webp",
+  hero: "/images/cinematic-hero-v2.webp",
   opening: "/images/cinematic-opening.webp",
-  work: "/images/cinematic-work.webp",
-  story: "/images/cinematic-story.webp",
+  work: "/images/cinematic-work-v2.webp",
+  story: "/images/cinematic-story-v2.webp",
   skills: "/images/cinematic-skills.webp",
-  contact: "/images/cinematic-contact.webp",
-  atmosphere: "/images/cinematic-work.webp",
+  contact: "/images/cinematic-contact-v2.webp",
+  atmosphere: "/images/cinematic-work-v2.webp",
 } satisfies Record<ArtworkVariant, string>;
 
 /** Decorative, scroll-scrubbed depth. Its motion naturally reverses with scroll. */

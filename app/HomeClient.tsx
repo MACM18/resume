@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuCircleCheck as CheckCircle2, LuSparkles as Sparkles } from "react-icons/lu";
+import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuCircleCheck as CheckCircle2 } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SaveContactButton } from "@/components/SaveContactButton";
@@ -187,33 +187,33 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
   if (data.technicalExpertise.length === 0) return null;
 
   return (
-    <section id='skills' data-chapter='skills' className='cinematic-section cinematic-skills mx-auto max-w-7xl scroll-mt-28 px-6'>
+    <section id='skills' data-chapter='skills' className='cinematic-section cinematic-skills scroll-mt-28'>
       <CinematicArtwork variant='skills' className='cinematic-artwork--story cinematic-skills-art' />
+      <div className='cinematic-skills-frame'>
       <Reveal>
         <SectionIntro
           eyebrow='Capabilities'
-          title='A practical mix of strategy, design, and engineering.'
-          description='The tools change from project to project. The focus stays on making the outcome clearer, more useful, and easier to grow.'
+          title='The craft behind the screen.'
+          description='A connected set of skills, brought together to make useful things feel effortless.'
         />
       </Reveal>
-      <div className='grid gap-x-8 gap-y-10 border-t border-foreground/10 pt-8 sm:grid-cols-2 lg:grid-cols-4'>
+      <div className='cinematic-skill-sequence'>
         {data.technicalExpertise.map((category, index) => (
-          <Reveal key={category.name} delay={index * 0.05}>
-            <div className='border-l border-primary/40 pl-5'>
-              <div className='mb-4 flex items-center gap-2 text-primary'>
-                <Sparkles size={15} />
-                <h3 className='text-sm font-semibold uppercase tracking-[0.16em]'>{category.name}</h3>
+          <Reveal key={category.name} delay={index * 0.05} className='cinematic-skill-reveal'>
+            <article className='cinematic-skill-category'>
+              <div className='cinematic-skill-category-title'>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <h3>{category.name}</h3>
               </div>
-              <div className='flex flex-wrap gap-x-3 gap-y-2'>
-                {category.skills.map((skill) => (
-                  <span key={skill} className='text-sm text-foreground/60'>
-                    {skill}
-                  </span>
+              <div className='cinematic-skill-words'>
+                {category.skills.map((skill, skillIndex) => (
+                  <span key={skill} style={{ '--skill-index': skillIndex } as React.CSSProperties}>{skill}</span>
                 ))}
               </div>
-            </div>
+            </article>
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -221,20 +221,23 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
 
 function AboutTeaser({ data }: { data: HomeData }) {
   return (
-    <section id='story' data-chapter='story' className='cinematic-interlude relative isolate mx-auto flex min-h-screen max-w-[1800px] scroll-mt-28 items-center px-6 py-24 md:px-16'>
+    <section id='story' data-chapter='story' className='cinematic-interlude relative isolate flex min-h-screen scroll-mt-28 items-center'>
       <CinematicArtwork variant='story' className='cinematic-interlude-art' />
       <div aria-hidden='true' className='cinematic-interlude-shade' />
+      <Reveal className='cinematic-interlude-frame-reveal'>
       <div className='cinematic-interlude-frame'>
-        <p className='cinematic-overline'><span>04</span> A little context</p>
+        <p className='cinematic-overline'><span>04</span> The person behind the work</p>
         <div className='cinematic-interlude-grid'>
-          <h2>Good work starts with understanding the problem.</h2>
+          <h2>First, understand what matters.</h2>
           <div className='cinematic-interlude-copy'>
             <p>{data.about_card_description || data.about_subtitle || "I care about the details that make a digital experience feel simple, confident, and genuinely useful."}</p>
             <Link href='/about'>How I got here <ArrowUpRight size={18} /></Link>
           </div>
         </div>
+        <ChapterArt variant='story' className='cinematic-interlude-trace' />
         <span className='cinematic-interlude-index'>04 <i>/</i> 06</span>
       </div>
+      </Reveal>
     </section>
   );
 }
@@ -273,11 +276,12 @@ function AchievementsRow({ data }: { data: HomeData }) {
 
 function HomeCTA({ data }: { data: HomeData }) {
   return (
-    <section id='contact' data-chapter='contact' className='cinematic-section story-contact mx-auto max-w-7xl scroll-mt-28 px-6 pb-24'>
+    <section id='contact' data-chapter='contact' className='cinematic-section story-contact scroll-mt-28'>
+      <CinematicArtwork variant='contact' className='cinematic-artwork--contact story-contact-art' />
+      <div aria-hidden='true' className='story-contact-shade' />
       <Reveal>
         <div className='story-contact-card'>
           <div className='story-contact-copy'>
-            <CinematicArtwork variant='contact' className='cinematic-artwork--contact' />
             <ChapterArt variant='contact' className='contact-svg-scene' />
             <p className='story-kicker'><span>06</span> / Start a conversation</p>
             <h2>{data.callToAction.title || "Have a project in mind?"}</h2>
@@ -353,7 +357,7 @@ export default function HomeClient({
           socialLinks={homePageData.socialLinks}
           hostname={hostname}
         />
-        <div id='main-content' className='relative z-10 space-y-14 py-12 md:space-y-20 md:py-16'>
+        <div id='main-content' className='relative z-10'>
           <HomeProofStrip
             data={homePageData}
             currentWork={initialWork}

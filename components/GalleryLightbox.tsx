@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import { X, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
+import { LuChevronLeft as ChevronLeft, LuChevronRight as ChevronRight, LuPause as Pause, LuPlay as Play, LuX as X } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 interface GalleryImage {
   id: string;
@@ -25,6 +27,14 @@ export function GalleryLightbox({
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isAutoplay, setIsAutoplay] = useState(false);
+  const tileRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: tileRef,
+    offset: ["start 96%", "end 18%"],
+  });
+  const tileY = useTransform(scrollYProgress, [0, 1], reduceMotion ? ["1rem", "0rem"] : ["5rem", "0rem"]);
+  const tileOpacity = useTransform(scrollYProgress, [0, 0.3, 1], reduceMotion ? [0.55, 1, 1] : [0.08, 1, 1]);
 
   const currentImage = images[currentIndex];
 
@@ -67,9 +77,20 @@ export function GalleryLightbox({
 
   if (!isOpen) {
     return (
-      <div
-        className='relative w-full h-64 rounded-lg overflow-hidden cursor-pointer group'
+      <motion.div
+        ref={tileRef}
+        style={{ y: tileY, opacity: tileOpacity }}
+        className={`cinematic-gallery-tile cinematic-gallery-tile--${initialIndex % 5} group`}
         onClick={() => setIsOpen(true)}
+        role='button'
+        tabIndex={0}
+        aria-label={`Open ${albumName} photo ${initialIndex + 1}`}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setIsOpen(true);
+          }
+        }}
       >
         <Image
           src={currentImage.url}
@@ -96,7 +117,7 @@ export function GalleryLightbox({
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     );
   }
 

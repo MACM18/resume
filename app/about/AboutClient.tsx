@@ -98,36 +98,35 @@ function StorySection({ data }: { data: AboutPageData }) {
   const story = data.story.filter((paragraph) => paragraph.trim());
 
   return (
-    <section className='cinematic-about-story mx-auto max-w-7xl px-6'>
+    <section className='cinematic-about-story relative isolate overflow-hidden'>
       <CinematicArtwork variant='story' className='cinematic-artwork--story cinematic-about-story-art' />
-      <AboutReveal>
+      <div aria-hidden='true' className='cinematic-about-scene-shade' />
+      <div className='cinematic-about-story-frame'>
+      <AboutReveal className='cinematic-about-story-heading'>
         <AboutSectionIntro
           eyebrow='The story'
-          title='The thinking behind the work.'
-          description='A little context on the path, principles, and curiosity that shape each project.'
+          title='The path that shaped the work.'
+          description='A few moments and ideas that guide how I build.'
         />
       </AboutReveal>
 
       {story.length > 0 ? (
-        <div className='grid gap-10 border-t border-foreground/10 pt-8 md:grid-cols-2 md:gap-16'>
+        <div className='cinematic-about-story-lines'>
           {story.map((paragraph, index) => (
-            <AboutReveal key={`${paragraph.slice(0, 24)}-${index}`} delay={index * 0.06}>
-              <div className='flex gap-5'>
-                <span className='pt-1 text-sm font-medium text-primary'>0{index + 1}</span>
-                <p className={`text-lg leading-8 text-foreground/70 ${index === 0 ? 'md:text-xl md:leading-9' : ''}`}>
-                  {paragraph}
-                </p>
-              </div>
+            <AboutReveal key={`${paragraph.slice(0, 24)}-${index}`} className='cinematic-about-story-line' delay={index * 0.06}>
+              <span>0{index + 1}</span>
+              <p>{paragraph}</p>
             </AboutReveal>
           ))}
         </div>
       ) : (
-        <div className='border-t border-foreground/10 pt-8'>
-          <p className='max-w-2xl text-lg leading-8 text-foreground/60'>
+        <div className='cinematic-about-story-empty'>
+          <p>
             More of the story is coming soon. In the meantime, explore the selected work and capabilities below.
           </p>
         </div>
       )}
+      </div>
     </section>
   );
 }
@@ -136,39 +135,41 @@ function SkillsSection({ data }: { data: AboutPageData }) {
   if (data.skills.length === 0) return null;
 
   return (
-    <section className='cinematic-about-skills mx-auto max-w-7xl px-6'>
+    <section className='cinematic-about-skills relative isolate overflow-hidden'>
       <CinematicArtwork variant='skills' className='cinematic-artwork--story cinematic-about-skills-art' />
-      <AboutReveal>
+      <div aria-hidden='true' className='cinematic-about-skills-shade' />
+      <div className='cinematic-about-skills-frame'>
+      <AboutReveal className='cinematic-about-skills-heading'>
         <AboutSectionIntro
           eyebrow='Ways of working'
-          title='A flexible toolkit for meaningful digital products.'
-          description='Capabilities are grouped by the kind of value they bring to a project, not just by the tools involved.'
+          title='A toolkit, in motion.'
+          description='Different disciplines meet in the work: curiosity, craft, and a clear sense of what people need.'
         />
       </AboutReveal>
 
-      <div className='grid gap-x-8 gap-y-10 border-t border-foreground/10 pt-8 sm:grid-cols-2 lg:grid-cols-3'>
+      <div className='cinematic-about-skill-sequence'>
         {data.skills.map((skillGroup, index) => {
           const IconComponent = skillGroup.icon ? getDynamicIcon(skillGroup.icon) : null;
           const Icon = IconComponent || Code;
 
           return (
-            <AboutReveal key={`${skillGroup.category}-${index}`} delay={index * 0.05}>
-              <div className='border-l border-primary/40 pl-5'>
-                <div className='mb-5 flex items-center gap-3'>
-                  <Icon className='h-5 w-5 text-primary' aria-hidden='true' />
-                  <h3 className='text-lg font-semibold'>{skillGroup.category}</h3>
+            <AboutReveal className='cinematic-about-skill-reveal' key={`${skillGroup.category}-${index}`} delay={index * 0.05}>
+              <article className='cinematic-about-skill-group'>
+                <div className='cinematic-about-skill-title'>
+                  <span>0{index + 1}</span>
+                  <Icon aria-hidden='true' />
+                  <h3>{skillGroup.category}</h3>
                 </div>
-                <div className='flex flex-wrap gap-x-3 gap-y-2'>
+                <div className='cinematic-about-skill-words'>
                   {skillGroup.items.map((skill) => (
-                    <span key={skill} className='text-sm text-foreground/60'>
-                      {skill}
-                    </span>
+                    <span key={skill}>{skill}</span>
                   ))}
                 </div>
-              </div>
+              </article>
             </AboutReveal>
           );
         })}
+      </div>
       </div>
     </section>
   );
@@ -186,7 +187,7 @@ function ContactSection({
   const hasContactNumbers = Boolean(profile.contact_numbers?.length);
 
   return (
-    <section className='cinematic-about-contact mx-auto max-w-7xl px-6 pb-20'>
+    <section className='cinematic-about-contact'>
       <AboutReveal>
         <div className='cinematic-about-contact-card relative isolate overflow-hidden rounded-[2rem] border border-primary/20 p-8 md:p-12 lg:p-16'>
           <CinematicArtwork variant='contact' className='cinematic-artwork--contact' />
@@ -253,9 +254,9 @@ const AboutClient = ({
 
   return (
     <ErrorBoundary>
-      <main className='portfolio-page relative overflow-hidden pb-8'>
+      <main className='portfolio-page relative overflow-hidden'>
         <AboutHero profile={profileData} data={aboutPageData} contactEmail={contactEmail} />
-        <div className='cinematic-about-content space-y-16 py-12 md:space-y-24 md:py-16'>
+        <div className='cinematic-about-content'>
           <StorySection data={aboutPageData} />
           <SkillsSection data={aboutPageData} />
           <ContactSection profile={profileData} data={aboutPageData} contactEmail={contactEmail} />

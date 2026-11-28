@@ -32,7 +32,7 @@ export default function ClientGallerySection({
           </div>
 
           {/* Image grid with lightbox */}
-          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6'>
+          <div className='cinematic-gallery-masonry'>
             {imgs.map((img, idx) => (
               <GalleryLightbox
                 key={img.id}

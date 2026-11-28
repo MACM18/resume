@@ -45,7 +45,7 @@ export default function ResumeClient({ initialProfile, initialResume, initialPro
 
   return <ErrorBoundary><main className='portfolio-page min-h-screen pb-24'>
     <section className='cinematic-resume-opening relative isolate flex min-h-[100svh] items-end overflow-hidden'>
-      <CinematicArtwork variant='hero' className='cinematic-resume-art' />
+      <CinematicArtwork variant='story' className='cinematic-resume-art' />
       <div aria-hidden='true' className='cinematic-resume-shade' />
       <div className='cinematic-resume-opening-copy'>
         <p className='cinematic-overline'><span>01</span> Resume / {fullName}</p>
