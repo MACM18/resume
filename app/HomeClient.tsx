@@ -4,17 +4,15 @@ import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight } fr
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SaveContactButton } from "@/components/SaveContactButton";
-import { ChapterArt } from "@/components/portfolio/ChapterArt";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
-import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicAchievementSequence } from "@/components/portfolio/CinematicAchievementSequence";
 import { CinematicStoryScene } from "@/components/portfolio/CinematicStoryScene";
 import { CinematicSkillsSequence } from "@/components/portfolio/CinematicSkillsSequence";
+import { CinematicContactScene } from "@/components/portfolio/CinematicContactScene";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { CinematicProofSequence } from "@/components/portfolio/CinematicProofSequence";
-import { ContactForm } from "@/components/ContactForm";
 import { generateStructuredData, serializeJsonLd } from "@/lib/seo";
 import { getDynamicIcon } from "@/lib/icons";
 import type { HomePageData, Profile, Project, WorkExperience } from "@/types/portfolio";
@@ -26,22 +24,6 @@ type HomeData = HomePageData & {
   experience_card_description?: string;
   availability_status?: { show: boolean; message: string };
 };
-
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <ScrollStoryFrame className={`story-reveal ${className}`} delay={delay}>
-      {children}
-    </ScrollStoryFrame>
-  );
-}
 
 function HomeHero({
   profile,
@@ -144,31 +126,6 @@ function SelectedWork({ projects }: { projects: Project[] }) {
   return <CinematicProjectSequence projects={projects} chapterNumber="04" />;
 }
 
-function HomeCTA({ data }: { data: HomeData }) {
-  return (
-    <section id='contact' data-chapter='contact' className='cinematic-section story-contact scroll-mt-28'>
-      <CinematicArtwork variant='contact' className='cinematic-artwork--contact story-contact-art' />
-      <div aria-hidden='true' className='story-contact-shade' />
-      <Reveal>
-        <div className='story-contact-card'>
-          <div className='story-contact-copy'>
-            <ChapterArt variant='contact' className='contact-svg-scene' />
-            <p className='story-kicker'><span>07</span> / Start a conversation</p>
-            <h2>{data.callToAction.title || "Have a project in mind?"}</h2>
-            <p className='story-contact-description'>{data.callToAction.description || "Tell me what you are working on and where you want to take it."}</p>
-            <div className='story-contact-aside'>
-              <span className='story-contact-orbit' aria-hidden='true'><span /><span /><span /></span>
-              <p>Good work starts with a clear problem.<br />Tell me what you want to make possible.</p>
-            </div>
-            {data.callToAction.email && <a className='story-email-link' href={`mailto:${data.callToAction.email}`}>{data.callToAction.email}<ArrowUpRight size={15} /></a>}
-          </div>
-          <div className='story-contact-form-wrap'><ContactForm compact /></div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
 export default function HomeClient({
   initialProfile,
   initialProjects,
@@ -237,7 +194,7 @@ export default function HomeClient({
           <SelectedWork projects={selectedProjects} />
           <CinematicStoryScene description={homePageData.about_card_description || homePageData.about_subtitle || ""} />
           <CinematicSkillsSequence expertise={homePageData.technicalExpertise} />
-          <HomeCTA data={homePageData} />
+          <CinematicContactScene data={homePageData.callToAction} />
         </div>
         <footer className='border-t border-foreground/10 px-6 py-5'>
           <div className='mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-xs text-foreground/55'>

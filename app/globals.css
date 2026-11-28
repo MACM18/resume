@@ -1679,6 +1679,50 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-capabilities-spine{right:.5rem;height:30vh}
   .cinematic-capabilities-footer span:last-child{display:none}
 }
+
+/* The last chapter settles the moving story into a direct, usable contact form. */
+.cinematic-contact-scene{position:relative;min-height:0;margin:0;padding:0;background:#07090d;color:#f7f9fc;scroll-margin-top:0}
+.cinematic-contact-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#07090d}
+.cinematic-contact-art{position:absolute;z-index:-2;inset:-14% -7%;overflow:hidden;pointer-events:none;will-change:transform}
+.cinematic-contact-art img{object-fit:cover;object-position:center 56%;filter:saturate(.78) brightness(.72) contrast(1.05)}
+.cinematic-contact-grade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.89),rgba(3,5,9,.76) 48%,rgba(3,5,9,.42)),linear-gradient(0deg,rgba(3,5,9,.82),transparent 58%),radial-gradient(ellipse at 84% 40%,rgba(38,111,177,.13),transparent 39%);pointer-events:none}
+.cinematic-contact-thread{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;opacity:.66;pointer-events:none}
+.cinematic-contact-thread-base,.cinematic-contact-thread-progress{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cinematic-contact-thread-base{stroke:rgba(145,197,255,.1);stroke-width:3}
+.cinematic-contact-thread-progress{stroke:#1681ff;stroke-width:2.5;filter:drop-shadow(0 0 7px rgba(22,129,255,.76))}
+.cinematic-contact-topline,.cinematic-contact-footer{position:absolute;z-index:5;right:clamp(1.4rem,7vw,8rem);left:clamp(1.4rem,7vw,8rem);display:flex;align-items:center;justify-content:space-between;color:rgba(244,247,251,.58);font-size:.64rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
+.cinematic-contact-topline{top:clamp(1.4rem,4vh,3rem)}
+.cinematic-contact-topline p,.cinematic-contact-footer span{display:flex;align-items:center;gap:.8rem;margin:0}
+.cinematic-contact-topline p span,.cinematic-contact-footer i{color:#8bc3ff;font-style:normal}
+.cinematic-contact-content{position:absolute;z-index:3;inset:15% clamp(1.4rem,8vw,9rem) 11%;display:grid;grid-template-columns:minmax(0,1fr) minmax(25rem,.9fr);align-items:center;gap:clamp(3rem,8vw,9rem)}
+.cinematic-contact-copy{max-width:43rem}
+.cinematic-contact-kicker{margin:0 0 1rem;color:#8bc3ff;font-size:.64rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
+.cinematic-contact-copy h2{max-width:9ch;margin:0;color:#f8faff;font-size:clamp(4rem,8.5vw,9rem);font-weight:500;line-height:.82;letter-spacing:-.105em;text-wrap:balance}
+.cinematic-contact-description{max-width:32rem;margin:1.3rem 0 0;color:rgba(242,246,251,.68);font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.7}
+.cinematic-contact-email{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.7rem;color:#f5f8fc;font-size:.72rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.cinematic-contact-email:hover{color:#a5d0ff}
+.cinematic-contact-form-wrap{padding:clamp(1.1rem,2vw,2rem);border:1px solid rgba(227,239,255,.22);border-radius:1.25rem;background:rgba(4,7,12,.72);box-shadow:0 25px 90px rgba(0,0,0,.32);backdrop-filter:blur(18px)}
+.cinematic-contact-footer{bottom:clamp(1.2rem,4vh,3rem)}
+.cinematic-contact-footer span:last-child{color:rgba(244,247,251,.48);font-size:.58rem}
+.cinematic-contact-footer b{display:inline-grid;width:1.65rem;height:1.65rem;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;color:#9acaff;font-size:.85rem}
+.cinematic-contact-progress{position:absolute;z-index:7;right:clamp(1.4rem,7vw,8rem);bottom:0;left:clamp(1.4rem,7vw,8rem);height:1px;background:rgba(255,255,255,.2)}
+.cinematic-contact-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#4a9bff,#d0e6ff);transform-origin:left}
+@media(max-width:767px){
+  .cinematic-contact-scene{height:auto!important}
+  .cinematic-contact-stage{position:relative;top:auto;height:auto;min-height:100svh;overflow:hidden;padding:0 0 1.4rem}
+  .cinematic-contact-art{inset:0 -36%;opacity:.82}
+  .cinematic-contact-art img{object-position:68% center}
+  .cinematic-contact-grade{background:linear-gradient(90deg,rgba(3,5,9,.8),rgba(3,5,9,.48)),linear-gradient(0deg,rgba(3,5,9,.9),transparent 68%)}
+  .cinematic-contact-thread{opacity:.3}
+  .cinematic-contact-topline,.cinematic-contact-footer{position:relative;top:auto;right:auto;bottom:auto;left:auto;margin:0 1.25rem;padding-top:1.4rem;font-size:.51rem;letter-spacing:.12em}
+  .cinematic-contact-topline>span,.cinematic-contact-footer span:last-child{display:none}
+  .cinematic-contact-content{position:relative;inset:auto;grid-template-columns:1fr;gap:2rem;padding:clamp(4rem,16vh,8rem) 1.25rem 2.5rem}
+  .cinematic-contact-copy h2{font-size:clamp(3.8rem,16vw,6rem)}
+  .cinematic-contact-description{font-size:1rem}
+  .cinematic-contact-form-wrap{padding:1.1rem;border-radius:.9rem}
+  .cinematic-contact-footer{padding-top:.5rem}
+  .cinematic-contact-progress{right:1.25rem;left:1.25rem}
+}
 @media(max-width:767px){
   .cinematic-case-details-art,.cinematic-case-toolset-art{inset:-8% -20%;opacity:.52}
   .cinematic-opening-motion{will-change:auto}
