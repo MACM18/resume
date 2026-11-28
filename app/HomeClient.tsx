@@ -213,32 +213,32 @@ function AchievementsRow({ data }: { data: HomeData }) {
   if (data.achievements.length === 0) return null;
 
   return (
-    <section id='experience' className='cinematic-achievements mx-auto max-w-7xl scroll-mt-28 px-6'>
-      <Reveal>
-        <div className='border-y border-foreground/10 py-8'>
-          <div className='mb-7 flex items-center gap-3'>
-            <p className='text-xs font-semibold uppercase tracking-[0.24em] text-primary'>
-              Proof points
-            </p>
-            <div className='h-px flex-1 bg-foreground/10' />
-          </div>
-          <div className='grid gap-6 md:grid-cols-3'>
-            {data.achievements.slice(0, 3).map((achievement, index) => (
-              <Reveal key={achievement.title} className='cinematic-achievement-reveal' delay={index * 0.07}>
-              <div className='flex gap-4'>
-                <p className='min-w-16 text-2xl font-semibold tracking-tight text-primary'>
-                  {achievement.metric}
-                </p>
-                <div>
-                  <h3 className='font-medium text-foreground/80'>{achievement.title}</h3>
-                  <p className='mt-1 text-sm leading-6 text-foreground/50'>{achievement.description}</p>
+    <section id='experience' className='cinematic-achievements relative isolate overflow-hidden'>
+      <span aria-hidden='true' className='cinematic-achievements-watermark'>02</span>
+      <div className='cinematic-achievements-frame'>
+        <Reveal className='cinematic-achievements-heading-reveal'>
+          <header className='cinematic-achievements-heading'>
+            <p className='cinematic-overline'><span>02</span> / In practice</p>
+            <h2>Work that<br />moves things forward.</h2>
+            <p>Selected moments where the craft met a real need.</p>
+          </header>
+        </Reveal>
+        <div className='cinematic-achievements-sequence'>
+          {data.achievements.slice(0, 3).map((achievement, index) => (
+            <Reveal key={achievement.title} className='cinematic-achievement-reveal' delay={index * 0.07}>
+              <article className='cinematic-achievement-entry'>
+                <span className='cinematic-achievement-index'>{String(index + 1).padStart(2, '0')}</span>
+                <p className='cinematic-achievement-metric'>{achievement.metric}</p>
+                <div className='cinematic-achievement-copy'>
+                  <h3>{achievement.title}</h3>
+                  <p>{achievement.description}</p>
                 </div>
-              </div>
-              </Reveal>
-            ))}
-          </div>
+                <span className='cinematic-achievement-marker' aria-hidden='true'><span /></span>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
