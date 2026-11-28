@@ -10,18 +10,18 @@ export function CinematicStoryScene({ description }: { description: string }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const imageScale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.03, 1.08] : [1.04, 1.3]);
-  const imageX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vw", "-1vw"] : ["3vw", "-6vw"]);
-  const imageY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1vh", "-1vh"] : ["8vh", "-9vh"]);
-  const conceptOpacity = useTransform(scrollYProgress, [0, 0.4, 0.76, 1], [1, 1, 0.12, 0]);
-  const cityOpacity = useTransform(scrollYProgress, [0.12, 0.42, 0.74, 1], [0, 0.38, 1, 1]);
-  const cityReveal = useTransform(
+  const imageScale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.02, 1.07] : [1.12, 1.3]);
+  const imageX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vw", "-1vw"] : ["5vw", "-5vw"]);
+  const imageY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vh", "-1vh"] : ["7vh", "-8vh"]);
+  const imageReveal = useTransform(
     scrollYProgress,
-    [0.08, 0.46, 0.76, 1],
+    reducedMotion ? [0, 0.2, 1] : [0, 0.38, 0.78, 1],
     reducedMotion
-      ? ["inset(0 0 0 18%)", "inset(0 0 0 0)", "inset(0 0 0 0)", "inset(0 0 0 0)"]
-      : ["inset(0 100% 0 0)", "inset(0 40% 0 0)", "inset(0 0 0 0)", "inset(0 0 0 0)"],
+      ? ["inset(0 12% 0 0)", "inset(0 0 0 0)", "inset(0 0 0 0)"]
+      : ["inset(0 0 0 100%)", "inset(0 0 0 0)", "inset(0 0 0 0)", "inset(0 0 0 0)"],
   );
+  const sweepX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["-15vw", "15vw"] : ["-72vw", "72vw"]);
+  const sweepOpacity = useTransform(scrollYProgress, [0, 0.2, 0.72, 1], reducedMotion ? [0, 0.12, 0.08, 0] : [0, 0.9, 0.25, 0]);
   const headlineX = useTransform(scrollYProgress, [0, 0.26, 0.74, 1], reducedMotion ? ["1rem", "0rem", "0rem", "-1rem"] : ["-10vw", "0vw", "0vw", "-7vw"]);
   const headlineY = useTransform(scrollYProgress, [0, 0.26, 0.74, 1], reducedMotion ? ["1rem", "0rem", "0rem", "-1rem"] : ["12vh", "0vh", "0vh", "-10vh"]);
   const headlineOpacity = useTransform(scrollYProgress, [0, 0.24, 0.72, 1], reducedMotion ? [0.62, 1, 1, 0.65] : [0, 1, 1, 0]);
@@ -51,17 +51,15 @@ export function CinematicStoryScene({ description }: { description: string }) {
       id="story"
       data-chapter="story"
       className="cinematic-story-scene"
-      style={{ height: "180svh" }}
+      style={{ height: reducedMotion ? "150svh" : "220svh" }}
       aria-label="The person behind the work"
     >
       <div className="cinematic-story-stage">
-        <motion.div className="cinematic-story-art" aria-hidden="true" style={{ scale: imageScale, x: imageX, y: imageY, opacity: conceptOpacity }}>
-          <Image src="/images/cinematic-story-v2.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
-        </motion.div>
-        <motion.div className="cinematic-story-art cinematic-story-art--city" aria-hidden="true" style={{ scale: imageScale, x: imageX, y: imageY, opacity: cityOpacity, clipPath: cityReveal }}>
-          <Image src="/images/cinematic-story-v3.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
+        <motion.div className="cinematic-story-art" aria-hidden="true" style={{ scale: imageScale, x: imageX, y: imageY, clipPath: imageReveal }}>
+          <Image src="/images/cinematic-story-v4.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
         </motion.div>
         <div className="cinematic-story-grade" aria-hidden="true" />
+        <motion.div className="cinematic-story-sweep" aria-hidden="true" style={{ x: sweepX, opacity: sweepOpacity }} />
         <div className="cinematic-story-topline">
           <p><span>05</span> / The person behind the work</p>
           <span>Colombo <i>·</i> Worldwide</span>
