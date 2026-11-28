@@ -46,6 +46,11 @@ function CinematicProjectScene({
   const imageTone = useTransform(sceneProgress, [0, 1], reducedMotion ? ["brightness(.72)", "brightness(1)"] : ["brightness(.52)", "brightness(1)"]);
   const sweepX = useTransform(sceneProgress, [0, 1], reducedMotion ? ["-12vw", "12vw"] : ["-72vw", "72vw"]);
   const sweepOpacity = useTransform(sceneProgress, [0, 0.2, 0.8, 1], reducedMotion ? [0, 0.12, 0.12, 0] : [0, 0.7, 0.2, 0]);
+  const shutterScale = useTransform(
+    sceneProgress,
+    [0, 0.68, 0.94, 1],
+    reducedMotion ? [0.14, 0.02, 0, 0] : [1, 0.22, 0, 0],
+  );
   const imageOpacity = useTransform(sceneProgress, [0, 0.58, 1], reducedMotion ? [0.5, 0.86, 1] : [0.06, 0.7, 1]);
   const imageReveal = useTransform(
     sceneProgress,
@@ -127,6 +132,7 @@ function CinematicProjectScene({
           <span className="cinematic-reel-brief-foot">{project.key_features?.length ? "Selected capabilities" : "Built with"}</span>
         </motion.aside>
       )}
+      <motion.div className={`cinematic-reel-shutter${reverse ? " cinematic-reel-shutter--reverse" : ""}`} aria-hidden="true" style={{ scaleX: shutterScale }} />
       <motion.span className="cinematic-reel-scene-index" aria-hidden="true" style={{ opacity: indexOpacity, y: indexY }}>{String(index + 1).padStart(2, "0")}</motion.span>
     </article>
   );
