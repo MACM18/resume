@@ -11,6 +11,7 @@ import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFr
 import { CinematicNarrativeSequence } from "@/components/portfolio/CinematicNarrativeSequence";
 import { CinematicSkillsSequence } from "@/components/portfolio/CinematicSkillsSequence";
 import { CinematicContactScene } from "@/components/portfolio/CinematicContactScene";
+import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 
 function AboutHero({
   profile,
@@ -22,7 +23,7 @@ function AboutHero({
   contactEmail: string;
 }) {
   return (
-    <section className='cinematic-about-opening relative isolate flex min-h-[100svh] items-end overflow-hidden'>
+    <section id='intro' data-chapter='intro' className='cinematic-about-opening relative isolate flex min-h-[100svh] items-end overflow-hidden'>
       {profile.avatar_url ? (
         <div className='cinematic-about-portrait' aria-hidden='true'>
           <Image
@@ -57,7 +58,7 @@ function AboutHero({
 }
 
 function StorySection({ data }: { data: AboutPageData }) {
-  return <CinematicNarrativeSequence paragraphs={data.story} chapter="02" eyebrow="The story" title="The path that shaped the work." />;
+  return <CinematicNarrativeSequence id="story" paragraphs={data.story} chapter="02" eyebrow="The story" title="The path that shaped the work." />;
 }
 
 function SkillsSection({ data }: { data: AboutPageData }) {
@@ -105,6 +106,7 @@ const AboutClient = ({
   return (
     <ErrorBoundary>
       <main className='portfolio-page relative overflow-x-clip'>
+        <CinematicChapterRail chapters={[["intro", "Opening"], ["story", "Story"], ["skills", "Craft"], ["contact", "Contact"]]} />
         <AboutHero profile={profileData} data={aboutPageData} contactEmail={contactEmail} />
         <div className='cinematic-about-content'>
           <StorySection data={aboutPageData} />

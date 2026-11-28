@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const chapters = [
+const homeChapters = [
   ["intro", "Opening"],
   ["proof", "Perspective"],
   ["experience", "Practice"],
@@ -14,8 +14,10 @@ const chapters = [
   ["contact", "Next scene"],
 ] as const;
 
+type Chapter = readonly [string, string];
+
 /** A text-led chapter index for the long-form, scroll-driven homepage. */
-export function CinematicChapterRail() {
+export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: readonly Chapter[] }) {
   const { scrollYProgress } = useScroll();
   const [active, setActive] = useState("intro");
 
@@ -28,7 +30,7 @@ export function CinematicChapterRail() {
     }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.1, 0.3, 0.6] });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [chapters]);
 
   return (
     <>
@@ -38,6 +40,10 @@ export function CinematicChapterRail() {
         style={{ scaleY: scrollYProgress }}
       />
       <nav className="cinematic-chapter-rail" aria-label="Portfolio chapters">
+        <motion.svg className="cinematic-chapter-thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path className="cinematic-chapter-thread-track" d="M50 0 C50 70 85 70 85 145 S15 220 15 290 S82 365 82 435 S20 510 20 580 S80 655 80 725 S35 800 35 870 S50 930 50 1000" />
+          <motion.path className="cinematic-chapter-thread-draw" d="M50 0 C50 70 85 70 85 145 S15 220 15 290 S82 365 82 435 S20 510 20 580 S80 655 80 725 S35 800 35 870 S50 930 50 1000" style={{ pathLength: scrollYProgress }} />
+        </motion.svg>
         {chapters.map(([id, label], index) => (
           <Link key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className="cinematic-chapter-link">
             <span>{String(index + 1).padStart(2, "0")}</span>

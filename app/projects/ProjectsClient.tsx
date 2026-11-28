@@ -7,6 +7,7 @@ import { ProjectsPageSkeleton } from "@/components/ui/loading-skeleton";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
+import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 import type { Project, Profile } from "@/types/portfolio";
 
 export default function ProjectsClient({ initialProfile, initialProjects, hostname: serverHostname }: { initialProfile: Profile; initialProjects: Project[]; hostname: string }) {
@@ -18,7 +19,8 @@ export default function ProjectsClient({ initialProfile, initialProjects, hostna
 
   return (
     <main className="portfolio-page cinematic-projects-page min-h-screen">
-      <section className="cinematic-projects-opening relative isolate flex min-h-[100svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20">
+      <CinematicChapterRail chapters={[["intro", "Opening"], ["work", "Projects"], ["ending", "Next scene"]]} />
+      <section id="intro" data-chapter="intro" className="cinematic-projects-opening relative isolate flex min-h-[100svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20">
         <CinematicArtwork variant="work" className="cinematic-projects-art" />
         <div aria-hidden="true" className="cinematic-projects-shade" />
         <CinematicOpeningFrame className="relative z-10 mx-auto w-full max-w-[1700px]">
@@ -41,7 +43,7 @@ export default function ProjectsClient({ initialProfile, initialProjects, hostna
         </section>
       )}
 
-      <footer className="cinematic-projects-footer">
+      <footer id="ending" data-chapter="ending" className="cinematic-projects-footer">
         <span>End of selected work</span>
         <Link href="/contact">Have a project in mind? <ArrowUpRight size={16} /></Link>
       </footer>

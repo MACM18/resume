@@ -75,11 +75,13 @@ function NarrativeWord({
 
 export function CinematicNarrativeSequence({
   paragraphs,
+  id = "story",
   chapter = "02",
   eyebrow = "The story",
   title = "The path that shaped the work.",
 }: {
   paragraphs: string[];
+  id?: string;
   chapter?: string;
   eyebrow?: string;
   title?: string;
@@ -104,6 +106,8 @@ export function CinematicNarrativeSequence({
   return (
     <section
       ref={ref}
+      id={id}
+      data-chapter={id}
       className="cinematic-narrative"
       style={{ height: `${Math.max(190, items.length * 84)}svh` }}
       aria-label={title}
