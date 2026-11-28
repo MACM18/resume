@@ -188,6 +188,7 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
 
   return (
     <section id='skills' data-chapter='skills' className='cinematic-section cinematic-skills mx-auto max-w-7xl scroll-mt-28 px-6'>
+      <CinematicArtwork variant='skills' className='cinematic-artwork--story cinematic-skills-art' />
       <Reveal>
         <SectionIntro
           eyebrow='Capabilities'
@@ -221,7 +222,7 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
 function AboutTeaser({ data }: { data: HomeData }) {
   return (
     <section id='story' data-chapter='story' className='cinematic-interlude relative isolate mx-auto flex min-h-screen max-w-[1800px] scroll-mt-28 items-center px-6 py-24 md:px-16'>
-      <CinematicArtwork variant='work' className='cinematic-interlude-art' />
+      <CinematicArtwork variant='story' className='cinematic-interlude-art' />
       <div aria-hidden='true' className='cinematic-interlude-shade' />
       <div className='cinematic-interlude-frame'>
         <p className='cinematic-overline'><span>04</span> A little context</p>

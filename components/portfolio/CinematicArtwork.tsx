@@ -4,12 +4,14 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
-type ArtworkVariant = "hero" | "opening" | "work" | "contact" | "atmosphere";
+type ArtworkVariant = "hero" | "opening" | "work" | "story" | "skills" | "contact" | "atmosphere";
 
 const artwork = {
   hero: "/images/cinematic-hero-scene.webp",
   opening: "/images/cinematic-opening.webp",
   work: "/images/cinematic-work.webp",
+  story: "/images/cinematic-story.webp",
+  skills: "/images/cinematic-skills.webp",
   contact: "/images/cinematic-contact.webp",
   atmosphere: "/images/cinematic-work.webp",
 } satisfies Record<ArtworkVariant, string>;

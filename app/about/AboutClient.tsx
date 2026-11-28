@@ -99,6 +99,7 @@ function StorySection({ data }: { data: AboutPageData }) {
 
   return (
     <section className='cinematic-about-story mx-auto max-w-7xl px-6'>
+      <CinematicArtwork variant='story' className='cinematic-artwork--story cinematic-about-story-art' />
       <AboutReveal>
         <AboutSectionIntro
           eyebrow='The story'
@@ -136,6 +137,7 @@ function SkillsSection({ data }: { data: AboutPageData }) {
 
   return (
     <section className='cinematic-about-skills mx-auto max-w-7xl px-6'>
+      <CinematicArtwork variant='skills' className='cinematic-artwork--story cinematic-about-skills-art' />
       <AboutReveal>
         <AboutSectionIntro
           eyebrow='Ways of working'
