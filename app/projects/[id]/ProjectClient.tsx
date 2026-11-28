@@ -11,6 +11,7 @@ import type { Project } from "@/types/portfolio";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { ProjectParallaxImage } from "@/components/portfolio/ProjectParallaxImage";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
+import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 
 function CaseFeature({ feature, index }: { feature: string; index: number }) {
   const ref = useRef<HTMLLIElement>(null);
@@ -50,7 +51,7 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
         {image ? <ProjectParallaxImage src={image} alt={`${project.title} project`} priority sizes='100vw' /> : <CinematicArtwork variant='work' className='cinematic-case-atmosphere' />}
         <div aria-hidden='true' className='cinematic-case-shade' />
         <div className='cinematic-case-nav'><Link href='/projects'><ArrowLeft size={16} /> All projects</Link><span>{project.featured ? 'Featured case study' : 'Project case study'}</span></div>
-        <div className='cinematic-case-opening-copy'>
+        <CinematicOpeningFrame className='cinematic-case-opening-copy'>
           <p className='cinematic-overline'><span>01</span> The brief <span>/ {project.tech[0] || 'Digital product'}</span></p>
           <h1>{project.title}</h1>
           <p className='cinematic-case-deck'>{project.description || 'A considered digital experience built around a clear purpose.'}</p>
@@ -59,7 +60,7 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
             {project.demo_url && <a href={project.demo_url} target='_blank' rel='noopener noreferrer'>Open live <ExternalLink size={15} /></a>}
             {project.github_url && <a href={project.github_url} target='_blank' rel='noopener noreferrer'>Source <Github size={15} /></a>}
           </div>
-        </div>
+        </CinematicOpeningFrame>
         <span className='cinematic-case-number'>01 <i>/</i> Case study</span>
       </section>
 

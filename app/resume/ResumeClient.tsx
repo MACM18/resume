@@ -10,6 +10,7 @@ import { formatDateRange } from "@/lib/utils";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
+import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 
 function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   return <ScrollStoryFrame className={className} delay={delay}>{children}</ScrollStoryFrame>;
@@ -47,7 +48,7 @@ export default function ResumeClient({ initialProfile, initialResume, initialPro
     <section className='cinematic-resume-opening relative isolate flex min-h-[100svh] items-end overflow-hidden'>
       <CinematicArtwork variant='story' className='cinematic-resume-art' />
       <div aria-hidden='true' className='cinematic-resume-shade' />
-      <div className='cinematic-resume-opening-copy'>
+      <CinematicOpeningFrame className='cinematic-resume-opening-copy'>
         <p className='cinematic-overline'><span>01</span> Resume / {fullName}</p>
         <h1>{role}</h1>
         <p>{resume.summary || 'A concise overview of experience, capabilities, and selected work.'}</p>
@@ -55,7 +56,7 @@ export default function ResumeClient({ initialProfile, initialResume, initialPro
           <Link href='/resume/download'><Download size={17} /> Download resume <ArrowUpRight size={16} /></Link>
           {contactEmail && <a href={`mailto:${contactEmail}`}>{contactEmail}</a>}
         </div>
-      </div>
+      </CinematicOpeningFrame>
       <span className='cinematic-resume-chapter'>03 <i>/</i> Experience and practice</span>
     </section>
 

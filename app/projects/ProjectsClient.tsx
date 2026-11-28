@@ -6,6 +6,7 @@ import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ProjectsPageSkeleton } from "@/components/ui/loading-skeleton";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
+import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import type { Project, Profile } from "@/types/portfolio";
 
 export default function ProjectsClient({ initialProfile, initialProjects, hostname: serverHostname }: { initialProfile: Profile; initialProjects: Project[]; hostname: string }) {
@@ -20,14 +21,14 @@ export default function ProjectsClient({ initialProfile, initialProjects, hostna
       <section className="cinematic-projects-opening relative isolate flex min-h-[100svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20">
         <CinematicArtwork variant="work" className="cinematic-projects-art" />
         <div aria-hidden="true" className="cinematic-projects-shade" />
-        <div className="relative z-10 mx-auto w-full max-w-[1700px]">
+        <CinematicOpeningFrame className="relative z-10 mx-auto w-full max-w-[1700px]">
           <p className="cinematic-overline"><span>01</span> Selected work <span>/ {String(projects.length).padStart(2, "0")} chapters</span></p>
           <h1 className="cinematic-projects-title">Ideas, given<br />a working form.</h1>
           <div className="cinematic-projects-bottom">
             <p>A collection of digital products and systems, each shaped around a real problem and a useful outcome.</p>
             {projects.length > 0 && <Link href="#work">Enter the collection <ArrowDownRight size={18} /></Link>}
           </div>
-        </div>
+        </CinematicOpeningFrame>
       </section>
 
       {projects.length > 0 ? (

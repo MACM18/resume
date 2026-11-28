@@ -9,6 +9,7 @@ import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
+import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { ContactForm } from "@/components/ContactForm";
 import { generateStructuredData, serializeJsonLd } from "@/lib/seo";
 import { getDynamicIcon } from "@/lib/icons";
@@ -83,7 +84,7 @@ function HomeHero({
     <section id='intro' data-chapter='intro' className='cinematic-opening relative isolate overflow-hidden'>
       <CinematicArtwork variant='hero' className='cinematic-opening-art' />
       <div aria-hidden='true' className='cinematic-opening-shade' />
-      <div className='cinematic-opening-frame'>
+      <CinematicOpeningFrame className='cinematic-opening-frame'>
         <div className='cinematic-opening-topline'>
           <span>MACM / Independent digital builder</span>
           {data.availability_status?.show && <span className='cinematic-availability'>{data.availability_status.message}</span>}
@@ -112,7 +113,7 @@ function HomeHero({
           <span>Sri Lanka <i aria-hidden='true'>·</i> Available worldwide</span>
           <span className='cinematic-scroll-cue'><span /> Scroll to enter</span>
         </div>
-      </div>
+      </CinematicOpeningFrame>
     </section>
   );
 }
@@ -151,9 +152,10 @@ function HomeProofStrip({
         </div>
 
         {(proof.length > 0 ? proof : fallbackProof).map((item, index) => (
-          <div
+          <Reveal
             key={`${item.title}-${index}`}
-            className='md:border-r md:border-foreground/10 md:px-8 last:border-0'
+            className='cinematic-proof-mark md:border-r md:border-foreground/10 md:px-8 last:border-0'
+            delay={index * 0.06}
           >
             <p className='text-2xl font-semibold tracking-tight text-primary'>
               {item.metric}
@@ -162,7 +164,7 @@ function HomeProofStrip({
             <p className='mt-1 text-xs uppercase tracking-[0.15em] text-foreground/40'>
               {item.subtitle}
             </p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -256,8 +258,9 @@ function AchievementsRow({ data }: { data: HomeData }) {
             <div className='h-px flex-1 bg-foreground/10' />
           </div>
           <div className='grid gap-6 md:grid-cols-3'>
-            {data.achievements.slice(0, 3).map((achievement) => (
-              <div key={achievement.title} className='flex gap-4'>
+            {data.achievements.slice(0, 3).map((achievement, index) => (
+              <Reveal key={achievement.title} className='cinematic-achievement-reveal' delay={index * 0.07}>
+              <div className='flex gap-4'>
                 <p className='min-w-16 text-2xl font-semibold tracking-tight text-primary'>
                   {achievement.metric}
                 </p>
@@ -266,6 +269,7 @@ function AchievementsRow({ data }: { data: HomeData }) {
                   <p className='mt-1 text-sm leading-6 text-foreground/50'>{achievement.description}</p>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

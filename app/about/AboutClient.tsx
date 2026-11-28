@@ -11,6 +11,7 @@ import type { AboutPageData, Profile } from "@/types/portfolio";
 import { getDynamicIcon } from "@/lib/icons";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
+import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 
 function AboutReveal({
   children,
@@ -79,7 +80,7 @@ function AboutHero({
         </div>
       ) : <CinematicArtwork variant='hero' className='cinematic-about-art' />}
       <div aria-hidden='true' className='cinematic-about-shade' />
-      <div className='cinematic-about-opening-copy'>
+      <CinematicOpeningFrame className='cinematic-about-opening-copy'>
         <p className='cinematic-overline'><span>01</span> About the work</p>
         <h1>{data.title}</h1>
         <p className='cinematic-about-deck'>{data.subtitle}</p>
@@ -88,7 +89,7 @@ function AboutHero({
           <Link href='/contact'>Let&apos;s work together <ArrowUpRight size={18} /></Link>
         </div>
         {contactEmail && <a href={`mailto:${contactEmail}`} className='cinematic-about-email'><Mail size={15} />{contactEmail}</a>}
-      </div>
+      </CinematicOpeningFrame>
       <span className='cinematic-about-chapter'>02 <i>/</i> The person behind the work</span>
     </section>
   );

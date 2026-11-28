@@ -1389,6 +1389,9 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-case-toolset-art .cinematic-artwork-image{object-position:center 54%;filter:saturate(.58) brightness(.38)}
 .cinematic-case-toolset-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.94),rgba(3,5,9,.84) 52%,rgba(3,5,9,.44)),linear-gradient(0deg,rgba(3,5,9,.85),transparent 62%);pointer-events:none}
 .cinematic-case-tech{position:relative;z-index:1}
+.cinematic-opening-motion{transform-origin:center bottom;backface-visibility:hidden;will-change:transform,opacity}
+.cinematic-achievement-reveal>div>p:first-child{margin:0;color:#87bbff;font-size:clamp(3.5rem,7vw,7rem);line-height:.88}
 @media(max-width:767px){
   .cinematic-case-details-art,.cinematic-case-toolset-art{inset:-8% -20%;opacity:.52}
+  .cinematic-opening-motion{will-change:auto}
 }
