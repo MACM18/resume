@@ -1373,3 +1373,22 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-skills>.cinematic-skills-frame:last-child>div:nth-child(odd){transform:none}
 .cinematic-about-story>.cinematic-about-story-frame:last-child,.cinematic-about-skills>.cinematic-about-skills-frame:last-child{display:block;gap:0;padding:0;border:0;background:none}
 .cinematic-about-story>.cinematic-about-story-frame:last-child>div,.cinematic-about-skills>.cinematic-about-skills-frame:last-child>div{min-height:0;padding:0;border:0;background:none}
+
+/* Case studies keep their cinematic language through every chapter. */
+.cinematic-case-overview-inner>.scroll-story-frame{transform-origin:left bottom}
+.cinematic-case-details{position:relative;isolation:isolate;overflow:hidden;background:#080a0e}
+.cinematic-case-details-art{inset:-12% -5%;z-index:-2;opacity:.72}
+.cinematic-case-details-art .cinematic-artwork-image{object-position:center 52%;filter:saturate(.68) brightness(.46)}
+.cinematic-case-details-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.94),rgba(3,5,9,.82) 48%,rgba(3,5,9,.52)),linear-gradient(0deg,rgba(3,5,9,.82),transparent 68%);pointer-events:none}
+.cinematic-case-details-heading,.cinematic-case-toolset-heading{position:relative;z-index:1;transform-origin:left bottom}
+.cinematic-case-details li{transform-origin:left center;transform-style:preserve-3d}
+.cinematic-case-details li svg{transition:transform .4s cubic-bezier(.2,.75,.2,1)}
+.cinematic-case-details li:hover svg{transform:translate(5px,-5px)}
+.cinematic-case-toolset{position:relative;isolation:isolate;overflow:hidden;background:#07090d}
+.cinematic-case-toolset-art{inset:-16% -6%;z-index:-2;opacity:.72}
+.cinematic-case-toolset-art .cinematic-artwork-image{object-position:center 54%;filter:saturate(.58) brightness(.38)}
+.cinematic-case-toolset-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.94),rgba(3,5,9,.84) 52%,rgba(3,5,9,.44)),linear-gradient(0deg,rgba(3,5,9,.85),transparent 62%);pointer-events:none}
+.cinematic-case-tech{position:relative;z-index:1}
+@media(max-width:767px){
+  .cinematic-case-details-art,.cinematic-case-toolset-art{inset:-8% -20%;opacity:.52}
+}

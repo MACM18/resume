@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { LuArrowDownRight as ArrowDownRight, LuArrowLeft as ArrowLeft, LuArrowUpRight as ArrowUpRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
 import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
@@ -9,6 +11,29 @@ import type { Project } from "@/types/portfolio";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { ProjectParallaxImage } from "@/components/portfolio/ProjectParallaxImage";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
+
+function CaseFeature({ feature, index }: { feature: string; index: number }) {
+  const ref = useRef<HTMLLIElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 92%", "end 12%"] });
+  const y = useTransform(scrollYProgress, [0, 0.35, 1], reducedMotion ? ["1rem", "0rem", "0rem"] : ["7rem", "0rem", "-2rem"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.32, 1], reducedMotion ? [0.6, 1, 1] : [0.08, 1, 0.72]);
+  const rotateX = useTransform(scrollYProgress, [0, 0.4, 1], reducedMotion ? [0, 0, 0] : [9, 0, -3]);
+
+  return <motion.li ref={ref} style={{ y, opacity, rotateX, transformPerspective: 900 }}>
+    <span>{String(index + 1).padStart(2, '0')}</span><p>{feature}</p><ArrowUpRight aria-hidden='true' />
+  </motion.li>;
+}
+
+function CaseTechnology({ name, index }: { name: string; index: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 94%", "end 18%"] });
+  const x = useTransform(scrollYProgress, [0, 0.45, 1], reducedMotion ? ["1rem", "0rem", "0rem"] : ["5rem", "0rem", "-1rem"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.38, 1], reducedMotion ? [0.6, 1, 1] : [0.12, 1, 0.8]);
+
+  return <motion.span ref={ref} style={{ x, opacity }}><i>{String(index + 1).padStart(2, '0')}</i>{name}</motion.span>;
+}
 
 export default function ProjectClient({ initialProject }: { initialProject: Project | null }) {
   const project = initialProject;
@@ -41,22 +66,28 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
       <section id='overview' className='cinematic-case-overview relative isolate'>
         <CinematicArtwork variant='contact' className='cinematic-case-overview-art' />
         <div className='cinematic-case-overview-inner'>
-          <p className='cinematic-overline'><span>02</span> The thinking</p>
-          <h2>The work behind<br />the outcome.</h2>
+          <ScrollStoryFrame className='cinematic-case-overview-heading'>
+            <p className='cinematic-overline'><span>02</span> The thinking</p>
+            <h2>The work behind<br />the outcome.</h2>
+          </ScrollStoryFrame>
           <ScrollStoryFrame className='cinematic-case-description'><p>{description}</p></ScrollStoryFrame>
         </div>
       </section>
 
       {project.key_features && project.key_features.length > 0 && (
         <section className='cinematic-case-details'>
-          <div className='cinematic-case-details-heading'><p className='cinematic-overline'><span>03</span> The details</p><h2>Made to work<br />in the real world.</h2></div>
-          <ol>{project.key_features.map((feature, index) => <li key={`${feature}-${index}`}><span>{String(index + 1).padStart(2, '0')}</span><p>{feature}</p><ArrowUpRight aria-hidden='true' /></li>)}</ol>
+          <CinematicArtwork variant='work' className='cinematic-case-details-art' />
+          <div aria-hidden='true' className='cinematic-case-details-shade' />
+          <ScrollStoryFrame className='cinematic-case-details-heading'><p className='cinematic-overline'><span>03</span> The details</p><h2>Made to work<br />in the real world.</h2></ScrollStoryFrame>
+          <ol>{project.key_features.map((feature, index) => <CaseFeature key={`${feature}-${index}`} feature={feature} index={index} />)}</ol>
         </section>
       )}
 
       <section className='cinematic-case-toolset'>
-        <div><p className='cinematic-overline'><span>04</span> The materials</p><h2>Tools chosen<br />for the job.</h2></div>
-        <div className='cinematic-case-tech'>{project.tech.length > 0 ? project.tech.map((tech, index) => <span key={tech}><i>{String(index + 1).padStart(2, '0')}</i>{tech}</span>) : <span>Technology details coming soon</span>}</div>
+        <CinematicArtwork variant='story' className='cinematic-case-toolset-art' />
+        <div aria-hidden='true' className='cinematic-case-toolset-shade' />
+        <ScrollStoryFrame className='cinematic-case-toolset-heading'><p className='cinematic-overline'><span>{project.key_features?.length ? '04' : '03'}</span> The materials</p><h2>Tools chosen<br />for the job.</h2></ScrollStoryFrame>
+        <div className='cinematic-case-tech'>{project.tech.length > 0 ? project.tech.map((tech, index) => <CaseTechnology key={tech} name={tech} index={index} />) : <span>Technology details coming soon</span>}</div>
       </section>
 
       <footer className='cinematic-case-footer'><Link href='/projects'><ArrowLeft size={16} /> Back to all work</Link><Link href='/contact'>Start a project <ArrowUpRight size={16} /></Link></footer>
