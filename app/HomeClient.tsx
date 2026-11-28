@@ -1,25 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
+  ArrowDownRight,
   ArrowUpRight,
   CheckCircle2,
-  ExternalLink,
-  Github,
   Sparkles,
 } from "lucide-react";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
-import { Button } from "@/components/ui/button";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SaveContactButton } from "@/components/SaveContactButton";
 import { ChapterArt } from "@/components/portfolio/ChapterArt";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
-import { ProjectParallaxImage } from "@/components/portfolio/ProjectParallaxImage";
+import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
+import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 import { ContactForm } from "@/components/ContactForm";
 import { generateStructuredData, serializeJsonLd } from "@/lib/seo";
 import { getDynamicIcon } from "@/lib/icons";
-import { projectImageUrl } from "@/lib/project-images";
 import type { HomePageData, Profile, Project, WorkExperience } from "@/types/portfolio";
 
 type HomeData = HomePageData & {
@@ -88,146 +85,38 @@ function HomeHero({
     "I help ambitious teams turn complex ideas into clear, useful digital experiences.";
 
   return (
-    <section id='intro' data-chapter='intro' className='story-hero relative isolate overflow-hidden border-b border-foreground/10'>
-      <div
-        aria-hidden='true'
-        className='pointer-events-none absolute inset-0 -z-10 opacity-70'
-      >
-        <div className='absolute left-[8%] top-[18%] h-72 w-72 rounded-full bg-primary/10 blur-[120px]' />
-        <div className='absolute bottom-[8%] right-[4%] h-96 w-96 rounded-full bg-secondary/10 blur-[140px]' />
-        <div className='absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_42%)]' />
-      </div>
-
-      <CinematicArtwork variant='opening' className='cinematic-artwork--hero' />
-      <ChapterArt className='hero-svg-scene' />
-      <div className='mx-auto grid min-h-[min(800px,calc(100svh-2rem))] max-w-7xl items-center gap-12 px-6 pb-16 pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:gap-20 lg:pb-20 lg:pt-32'>
-        <div className='max-w-3xl'>
-          {data.availability_status?.show && (
-            <Reveal>
-              <div className='mb-8 inline-flex items-center gap-2 border-b border-primary/30 pb-2 text-sm font-medium text-foreground/70'>
-                <span className='relative flex h-2.5 w-2.5'>
-                  <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/60' />
-                  <span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-primary' />
-                </span>
-                {data.availability_status.message}
-              </div>
-            </Reveal>
-          )}
-
-          <Reveal delay={0.05}>
-            <p className='mb-5 text-sm font-medium uppercase tracking-[0.24em] text-foreground/45'>
-              Independent digital builder
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <h1 className='max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] text-foreground sm:text-6xl md:text-7xl lg:text-8xl'>
-              {data.name}
-              <span className='mt-5 block max-w-2xl text-2xl font-light leading-tight tracking-[-0.03em] text-foreground/65 sm:text-3xl md:text-4xl'>
-                {data.tagline}
-              </span>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <p className='mt-8 max-w-xl text-lg leading-8 text-foreground/65 md:text-xl'>
-              {intro}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.22}>
-            <div className='mt-10 flex flex-wrap items-center gap-3'>
-              <Button
-                asChild
-                size='lg'
-                className='h-12 rounded-full px-7 text-base shadow-[0_0_30px_hsl(var(--primary)/0.18)]'
-              >
-                <Link href='#contact'>
-                  Start a Project <ArrowUpRight size={18} />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant='outline'
-                size='lg'
-                className='h-12 rounded-full border-foreground/20 bg-transparent px-7 text-base hover:border-primary/50 hover:bg-primary/5'
-              >
-                <Link href='#work'>
-                  View Selected Work <ArrowRight size={18} />
-                </Link>
-              </Button>
-              <SaveContactButton
-                fullName={data.name}
-                email={data.callToAction.email}
-                phone={profile.contact_numbers?.[0]?.number}
-                url={`https://${hostname}`}
-                photo={profile.avatar_url || undefined}
-              />
-            </div>
-          </Reveal>
-
+    <section id='intro' data-chapter='intro' className='cinematic-opening relative isolate overflow-hidden'>
+      <CinematicArtwork variant='hero' className='cinematic-opening-art' />
+      <div aria-hidden='true' className='cinematic-opening-shade' />
+      <div className='cinematic-opening-frame'>
+        <div className='cinematic-opening-topline'>
+          <span>MACM / Independent digital builder</span>
+          {data.availability_status?.show && <span className='cinematic-availability'>{data.availability_status.message}</span>}
+        </div>
+        <div className='cinematic-opening-copy'>
+          <p className='cinematic-overline'><span>01</span> A story in digital craft</p>
+          <h1 className='cinematic-opening-title'>{data.name}</h1>
+          <p className='cinematic-opening-tagline'>{data.tagline}</p>
+          <p className='cinematic-opening-intro'>{intro}</p>
+          <div className='cinematic-opening-actions'>
+            <Link href='#work'>Explore the work <ArrowDownRight size={18} /></Link>
+            <Link href='#contact'>Begin a conversation <ArrowUpRight size={17} /></Link>
+            <SaveContactButton fullName={data.name} email={data.callToAction.email} phone={profile.contact_numbers?.[0]?.number} url={`https://${hostname}`} photo={profile.avatar_url || undefined} />
+          </div>
           {socialLinks.length > 0 && (
-            <Reveal delay={0.28}>
-              <div className='mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-foreground/50'>
-                {socialLinks.slice(0, 4).map((social) => {
-                  const Icon = getDynamicIcon(social.icon);
-                  if (!Icon) return null;
-
-                  return (
-                    <a
-                      key={`${social.platform}-${social.href}`}
-                      href={social.href}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='inline-flex items-center gap-2 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background'
-                    >
-                      <Icon className='h-4 w-4' aria-hidden='true' />
-                      {social.display_label || social.platform}
-                    </a>
-                  );
-                })}
-              </div>
-            </Reveal>
+            <div className='cinematic-opening-socials'>
+              {socialLinks.slice(0, 4).map((social) => {
+                const Icon = getDynamicIcon(social.icon);
+                if (!Icon) return null;
+                return <a key={`${social.platform}-${social.href}`} href={social.href} target='_blank' rel='noopener noreferrer'><Icon aria-hidden='true' /><span>{social.display_label || social.platform}</span></a>;
+              })}
+            </div>
           )}
         </div>
-
-        <Reveal className='relative mx-auto w-full max-w-[460px] lg:ml-auto' delay={0.12}>
-          <div className='relative'>
-            <div className='absolute -inset-4 rounded-[2.25rem] border border-primary/20' />
-            <div className='absolute -bottom-5 -left-5 h-28 w-28 rounded-full border border-primary/30 bg-primary/5 blur-[1px]' />
-            <div className='absolute -right-4 top-10 h-20 w-20 rounded-full border border-secondary/30' />
-            <div className='relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-foreground/15 bg-background/35 shadow-2xl shadow-black/30'>
-              {profile.avatar_url ? (
-                <Image
-                  src={profile.avatar_url}
-                  alt={`${data.name} portrait`}
-                  fill
-                  priority
-                  sizes='(max-width: 1024px) 80vw, 460px'
-                  className='object-cover'
-                  style={{
-                    objectPosition: `${profile.avatar_position?.x ?? 50}% ${profile.avatar_position?.y ?? 50}%`,
-                    transform: `scale(${(profile.avatar_zoom ?? 100) / 100})`,
-                    transformOrigin: `${profile.avatar_position?.x ?? 50}% ${profile.avatar_position?.y ?? 50}%`,
-                  }}
-                />
-              ) : (
-                <div className='flex h-full items-end bg-gradient-to-br from-primary/20 via-background/50 to-secondary/20 p-8'>
-                  <p className='max-w-xs text-3xl font-medium tracking-tight text-foreground/80'>
-                    Thoughtful products. Useful technology.
-                  </p>
-                </div>
-              )}
-              <div className='absolute inset-0 bg-gradient-to-t from-background/65 via-transparent to-transparent' />
-              <div className='absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-sm'>
-                <span className='max-w-[14rem] text-foreground/75'>
-                  Strategy, design, and engineering in one thoughtful process.
-                </span>
-                <span className='text-primary'>01 / STORY</span>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+        <div className='cinematic-opening-foot'>
+          <span>Sri Lanka <i aria-hidden='true'>·</i> Available worldwide</span>
+          <span className='cinematic-scroll-cue'><span /> Scroll to enter</span>
+        </div>
       </div>
     </section>
   );
@@ -286,132 +175,7 @@ function HomeProofStrip({
 }
 
 function SelectedWork({ projects }: { projects: Project[] }) {
-  if (projects.length === 0) {
-    return (
-      <section className='mx-auto max-w-7xl px-6'>
-        <div className='border-y border-foreground/10 py-16'>
-          <SectionIntro
-            eyebrow='Selected work'
-            title='The next case study starts here.'
-            description='Explore the projects page for the latest work and experiments.'
-          />
-          <Button asChild variant='outline' className='rounded-full border-foreground/20'>
-            <Link href='/projects'>Explore Projects <ArrowRight size={16} /></Link>
-          </Button>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section id='work' data-chapter='work' className='cinematic-section cinematic-section--work mx-auto max-w-7xl scroll-mt-28 px-6'>
-      <CinematicArtwork variant='work' className='cinematic-artwork--work' />
-      <Reveal>
-        <div className='chapter-heading-art'><ChapterArt variant='work' className='chapter-svg-mark' /><span>03 / Selected work</span></div>
-        <SectionIntro
-          eyebrow='Selected work'
-          title='A few things I have helped bring to life.'
-          description='A curated selection of projects where clarity, craft, and measurable usefulness meet.'
-        />
-      </Reveal>
-
-      <div className='story-project-grid grid gap-16'>
-        {projects.map((project, index) => {
-          const isLead = index === 0;
-          const image = projectImageUrl(project.image);
-          const imageAlt = `${project.title} project preview`;
-
-          return (
-            <Reveal key={project.id} delay={index * 0.06} className='cinematic-project-frame'>
-              <article data-project-card className={`cinematic-project-card group ${isLead ? 'cinematic-project-card--lead' : ''}`}>
-                <Link
-                  href={`/projects/${project.id}`}
-                  className={`cinematic-project-visual relative block overflow-hidden ${image ? (isLead ? 'min-h-[380px] lg:min-h-[560px]' : 'min-h-[320px]') : 'flex min-h-[260px] flex-col items-start justify-between gap-6 px-7 py-8 md:px-10 md:py-12'}`}
-                  aria-label={`View ${project.title} project`}
-                >
-                  {image ? (
-                    <>
-                      <ProjectParallaxImage
-                        src={image}
-                        alt={imageAlt}
-                        priority={index === 0}
-                        sizes={isLead ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 768px) 100vw, 50vw'}
-                      />
-                      <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent' />
-                    </>
-                  ) : (
-                    <>
-                      <span className='cinematic-project-index'>{String(index + 1).padStart(2, "0")} <span>/ {project.featured ? 'Featured project' : 'Case study'}</span></span>
-                      <span className='cinematic-project-open'>Explore case study <ArrowUpRight size={18} aria-hidden='true' /></span>
-                    </>
-                  )}
-                  {project.featured && image && (
-                    <span className='absolute left-5 top-5 rounded-full border border-white/20 bg-black/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-md'>
-                      Featured
-                    </span>
-                  )}
-                  {image && (<>
-                    <span className='cinematic-project-index cinematic-project-index--on-image'>0{index + 1} <span>/ {project.featured ? 'Featured project' : 'Case study'}</span></span>
-                    <span className='cinematic-project-open cinematic-project-open--on-image'>Explore <ArrowUpRight size={18} aria-hidden='true' /></span>
-                  </>)}
-                </Link>
-
-                <div className='flex flex-col justify-between p-6 md:p-8 lg:p-10'>
-                  <div>
-                    <div className='mb-5 flex items-start justify-between gap-4'>
-                      <h3 className='cinematic-project-title text-2xl font-semibold tracking-tight text-foreground md:text-3xl'>
-                        {project.title}
-                      </h3>
-                      <ArrowUpRight className='mt-1 h-5 w-5 shrink-0 text-primary transition-transform group-hover:-translate-y-1 group-hover:translate-x-1' />
-                    </div>
-                    <p className='leading-7 text-foreground/60'>
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className='mt-8'>
-                    <div className='mb-6 flex flex-wrap gap-2'>
-                      {project.tech.slice(0, 5).map((tech) => (
-                        <span key={tech} className='rounded-full border border-foreground/10 bg-foreground/[0.035] px-3 py-1.5 text-xs text-foreground/60 transition-colors group-hover:border-primary/25'>
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className='flex flex-wrap items-center gap-3'>
-                      <Button asChild size='sm' className='rounded-full'>
-                        <Link href={`/projects/${project.id}`}>View Case Study <ArrowRight size={15} /></Link>
-                      </Button>
-                      {project.demo_url && (
-                        <a
-                          href={project.demo_url}
-                          target='_blank'
-                          rel='noopener noreferrer'
-                          className='inline-flex items-center gap-1 text-sm text-foreground/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background'
-                        >
-                          Live demo <ExternalLink size={14} />
-                        </a>
-                      )}
-                      {project.github_url && (
-                        <a
-                          href={project.github_url}
-                          target='_blank'
-                          rel='noopener noreferrer'
-                          className='inline-flex items-center gap-1 text-sm text-foreground/55 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background'
-                        >
-                          Source <Github size={14} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          );
-        })}
-      </div>
-
-    </section>
-  );
+  return <CinematicProjectSequence projects={projects} />;
 }
 
 function CapabilitiesSection({ data }: { data: HomeData }) {
@@ -451,30 +215,20 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
 
 function AboutTeaser({ data }: { data: HomeData }) {
   return (
-    <section id='story' data-chapter='story' className='cinematic-section cinematic-section--story mx-auto max-w-7xl scroll-mt-28 px-6'>
-      <Reveal>
-        <div className='cinematic-story-card grid overflow-hidden rounded-[2rem] border border-foreground/10 bg-gradient-to-br from-primary/10 via-background/30 to-secondary/10 lg:grid-cols-[0.8fr_1.2fr]'>
-          <div className='relative border-b border-foreground/10 p-8 md:p-12 lg:border-b-0 lg:border-r'>
-            <ChapterArt variant='story' className='chapter-svg-mark story-svg-mark' />
-            <p className='text-xs font-semibold uppercase tracking-[0.24em] text-primary'>
-              A little context
-            </p>
-            <h2 className='mt-5 text-3xl font-semibold tracking-tight md:text-4xl'>
-              Good work starts with understanding the problem.
-            </h2>
-          </div>
-          <div className='flex flex-col justify-between p-8 md:p-12'>
-            <p className='max-w-2xl text-lg leading-8 text-foreground/65'>
-              {data.about_card_description || data.about_subtitle || "I care about the details that make a digital experience feel simple, confident, and genuinely useful."}
-            </p>
-            <div className='mt-8'>
-              <Button asChild variant='outline' className='rounded-full border-foreground/20'>
-                <Link href='#proof'>How I got here <ArrowUpRight size={16} /></Link>
-              </Button>
-            </div>
+    <section id='story' data-chapter='story' className='cinematic-interlude relative isolate mx-auto flex min-h-screen max-w-[1800px] scroll-mt-28 items-center px-6 py-24 md:px-16'>
+      <CinematicArtwork variant='work' className='cinematic-interlude-art' />
+      <div aria-hidden='true' className='cinematic-interlude-shade' />
+      <div className='cinematic-interlude-frame'>
+        <p className='cinematic-overline'><span>04</span> A little context</p>
+        <div className='cinematic-interlude-grid'>
+          <h2>Good work starts with understanding the problem.</h2>
+          <div className='cinematic-interlude-copy'>
+            <p>{data.about_card_description || data.about_subtitle || "I care about the details that make a digital experience feel simple, confident, and genuinely useful."}</p>
+            <Link href='/about'>How I got here <ArrowUpRight size={18} /></Link>
           </div>
         </div>
-      </Reveal>
+        <span className='cinematic-interlude-index'>04 <i>/</i> 06</span>
+      </div>
     </section>
   );
 }
@@ -585,7 +339,8 @@ export default function HomeClient({
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData.website) }} />
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData.profilePage) }} />
 
-      <main className='portfolio-page relative isolate overflow-hidden'>
+      <main className='portfolio-page relative isolate'>
+        <CinematicChapterRail />
         <HomeHero
           profile={profileData}
           data={homePageData}

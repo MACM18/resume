@@ -4,9 +4,10 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
-type ArtworkVariant = "opening" | "work" | "contact" | "atmosphere";
+type ArtworkVariant = "hero" | "opening" | "work" | "contact" | "atmosphere";
 
 const artwork = {
+  hero: "/images/cinematic-hero-scene.webp",
   opening: "/images/cinematic-opening.webp",
   work: "/images/cinematic-work.webp",
   contact: "/images/cinematic-contact.webp",
@@ -42,7 +43,7 @@ export function CinematicArtwork({
         src={artwork[variant]}
         alt=""
         fill
-        priority={variant === "opening"}
+        priority={variant === "opening" || variant === "hero"}
         sizes="100vw"
         quality={82}
         draggable={false}
