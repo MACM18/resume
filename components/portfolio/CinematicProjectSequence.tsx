@@ -98,6 +98,17 @@ function CinematicProjectScene({
           </div>
         </div>
       </motion.div>
+      {!image && (
+        <motion.aside className="cinematic-reel-brief" style={{ opacity: contentOpacity, y: contentY, x: contentX }} aria-label={`Details for ${project.title}`}>
+          <p>Project file <span>{String(index + 1).padStart(2, "0")}</span></p>
+          <ul>
+            {(project.key_features?.length ? project.key_features : project.tech).slice(0, 4).map((detail, detailIndex) => (
+              <li key={`${detail}-${detailIndex}`}><span>{String(detailIndex + 1).padStart(2, "0")}</span><span className="cinematic-reel-brief-copy">{detail}</span></li>
+            ))}
+          </ul>
+          <span className="cinematic-reel-brief-foot">{project.key_features?.length ? "Selected capabilities" : "Built with"}</span>
+        </motion.aside>
+      )}
       <motion.span className="cinematic-reel-scene-index" aria-hidden="true" style={{ opacity: indexOpacity, y: indexY }}>{String(index + 1).padStart(2, "0")}</motion.span>
     </article>
   );
