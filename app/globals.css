@@ -1590,8 +1590,9 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-capabilities{position:relative;min-height:0;margin:0;padding:0;background:#05080d;color:#f7f9fc;scroll-margin-top:0}
 .cinematic-capabilities-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#05080d}
 .cinematic-capabilities-art{position:absolute;z-index:-2;inset:-15% -8%;overflow:hidden;pointer-events:none;will-change:transform}
-.cinematic-capabilities-art img{object-fit:cover;object-position:center 53%;filter:saturate(.78) brightness(.7) contrast(1.08)}
-.cinematic-capabilities-grade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.9),rgba(3,5,9,.62) 48%,rgba(3,5,9,.16)),linear-gradient(0deg,rgba(3,5,9,.87),transparent 55%),radial-gradient(ellipse at 77% 47%,rgba(32,127,216,.16),transparent 44%);pointer-events:none}
+.cinematic-capabilities-art img{object-fit:cover;object-position:center 53%;filter:saturate(.9) brightness(.76) contrast(1.1)}
+.cinematic-capabilities-grade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,5,9,.92),rgba(2,5,9,.77) 34%,rgba(2,5,9,.28) 68%,rgba(2,5,9,.12)),linear-gradient(0deg,rgba(2,5,9,.82),transparent 55%),radial-gradient(ellipse at 75% 48%,rgba(18,194,216,.12),transparent 44%);pointer-events:none}
+.cinematic-capabilities-beam{position:absolute;z-index:1;top:-32%;bottom:-32%;left:0;width:36%;background:linear-gradient(90deg,transparent,rgba(23,196,216,.04) 30%,rgba(165,243,249,.34) 50%,rgba(255,172,82,.18) 69%,transparent);filter:blur(14px);mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity}
 .cinematic-capabilities-topline,.cinematic-capabilities-footer{position:absolute;z-index:5;right:clamp(1.4rem,7vw,8rem);left:clamp(1.4rem,7vw,8rem);display:flex;align-items:center;justify-content:space-between;color:rgba(244,247,251,.58);font-size:.64rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
 .cinematic-capabilities-topline{top:clamp(1.4rem,4vh,3rem)}
 .cinematic-capabilities-topline p,.cinematic-capabilities-footer span{display:flex;align-items:center;gap:.8rem;margin:0}
@@ -1602,13 +1603,18 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-capabilities-heading h2{max-width:8ch;margin:0;color:#f7f9fc;font-size:clamp(3.2rem,7vw,7.5rem);font-weight:500;line-height:.8;letter-spacing:-.1em}
 .cinematic-capabilities-scenes{position:absolute;z-index:3;inset:43% clamp(1.4rem,9vw,10rem) 16%;perspective:1400px}
 .cinematic-capability-scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(2rem,7vw,7rem);transform-origin:center;backface-visibility:hidden}
+.cinematic-capability-ghost-index{position:absolute;z-index:0;top:-33%;right:4%;color:transparent;-webkit-text-stroke:1px rgba(226,241,255,.18);font-size:clamp(15rem,34vw,38rem);font-weight:300;line-height:.8;letter-spacing:-.12em;pointer-events:none}
+.cinematic-capability-path{position:absolute;z-index:0;inset:-5% -8%;width:116%;height:110%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 10px rgba(31,202,224,.38))}
+.cinematic-capability-path path{fill:none;stroke:rgba(99,223,235,.64);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.cinematic-capability-path path+path{stroke:rgba(255,184,105,.56);stroke-width:.7;stroke-dasharray:3 9}
+.cinematic-capability-title,.cinematic-capability-words{position:relative;z-index:1}
 .cinematic-capability-title>span{color:rgba(242,246,251,.5);font-size:.65rem;letter-spacing:.18em}
 .cinematic-capability-title>span i{padding:0 .25rem;color:#8bc3ff;font-style:normal}
 .cinematic-capability-title h3{max-width:9ch;margin:.9rem 0 0;color:#f8faff;font-size:clamp(2.8rem,6.4vw,7rem);font-weight:480;line-height:.85;letter-spacing:-.09em;text-wrap:balance}
 .cinematic-capability-words{display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:clamp(.35rem,1.1vh,.9rem) clamp(.85rem,2vw,2rem);perspective:900px}
-.cinematic-capability-words span{display:inline-block;padding:.12rem 0;color:rgba(245,248,252,.78);font-size:clamp(1.08rem,1.8vw,1.9rem);font-weight:420;letter-spacing:-.055em;line-height:1.15;text-shadow:0 8px 34px rgba(0,0,0,.3);transform-origin:center;transition:color .35s,text-shadow .35s}
-.cinematic-capability-words span:nth-child(3n + 1){color:rgba(248,250,253,.96);font-size:clamp(1.35rem,2.25vw,2.4rem);font-weight:520}
-.cinematic-capability-words span:nth-child(4n + 2){color:rgba(178,211,247,.68);font-size:clamp(.95rem,1.35vw,1.4rem)}
+.cinematic-capability-words span{display:inline-block;padding:.12rem 0;color:rgba(245,248,252,.78);font-size:clamp(1.18rem,2.1vw,2.2rem);font-weight:420;letter-spacing:-.055em;line-height:1.15;text-shadow:0 8px 34px rgba(0,0,0,.3);transform-origin:center;transition:color .35s,text-shadow .35s}
+.cinematic-capability-words span:nth-child(3n + 1){color:rgba(248,250,253,.98);font-size:clamp(1.55rem,2.8vw,3rem);font-weight:520}
+.cinematic-capability-words span:nth-child(4n + 2){color:rgba(178,211,247,.68);font-size:clamp(1rem,1.6vw,1.65rem)}
 .cinematic-capability-words span:hover{color:#fff;text-shadow:0 0 30px rgba(98,170,255,.65)}
 .cinematic-capability-scene--reverse{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .cinematic-capability-scene--reverse .cinematic-capability-title{grid-column:2;grid-row:1;text-align:right}
@@ -1621,10 +1627,13 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 @media(max-width:767px){
   .cinematic-capabilities-art{inset:-8% -38%;opacity:.86}
   .cinematic-capabilities-art img{object-position:66% center}
+  .cinematic-capabilities-beam{width:65%;filter:blur(18px)}
   .cinematic-capabilities-topline,.cinematic-capabilities-footer{right:1.25rem;left:1.25rem;font-size:.51rem;letter-spacing:.12em}
   .cinematic-capabilities-heading{top:16%;left:1.35rem;width:83vw;max-width:none}
   .cinematic-capabilities-heading h2{font-size:clamp(3.2rem,14vw,5.5rem)}
   .cinematic-capabilities-scenes{inset:46% 1.35rem 16%}
+  .cinematic-capability-ghost-index{top:-20%;right:-5%;font-size:clamp(10rem,42vw,18rem)}
+  .cinematic-capability-path{inset:-10% -24%;width:150%;height:120%;opacity:.8}
   .cinematic-capability-scene,.cinematic-capability-scene--reverse{grid-template-columns:1fr;align-content:center;gap:1rem}
   .cinematic-capability-title,.cinematic-capability-scene--reverse .cinematic-capability-title{grid-column:1;grid-row:1;text-align:left}
   .cinematic-capability-title h3{max-width:10ch;margin-top:.45rem;font-size:clamp(2.5rem,10vw,4rem)}
