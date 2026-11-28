@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import type { WorkExperience } from "@/types/portfolio";
@@ -72,6 +73,9 @@ export function CinematicProofSequence({
   const current = useTransform(scrollYProgress, (value) =>
     String(Math.min(items.length, Math.floor(value * items.length) + 1)).padStart(2, "0"),
   );
+  const artworkScale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.02, 1.06] : [1.02, 1.24]);
+  const artworkX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vw", "-1vw"] : ["2vw", "-5vw"]);
+  const artworkY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1vh", "-1vh"] : ["5vh", "-7vh"]);
 
   return (
     <section
@@ -83,6 +87,9 @@ export function CinematicProofSequence({
       aria-label="Experience highlights"
     >
       <div className="cinematic-proof-stage">
+        <motion.div className="cinematic-proof-art" aria-hidden="true" style={{ scale: artworkScale, x: artworkX, y: artworkY }}>
+          <Image src="/images/cinematic-story-v2.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
+        </motion.div>
         <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--one" />
         <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--two" />
         <div className="cinematic-proof-topline">
