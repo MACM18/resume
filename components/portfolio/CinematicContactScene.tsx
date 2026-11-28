@@ -23,12 +23,14 @@ export function CinematicContactScene({
   const imageScale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.02, 1.06] : [1.04, 1.2]);
   const imageX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vw", "-1vw"] : ["2vw", "-4vw"]);
   const imageY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1vh", "-1vh"] : ["5vh", "-7vh"]);
-  const copyX = useTransform(scrollYProgress, [0, 0.28, 0.78, 1], reducedMotion ? ["1rem", "0rem", "0rem", "-1rem"] : ["-9vw", "0vw", "0vw", "-4vw"]);
-  const copyY = useTransform(scrollYProgress, [0, 0.28, 0.78, 1], reducedMotion ? ["1rem", "0rem", "0rem", "-1rem"] : ["10vh", "0vh", "0vh", "-5vh"]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], reducedMotion ? [0.36, 1, 1, 0.62] : [0, 1, 1, 0.12]);
-  const formX = useTransform(scrollYProgress, [0, 0.34, 0.8, 1], reducedMotion ? ["1rem", "0rem", "0rem", "1rem"] : ["10vw", "0vw", "0vw", "5vw"]);
-  const formY = useTransform(scrollYProgress, [0, 0.34, 0.8, 1], reducedMotion ? ["1rem", "0rem", "0rem", "1rem"] : ["8vh", "0vh", "0vh", "4vh"]);
-  const formOpacity = useTransform(scrollYProgress, [0, 0.3, 0.8, 1], reducedMotion ? [0.4, 1, 1, 0.62] : [0, 1, 1, 0.08]);
+  const copyX = useTransform(scrollYProgress, [0, 0.28, 0.78, 1], reducedMotion ? ["0.4rem", "0rem", "0rem", "-0.4rem"] : ["-4vw", "0vw", "0vw", "-1.5vw"]);
+  const copyY = useTransform(scrollYProgress, [0, 0.28, 0.78, 1], reducedMotion ? ["0.4rem", "0rem", "0rem", "-0.4rem"] : ["4vh", "0vh", "0vh", "-2vh"]);
+  // The form is interactive content: keep it present on direct #contact jumps
+  // and while mobile visitors scroll down through its fields to submit.
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], reducedMotion ? [0.96, 1, 1, 0.96] : [0.84, 1, 1, 0.84]);
+  const formX = useTransform(scrollYProgress, [0, 0.34, 0.8, 1], reducedMotion ? ["0.4rem", "0rem", "0rem", "0.4rem"] : ["4vw", "0vw", "0vw", "1.5vw"]);
+  const formY = useTransform(scrollYProgress, [0, 0.34, 0.8, 1], reducedMotion ? ["0.4rem", "0rem", "0rem", "0.4rem"] : ["3vh", "0vh", "0vh", "1.5vh"]);
+  const formOpacity = useTransform(scrollYProgress, [0, 0.3, 0.8, 1], reducedMotion ? [0.98, 1, 1, 0.98] : [0.9, 1, 1, 0.9]);
 
   return (
     <section
