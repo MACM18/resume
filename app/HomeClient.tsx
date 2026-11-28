@@ -9,6 +9,7 @@ import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicAchievementSequence } from "@/components/portfolio/CinematicAchievementSequence";
+import { CinematicStoryScene } from "@/components/portfolio/CinematicStoryScene";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { CinematicProofSequence } from "@/components/portfolio/CinematicProofSequence";
@@ -194,29 +195,6 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
   );
 }
 
-function AboutTeaser({ data }: { data: HomeData }) {
-  return (
-    <section id='story' data-chapter='story' className='cinematic-interlude relative isolate flex min-h-screen scroll-mt-28 items-center'>
-      <CinematicArtwork variant='story' className='cinematic-interlude-art' />
-      <div aria-hidden='true' className='cinematic-interlude-shade' />
-      <Reveal className='cinematic-interlude-frame-reveal'>
-      <div className='cinematic-interlude-frame'>
-        <p className='cinematic-overline'><span>05</span> The person behind the work</p>
-        <div className='cinematic-interlude-grid'>
-          <h2>First, understand what matters.</h2>
-          <div className='cinematic-interlude-copy'>
-            <p>{data.about_card_description || data.about_subtitle || "I care about the details that make a digital experience feel simple, confident, and genuinely useful."}</p>
-            <Link href='/about'>How I got here <ArrowUpRight size={18} /></Link>
-          </div>
-        </div>
-        <ChapterArt variant='story' className='cinematic-interlude-trace' />
-        <span className='cinematic-interlude-index'>05 <i>/</i> 07</span>
-      </div>
-      </Reveal>
-    </section>
-  );
-}
-
 function HomeCTA({ data }: { data: HomeData }) {
   return (
     <section id='contact' data-chapter='contact' className='cinematic-section story-contact scroll-mt-28'>
@@ -308,7 +286,7 @@ export default function HomeClient({
           />
           <CinematicAchievementSequence achievements={homePageData.achievements} />
           <SelectedWork projects={selectedProjects} />
-          <AboutTeaser data={homePageData} />
+          <CinematicStoryScene description={homePageData.about_card_description || homePageData.about_subtitle || ""} />
           <CapabilitiesSection data={homePageData} />
           <HomeCTA data={homePageData} />
         </div>

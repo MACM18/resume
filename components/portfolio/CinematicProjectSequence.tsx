@@ -35,11 +35,14 @@ function CinematicProjectScene({
     const center = count < 2 ? 0 : index / (count - 1);
     return Math.max(0, Math.min(1, 1 - Math.abs(value - center) * Math.max(1, count - 1) * 1.8));
   });
-  const contentY = useTransform(sceneProgress, [0, 0.62, 1], reducedMotion ? ["1rem", "0.35rem", "0px"] : ["12vh", "2vh", "0vh"]);
+  const contentY = useTransform(sceneProgress, [0, 0.62, 1], reducedMotion ? ["1rem", "0.35rem", "0px"] : ["16vh", "2vh", "0vh"]);
   const contentX = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? "-1rem" : "1rem", "0rem"] : [reverse ? "-5vw" : "5vw", "0vw"]);
   const contentOpacity = useTransform(sceneProgress, [0, 0.55, 1], reducedMotion ? [0.42, 0.82, 1] : [0.04, 0.62, 1]);
-  const imageScale = useTransform(sceneProgress, [0, 1], reducedMotion ? [1.08, 1.015] : [1.32, 1.015]);
-  const imageX = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? "-2vw" : "2vw", "0vw"] : [reverse ? "-12vw" : "12vw", "0vw"]);
+  const contentScale = useTransform(sceneProgress, [0, 1], reducedMotion ? [0.98, 1] : [0.91, 1]);
+  const imageScale = useTransform(sceneProgress, [0, 1], reducedMotion ? [1.08, 1.015] : [1.42, 1.015]);
+  const imageX = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? "-2vw" : "2vw", "0vw"] : [reverse ? "-16vw" : "16vw", "0vw"]);
+  const imageRotate = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? -1 : 1, 0] : [reverse ? -5 : 5, 0]);
+  const imageTone = useTransform(sceneProgress, [0, 1], reducedMotion ? ["brightness(.72)", "brightness(1)"] : ["brightness(.52)", "brightness(1)"]);
   const imageOpacity = useTransform(sceneProgress, [0, 0.58, 1], reducedMotion ? [0.5, 0.86, 1] : [0.06, 0.7, 1]);
   const imageReveal = useTransform(
     sceneProgress,
@@ -58,7 +61,7 @@ function CinematicProjectScene({
   return (
     <article ref={sceneRef} className={`cinematic-reel-scene${image ? " cinematic-reel-scene--with-image" : " cinematic-reel-scene--no-image"}${reverse ? " cinematic-reel-scene--reverse" : ""}`}>
       {image && (
-        <motion.div className="cinematic-reel-image" aria-hidden="true" style={{ scale: imageScale, x: imageX, opacity: imageOpacity, clipPath: imageReveal }}>
+        <motion.div className="cinematic-reel-image" aria-hidden="true" style={{ scale: imageScale, x: imageX, rotate: imageRotate, opacity: imageOpacity, filter: imageTone, clipPath: imageReveal }}>
           <Image
             src={image}
             alt=""
@@ -70,7 +73,7 @@ function CinematicProjectScene({
         </motion.div>
       )}
       <div className="cinematic-reel-shade" />
-      <motion.div className="cinematic-reel-content" style={{ opacity: contentOpacity, y: contentY, x: contentX }}>
+      <motion.div className="cinematic-reel-content" style={{ opacity: contentOpacity, y: contentY, x: contentX, scale: contentScale }}>
         <div className="cinematic-reel-meta">
           <span>{String(index + 1).padStart(2, "0")}</span>
           <span>{project.featured ? "Featured work" : "Selected project"}</span>
