@@ -80,6 +80,7 @@ function HomeHero({
   const intro =
     data.about_card_description ||
     "I help ambitious teams turn complex ideas into clear, useful digital experiences.";
+  const titleWords = data.name.split(/\s+/).filter(Boolean);
 
   return (
     <section id='intro' data-chapter='intro' className='cinematic-opening relative isolate overflow-hidden'>
@@ -87,12 +88,18 @@ function HomeHero({
       <div aria-hidden='true' className='cinematic-opening-shade' />
       <CinematicOpeningFrame className='cinematic-opening-frame'>
         <div className='cinematic-opening-topline'>
-          <span>MACM / Independent digital builder</span>
+          <span>Colombo, Sri Lanka <i aria-hidden='true'>/</i> Independent digital builder</span>
           {data.availability_status?.show && <span className='cinematic-availability'>{data.availability_status.message}</span>}
         </div>
         <div className='cinematic-opening-copy'>
           <p className='cinematic-overline'><span>01</span> A story in digital craft</p>
-          <h1 className='cinematic-opening-title'>{data.name}</h1>
+          <h1 className='cinematic-opening-title' aria-label={data.name}>
+            {titleWords.map((word, index) => (
+              <span className='cinematic-opening-word' aria-hidden='true' key={`${word}-${index}`}>
+                <span style={{ animationDelay: `${180 + index * 130}ms` }}>{word}</span>
+              </span>
+            ))}
+          </h1>
           <p className='cinematic-opening-tagline'>{data.tagline}</p>
           <p className='cinematic-opening-intro'>{intro}</p>
           <div className='cinematic-opening-actions'>

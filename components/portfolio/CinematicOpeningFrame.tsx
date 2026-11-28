@@ -17,10 +17,10 @@ export function CinematicOpeningFrame({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vh", "-2vh"] : ["0vh", "-20vh"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.72, 1], reducedMotion ? [1, 0.94, 0.72] : [1, 0.86, 0.04]);
-  const scale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1, 1] : [1, 0.9]);
-  const rotateX = useTransform(scrollYProgress, [0, 1], reducedMotion ? [0, 0] : [0, -4]);
+  const y = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vh", "-4vh"] : ["0vh", "-34vh"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], reducedMotion ? [1, 0.94, 0.68] : [1, 0.74, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1, 0.98] : [1, 0.8]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], reducedMotion ? [0, -1] : [0, -8]);
 
   return (
     <motion.div
