@@ -30,9 +30,8 @@ function CinematicProjectScene({
   const image = projectImageUrl(project.image);
   const reverse = index % 2 === 1;
   const sceneProgress = useTransform(progress, (value) => {
-    if (count < 2 && !reducedMotion) return 1;
     if (reducedMotion) return Math.max(0, Math.min(1, value));
-    const center = count < 2 ? 0 : index / (count - 1);
+    const center = (index + 0.5) / count;
     return Math.max(0, Math.min(1, 1 - Math.abs(value - center) * Math.max(1, count - 1) * 1.8));
   });
   const contentY = useTransform(sceneProgress, [0, 0.62, 1], reducedMotion ? ["1rem", "0.35rem", "0px"] : ["16vh", "2vh", "0vh"]);
@@ -129,7 +128,7 @@ export function CinematicProjectSequence({ projects, chapterNumber = "03" }: { p
       data-chapter="work"
       ref={ref}
       className={`cinematic-reel${reducedMotion ? " cinematic-reel--reduced" : ""}`}
-      style={{ height: `${Math.max(1, projects.length) * 100}svh` }}
+      style={{ height: `${Math.max(2, projects.length) * 100}svh` }}
       aria-label="Selected projects"
     >
       <div className="cinematic-reel-stage">
