@@ -7,7 +7,7 @@ import { useRef } from "react";
 type ArtworkVariant = "hero" | "opening" | "work" | "story" | "skills" | "contact" | "atmosphere";
 
 const artwork = {
-  hero: "/images/cinematic-opening-v6.webp",
+  hero: "/images/cinematic-opening-v7.webp",
   opening: "/images/cinematic-opening.webp",
   work: "/images/cinematic-work-v2.webp",
   story: "/images/cinematic-story-v2.webp",

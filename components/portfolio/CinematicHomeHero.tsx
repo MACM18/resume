@@ -32,6 +32,8 @@ export function CinematicHomeHero({
   const opticsScale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1, 1.04] : [0.82, 1.36]);
   const opticsRotate = useTransform(scrollYProgress, [0, 1], reducedMotion ? [0, -2] : [0, -12]);
   const opticsOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [0.62, 0.38, 0]);
+  const threadReveal = useTransform(scrollYProgress, [0.02, 0.82], [0, 1]);
+  const threadGlow = useTransform(scrollYProgress, [0, 0.25, 0.78, 1], [0.15, 0.9, 0.65, 0]);
   const horizonLine = useTransform(scrollYProgress, [0, 0.72, 1], [0, 1, 1]);
   const intro = data.about_card_description || "I help ambitious teams turn complex ideas into clear, useful digital experiences.";
   const titleWords = data.name.split(/\s+/).filter(Boolean);
@@ -48,31 +50,36 @@ export function CinematicHomeHero({
         <CinematicArtwork variant="hero" progress={scrollYProgress} className="cinematic-opening-art" />
         <div aria-hidden="true" className="cinematic-opening-shade" />
         <motion.div
-          className="cinematic-opening-optics"
+          className="cinematic-opening-thread"
           aria-hidden="true"
           style={{ scale: opticsScale, rotate: opticsRotate, opacity: opticsOpacity }}
         >
           <svg viewBox="0 0 720 900" preserveAspectRatio="none">
-            <circle className="cinematic-opening-orbit cinematic-opening-orbit--outer" cx="490" cy="450" r="258" />
-            <circle className="cinematic-opening-orbit cinematic-opening-orbit--inner" cx="490" cy="450" r="210" />
-            <path className="cinematic-opening-focus-line" d="M490 146V754M186 450H694" />
-            <path className="cinematic-opening-focus-corner" d="M330 192h-34v34M650 192h34v34M330 708h-34v-34M650 708h34v-34" />
-            <circle className="cinematic-opening-focus-dot" cx="490" cy="450" r="5" />
+            <defs>
+              <linearGradient id="opening-thread-gradient" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stopColor="#579bff" />
+                <stop offset="53%" stopColor="#d1e9ff" />
+                <stop offset="100%" stopColor="#3d8dff" />
+              </linearGradient>
+            </defs>
+            <motion.path className="cinematic-opening-thread-shadow" d="M790 122 C610 128 642 300 492 304 S302 203 285 357 S510 453 546 558 S406 722 196 782 S18 762 -52 813" style={{ pathLength: threadReveal }} />
+            <motion.path className="cinematic-opening-thread-line" d="M790 122 C610 128 642 300 492 304 S302 203 285 357 S510 453 546 558 S406 722 196 782 S18 762 -52 813" style={{ pathLength: threadReveal }} />
+            <motion.circle className="cinematic-opening-thread-light" cx="492" cy="304" r="5" style={{ opacity: threadGlow }} />
           </svg>
-          <span>01 <i>/</i> FIRST LIGHT</span>
+          <span>FOLLOW THE LINE <i>—</i> 01</span>
         </motion.div>
         <motion.div className="cinematic-opening-horizon" aria-hidden="true" style={{ scaleX: horizonLine }} />
         <CinematicOpeningFrame progress={scrollYProgress} className="cinematic-opening-frame">
           <div className="cinematic-opening-topline">
-            <span><b>MACM</b> <i aria-hidden="true">/</i> Colombo, Sri Lanka</span>
+            <span><b>MACM</b> <i aria-hidden="true">/</i> Independent digital practice <i aria-hidden="true">/</i> Sri Lanka</span>
             {data.availability_status?.show && <span className="cinematic-availability">{data.availability_status.message}</span>}
           </div>
           <div className="cinematic-opening-copy">
-            <p className="cinematic-overline"><span>01</span> The opening scene <i aria-hidden="true">·</i> Independent digital builder</p>
+            <p className="cinematic-overline"><span>01</span> First light <i aria-hidden="true">·</i> Design, systems, software</p>
             <h1 className="cinematic-opening-title" aria-label={data.name}>
               {titleWords.map((word, index) => (
                 <span className="cinematic-opening-word" aria-hidden="true" key={`${word}-${index}`}>
-                  <span style={{ animationDelay: `${180 + index * 130}ms` }}>{word}</span>
+                  <span style={{ animationDelay: `${180 + index * 130}ms` }}>{word}</span>{index < titleWords.length - 1 ? " " : null}
                 </span>
               ))}
             </h1>
@@ -105,8 +112,8 @@ export function CinematicHomeHero({
             )}
           </div>
           <div className="cinematic-opening-foot">
-            <span>01 <i aria-hidden="true">/</i> 07 <b>—</b> A portfolio in seven scenes</span>
-            <span className="cinematic-scroll-cue"><span /> Scroll to move through the frame <b aria-hidden="true">↓</b></span>
+            <span>01 <i aria-hidden="true">/</i> 07 <b>—</b> The opening sequence</span>
+            <span className="cinematic-scroll-cue"><span /> Scroll to enter <b aria-hidden="true">↓</b></span>
           </div>
         </CinematicOpeningFrame>
         <div className="cinematic-opening-frame-edge" aria-hidden="true">
