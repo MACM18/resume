@@ -128,7 +128,7 @@ export function CinematicProjectSequence({ projects, chapterNumber = "03" }: { p
       id="work"
       data-chapter="work"
       ref={ref}
-      className="cinematic-reel"
+      className={`cinematic-reel${reducedMotion ? " cinematic-reel--reduced" : ""}`}
       style={{ height: `${Math.max(1, projects.length) * 100}svh` }}
       aria-label="Selected projects"
     >

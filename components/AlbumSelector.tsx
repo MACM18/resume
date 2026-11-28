@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import React from "react";
 
 interface Props {
   albums: string[];
@@ -13,8 +12,7 @@ export default function AlbumSelector({ albums, selected }: Props) {
   const searchParams = useSearchParams();
 
   const pathname = usePathname();
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const alb = e.target.value;
+  const handleChange = (alb: string) => {
     const params = new URLSearchParams(searchParams.toString());
     if (alb && alb !== "All") {
       params.set("album", alb);
@@ -25,20 +23,21 @@ export default function AlbumSelector({ albums, selected }: Props) {
   };
 
   return (
-    <div className='flex items-center gap-2'>
-      <label className='mr-2'>Album:</label>
-      <select
-        className='px-2 py-1 border rounded'
-        value={selected}
-        onChange={handleChange}
-      >
-        <option value='All'>All</option>
-        {albums.map((a) => (
-          <option key={a} value={a}>
-            {a}
-          </option>
+    <nav className='cinematic-album-selector' aria-label='Choose a photo collection'>
+      <p>Browse the archive</p>
+      <div className='cinematic-album-selector-list'>
+        {["All", ...albums].map((album, index) => (
+          <button
+            key={album}
+            type='button'
+            className={selected === album ? 'is-active' : ''}
+            aria-current={selected === album ? 'page' : undefined}
+            onClick={() => handleChange(album)}
+          >
+            <span>{String(index + 1).padStart(2, '0')}</span>{album === 'All' ? 'All frames' : album}
+          </button>
         ))}
-      </select>
-    </div>
+      </div>
+    </nav>
   );
 }

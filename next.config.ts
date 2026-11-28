@@ -22,6 +22,11 @@ try {
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Read tsconfig through the installed compiler API instead of spawning the
+  // TypeScript CLI. This keeps builds working in restricted build containers.
+  experimental: {
+    useTypeScriptCli: false,
+  },
   // Keep rolling deployments and multiple self-hosted instances aligned.
   deploymentId: process.env.DEPLOYMENT_VERSION,
   images: {

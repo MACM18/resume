@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { LuChevronLeft as ChevronLeft, LuChevronRight as ChevronRight, LuPause as Pause, LuPlay as Play, LuX as X } from "react-icons/lu";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
@@ -15,16 +16,23 @@ interface GalleryLightboxProps {
   images: GalleryImage[];
   initialIndex: number;
   albumName: string;
+  cinematic?: boolean;
 }
+
+const subscribeToNothing = () => () => {};
+const getClientPortalReady = () => true;
+const getServerPortalReady = () => false;
 
 export function GalleryLightbox({
   images,
   initialIndex,
   albumName,
+  cinematic = false,
 }: GalleryLightboxProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isAutoplay, setIsAutoplay] = useState(false);
+  const portalReady = useSyncExternalStore(subscribeToNothing, getClientPortalReady, getServerPortalReady);
   const tileRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -101,8 +109,8 @@ export function GalleryLightbox({
     <>
       <motion.div
         ref={tileRef}
-        style={{ y: tileY, opacity: tileOpacity }}
-        className={`cinematic-gallery-tile cinematic-gallery-tile--${initialIndex % 5} group`}
+        style={cinematic ? undefined : { y: tileY, opacity: tileOpacity }}
+        className={`cinematic-gallery-tile cinematic-gallery-tile--${initialIndex % 5}${cinematic ? " cinematic-gallery-tile--exhibition" : ""} group`}
         onClick={() => setIsOpen(true)}
         role='button'
         tabIndex={0}
@@ -140,7 +148,7 @@ export function GalleryLightbox({
           </div>
         </div>
       </motion.div>
-      <AnimatePresence mode="wait">
+      {portalReady && createPortal(<AnimatePresence mode="wait">
       {isOpen && (
         <motion.div
           className="cinematic-lightbox"
@@ -209,7 +217,7 @@ export function GalleryLightbox({
           </motion.div>
         </motion.div>
       )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </>
   );
 }

@@ -89,7 +89,7 @@ export default async function GalleryPage(props: GalleryPageProps) {
           ) : (
             <>
               {/* album selector */}
-              <div className='mb-12'>
+              <div className='cinematic-gallery-filter'>
                 <AlbumSelector
                   albums={albums}
                   selected={selectedAlbum || "All"}
