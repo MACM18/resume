@@ -7,6 +7,7 @@ import { Navigation } from "@/components/Navigation";
 import { PageTransition } from "@/components/PageTransition";
 import { isAdminPathname } from "@/components/admin/admin-routes";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { CinematicRouteIndex } from "@/components/portfolio/CinematicRouteIndex";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -22,6 +23,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <div className={isAdmin ? "admin-route" : undefined}>
       {!isAdmin && !isCinematicPortfolio && <Suspense fallback={null}><Navigation /></Suspense>}
+      {!isAdmin && isCinematicPortfolio && <CinematicRouteIndex />}
       <PageTransition>{children}</PageTransition>
       {!isAdmin && <ScrollToTopButton />}
       {!isAdmin && <AuthButton />}
