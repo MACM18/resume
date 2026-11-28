@@ -39,10 +39,6 @@ export function CinematicCareerSequence({ beats }: { beats: CareerBeat[] }) {
           <Image src="/images/cinematic-career-v1.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
         </motion.div>
         <div className="cinematic-career-grade" aria-hidden="true" />
-        <svg className="cinematic-career-thread" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-          <path className="cinematic-career-thread-base" d="M1260 -40 C1050 130 1370 230 1130 360 S930 570 1100 690 C1220 790 870 850 760 950" />
-          <motion.path className="cinematic-career-thread-progress" d="M1260 -40 C1050 130 1370 230 1130 360 S930 570 1100 690 C1220 790 870 850 760 950" style={{ pathLength: scrollYProgress }} />
-        </svg>
         <div className="cinematic-career-topline">
           <p><span>02</span> / Experience <i>—</i> The work, over time</p>
           <p><motion.span>{current}</motion.span> / {String(beats.length).padStart(2, "0")}</p>

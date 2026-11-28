@@ -44,10 +44,6 @@ export function CinematicContactScene({
           <Image src="/images/cinematic-contact-v2.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
         </motion.div>
         <div className="cinematic-contact-grade" aria-hidden="true" />
-        <svg className="cinematic-contact-thread" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-          <path className="cinematic-contact-thread-base" d="M120 720 C330 680 270 330 515 410 S850 630 1035 430 S1210 225 1450 250" />
-          <motion.path className="cinematic-contact-thread-progress" d="M120 720 C330 680 270 330 515 410 S850 630 1035 430 S1210 225 1450 250" style={{ pathLength: scrollYProgress }} />
-        </svg>
         <div className="cinematic-contact-topline">
           <p><span>07</span> / The next scene</p>
           <span>Every good thing starts somewhere</span>

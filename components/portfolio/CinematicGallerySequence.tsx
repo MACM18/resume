@@ -47,11 +47,6 @@ export function CinematicGallerySequence({
           <Image src="/images/cinematic-gallery-v1.webp" alt="" fill sizes="100vw" quality={70} draggable={false} />
         </motion.div>
         <div className="cinematic-gallery-grade" aria-hidden="true" />
-        <svg className="cinematic-gallery-thread" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-          <path className="cinematic-gallery-thread-base" d="M-30 660 C180 620 210 330 430 410 S710 660 900 440 S1170 250 1470 300" />
-          <motion.path className="cinematic-gallery-thread-progress" d="M-30 660 C180 620 210 330 430 410 S710 660 900 440 S1170 250 1470 300" style={{ pathLength: scrollYProgress }} />
-        </svg>
-
         <div className="cinematic-gallery-reel-topline">
           <p><span>02</span> / Visual archive <i>—</i> {albumName}</p>
           <p><motion.span>{current}</motion.span> / {String(images.length).padStart(2, "0")}</p>

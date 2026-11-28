@@ -21,7 +21,6 @@ export function CinematicStoryScene({ description }: { description: string }) {
   const copyY = useTransform(scrollYProgress, [0, 0.34, 0.8, 1], reducedMotion ? ["1rem", "0rem", "0rem", "-1rem"] : ["9vh", "0vh", "0vh", "-5vh"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.32, 0.78, 1], reducedMotion ? [0.35, 1, 1, 0.6] : [0, 1, 1, 0.05]);
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const threadNodeScale = useTransform(scrollYProgress, [0.35, 0.5], [0.6, 1.3]);
 
   return (
     <section
@@ -36,11 +35,6 @@ export function CinematicStoryScene({ description }: { description: string }) {
         <motion.div className="cinematic-story-art" aria-hidden="true" style={{ scale: imageScale, x: imageX, y: imageY }}>
           <Image src="/images/cinematic-story-v2.webp" alt="" fill sizes="100vw" quality={74} draggable={false} />
         </motion.div>
-        <svg className="cinematic-story-thread" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-          <path className="cinematic-story-thread-base" d="M1120 -40 C880 100 1330 205 1090 340 S900 570 1090 665 C1260 750 800 780 625 940" />
-          <motion.path className="cinematic-story-thread-progress" d="M1120 -40 C880 100 1330 205 1090 340 S900 570 1090 665 C1260 750 800 780 625 940" style={{ pathLength: scrollYProgress }} />
-          <motion.circle className="cinematic-story-thread-node" cx="1090" cy="340" r="7" style={{ scale: threadNodeScale }} />
-        </svg>
         <div className="cinematic-story-grade" aria-hidden="true" />
         <div className="cinematic-story-topline">
           <p><span>05</span> / The person behind the work</p>
