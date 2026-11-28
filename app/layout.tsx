@@ -115,7 +115,7 @@ export default async function RootLayout({
           <AuthProvider>
             <ThemeProvider>
               <TooltipProvider>
-                <div className='min-h-screen relative overflow-hidden bg-background'>
+                <div className='min-h-screen relative overflow-x-clip bg-background'>
                   {/* Optimized Background Image Layer */}
                   {themeData?.background_image_url && (
                     <div className='fixed inset-0 z-[-1] pointer-events-none'>
