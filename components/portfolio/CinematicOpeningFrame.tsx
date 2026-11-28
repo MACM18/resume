@@ -29,6 +29,9 @@ export function CinematicOpeningFrame({
       style={{ y, opacity, scale, rotateX, transformPerspective: 1400 }}
     >
       {children}
+      <div className="cinematic-opening-timeline" aria-hidden="true">
+        <motion.span style={{ scaleX: scrollYProgress }} />
+      </div>
     </motion.div>
   );
 }

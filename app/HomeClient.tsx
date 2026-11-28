@@ -88,6 +88,16 @@ function HomeHero({
     <section id='intro' data-chapter='intro' className='cinematic-opening relative isolate overflow-hidden'>
       <CinematicArtwork variant='hero' className='cinematic-opening-art' />
       <div aria-hidden='true' className='cinematic-opening-shade' />
+      <div className='cinematic-opening-optics' aria-hidden='true'>
+        <svg viewBox='0 0 720 900' preserveAspectRatio='none'>
+          <circle className='cinematic-opening-orbit cinematic-opening-orbit--outer' cx='490' cy='450' r='258' />
+          <circle className='cinematic-opening-orbit cinematic-opening-orbit--inner' cx='490' cy='450' r='210' />
+          <path className='cinematic-opening-focus-line' d='M490 146V754M186 450H694' />
+          <path className='cinematic-opening-focus-corner' d='M330 192h-34v34M650 192h34v34M330 708h-34v-34M650 708h34v-34' />
+          <circle className='cinematic-opening-focus-dot' cx='490' cy='450' r='5' />
+        </svg>
+        <span>01 <i>/</i> FRAME</span>
+      </div>
       <CinematicOpeningFrame className='cinematic-opening-frame'>
         <div className='cinematic-opening-topline'>
           <span>Colombo, Sri Lanka <i aria-hidden='true'>/</i> Independent digital builder</span>
