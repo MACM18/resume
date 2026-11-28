@@ -2,54 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowRight as ArrowRight, LuArrowUpRight as ArrowUpRight, LuCode as Code, LuMail as Mail } from "react-icons/lu";
+import { LuArrowRight as ArrowRight, LuArrowUpRight as ArrowUpRight, LuMail as Mail } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
-import { Button } from "@/components/ui/button";
-import { ContactNumbersDisplay } from "@/components/ContactNumbersDisplay";
 import type { AboutPageData, Profile } from "@/types/portfolio";
-import { getDynamicIcon } from "@/lib/icons";
-import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
-
-function AboutReveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return <ScrollStoryFrame className={className} delay={delay}>{children}</ScrollStoryFrame>;
-}
-
-function AboutSectionIntro({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-}) {
-  return (
-    <div className='mb-10 max-w-2xl'>
-      <p className='mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary'>
-        {eyebrow}
-      </p>
-      <h2 className='text-3xl font-semibold tracking-tight md:text-5xl'>
-        {title}
-      </h2>
-      {description && (
-        <p className='mt-4 text-base leading-7 text-foreground/60 md:text-lg'>
-          {description}
-        </p>
-      )}
-    </div>
-  );
-}
+import { CinematicNarrativeSequence } from "@/components/portfolio/CinematicNarrativeSequence";
+import { CinematicSkillsSequence } from "@/components/portfolio/CinematicSkillsSequence";
+import { CinematicContactScene } from "@/components/portfolio/CinematicContactScene";
 
 function AboutHero({
   profile,
@@ -96,134 +57,22 @@ function AboutHero({
 }
 
 function StorySection({ data }: { data: AboutPageData }) {
-  const story = data.story.filter((paragraph) => paragraph.trim());
-
-  return (
-    <section className='cinematic-about-story relative isolate overflow-hidden'>
-      <CinematicArtwork variant='story' className='cinematic-artwork--story cinematic-about-story-art' />
-      <div aria-hidden='true' className='cinematic-about-scene-shade' />
-      <div className='cinematic-about-story-frame'>
-      <AboutReveal className='cinematic-about-story-heading'>
-        <AboutSectionIntro
-          eyebrow='The story'
-          title='The path that shaped the work.'
-          description='A few moments and ideas that guide how I build.'
-        />
-      </AboutReveal>
-
-      {story.length > 0 ? (
-        <div className='cinematic-about-story-lines'>
-          {story.map((paragraph, index) => (
-            <AboutReveal key={`${paragraph.slice(0, 24)}-${index}`} className='cinematic-about-story-line' delay={index * 0.06}>
-              <span>0{index + 1}</span>
-              <p>{paragraph}</p>
-            </AboutReveal>
-          ))}
-        </div>
-      ) : (
-        <div className='cinematic-about-story-empty'>
-          <p>
-            More of the story is coming soon. In the meantime, explore the selected work and capabilities below.
-          </p>
-        </div>
-      )}
-      </div>
-    </section>
-  );
+  return <CinematicNarrativeSequence paragraphs={data.story} chapter="02" eyebrow="The story" title="The path that shaped the work." />;
 }
 
 function SkillsSection({ data }: { data: AboutPageData }) {
   if (data.skills.length === 0) return null;
-
-  return (
-    <section className='cinematic-about-skills relative isolate overflow-hidden'>
-      <CinematicArtwork variant='skills' className='cinematic-artwork--story cinematic-about-skills-art' />
-      <div aria-hidden='true' className='cinematic-about-skills-shade' />
-      <div className='cinematic-about-skills-frame'>
-      <AboutReveal className='cinematic-about-skills-heading'>
-        <AboutSectionIntro
-          eyebrow='Ways of working'
-          title='A toolkit, in motion.'
-          description='Different disciplines meet in the work: curiosity, craft, and a clear sense of what people need.'
-        />
-      </AboutReveal>
-
-      <div className='cinematic-about-skill-sequence'>
-        {data.skills.map((skillGroup, index) => {
-          const IconComponent = skillGroup.icon ? getDynamicIcon(skillGroup.icon) : null;
-          const Icon = IconComponent || Code;
-
-          return (
-            <AboutReveal className='cinematic-about-skill-reveal' key={`${skillGroup.category}-${index}`} delay={index * 0.05}>
-              <article className='cinematic-about-skill-group'>
-                <div className='cinematic-about-skill-title'>
-                  <span>0{index + 1}</span>
-                  <Icon aria-hidden='true' />
-                  <h3>{skillGroup.category}</h3>
-                </div>
-                <div className='cinematic-about-skill-words'>
-                  {skillGroup.items.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </article>
-            </AboutReveal>
-          );
-        })}
-      </div>
-      </div>
-    </section>
-  );
+  return <CinematicSkillsSequence expertise={data.skills.map(({ category, items }) => ({ name: category, skills: items }))} />;
 }
 
 function ContactSection({
   profile,
   data,
-  contactEmail,
 }: {
   profile: Profile;
   data: AboutPageData;
-  contactEmail: string;
 }) {
-  const hasContactNumbers = Boolean(profile.contact_numbers?.length);
-
-  return (
-    <section className='cinematic-about-contact'>
-      <AboutReveal>
-        <div className='cinematic-about-contact-card relative isolate overflow-hidden rounded-[2rem] border border-primary/20 p-8 md:p-12 lg:p-16'>
-          <CinematicArtwork variant='contact' className='cinematic-artwork--contact' />
-          <div aria-hidden='true' className='absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.14),transparent_45%)]' />
-          <div className={`relative grid gap-10 ${hasContactNumbers ? 'lg:grid-cols-[0.9fr_1.1fr] lg:items-center' : ''}`}>
-            <div>
-              <p className='text-xs font-semibold uppercase tracking-[0.24em] text-primary'>
-                Keep in touch
-              </p>
-              <h2 className='mt-5 max-w-xl text-4xl font-semibold tracking-tight md:text-6xl'>
-                {data.callToAction.title || "Let's make something useful."}
-              </h2>
-              <p className='mt-5 max-w-xl text-lg leading-8 text-foreground/65'>
-                {data.callToAction.description || "Have an idea, challenge, or opportunity to discuss? I would love to hear about it."}
-              </p>
-              <div className='mt-8 flex flex-wrap gap-3'>
-                <Button asChild size='lg' className='h-12 rounded-full px-7'>
-                  <Link href='/contact'>Start a Conversation <ArrowUpRight size={18} /></Link>
-                </Button>
-                {contactEmail && (
-                  <Button asChild variant='outline' size='lg' className='h-12 rounded-full border-foreground/20 bg-transparent px-7'>
-                    <a href={`mailto:${contactEmail}`}>Email Me <Mail size={16} /></a>
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            {hasContactNumbers && profile.contact_numbers && (
-              <ContactNumbersDisplay contactNumbers={profile.contact_numbers} />
-            )}
-          </div>
-        </div>
-      </AboutReveal>
-    </section>
-  );
+  return <CinematicContactScene data={data.callToAction} contactNumbers={profile.contact_numbers} />;
 }
 
 const AboutClient = ({
@@ -255,12 +104,12 @@ const AboutClient = ({
 
   return (
     <ErrorBoundary>
-      <main className='portfolio-page relative overflow-hidden'>
+      <main className='portfolio-page relative overflow-x-clip'>
         <AboutHero profile={profileData} data={aboutPageData} contactEmail={contactEmail} />
         <div className='cinematic-about-content'>
           <StorySection data={aboutPageData} />
           <SkillsSection data={aboutPageData} />
-          <ContactSection profile={profileData} data={aboutPageData} contactEmail={contactEmail} />
+          <ContactSection profile={profileData} data={aboutPageData} />
         </div>
       </main>
     </ErrorBoundary>

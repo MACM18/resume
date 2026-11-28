@@ -5,10 +5,18 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import { LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactNumbersDisplay } from "@/components/ContactNumbersDisplay";
+import type { Profile } from "@/types/portfolio";
 
 type CallToAction = { title: string; description: string; email: string };
 
-export function CinematicContactScene({ data }: { data: CallToAction }) {
+export function CinematicContactScene({
+  data,
+  contactNumbers,
+}: {
+  data: CallToAction;
+  contactNumbers?: Profile["contact_numbers"];
+}) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -50,6 +58,7 @@ export function CinematicContactScene({ data }: { data: CallToAction }) {
             <h2>{data.title || "Have a project in mind?"}</h2>
             <p className="cinematic-contact-description">{data.description || "Tell me what you are working on and where you want to take it."}</p>
             {data.email && <a className="cinematic-contact-email" href={`mailto:${data.email}`}>{data.email}<ArrowUpRight size={17} /></a>}
+            {contactNumbers && contactNumbers.length > 0 && <div className="cinematic-contact-numbers"><ContactNumbersDisplay contactNumbers={contactNumbers} /></div>}
           </motion.div>
           <motion.div className="cinematic-contact-form-wrap" style={{ opacity: formOpacity, x: formX, y: formY }}>
             <ContactForm compact />
