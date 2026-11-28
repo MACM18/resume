@@ -1863,6 +1863,106 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-gallery-reel--reduced .cinematic-gallery-frame-caption,.cinematic-gallery-reel--reduced .cinematic-gallery-frame--alternate .cinematic-gallery-frame-caption{bottom:3%}
   .cinematic-reel--reduced .cinematic-reel-scene{height:auto;min-height:90svh}
 }
+
+/* Resume experience plays as consecutive career scenes, not a static timeline. */
+.cinematic-resume-content{display:flex;max-width:none;flex-direction:column;gap:0;padding:0}
+.cinematic-resume-content>.cinematic-resume-career{display:block;min-height:0;padding:0;background:#07090d}
+.cinematic-resume-career>.cinematic-resume-work-heading{max-width:1800px;margin:0 auto;padding:clamp(6rem,11vh,10rem) clamp(1.5rem,8vw,9rem) 3rem}
+.cinematic-resume-career .cinematic-resume-work-heading>div{margin-bottom:0;border-color:rgba(255,255,255,.2)}
+.cinematic-resume-profile{display:flex;min-height:75svh;align-items:center;padding:clamp(6rem,12vh,11rem) clamp(1.5rem,8vw,9rem);background:linear-gradient(120deg,#080b11,#0d1119 58%,#080a0e);color:#f7f9fc}
+.cinematic-resume-profile-inner{display:grid;width:100%;max-width:1800px;grid-template-columns:1fr 1fr;align-items:end;gap:clamp(3rem,10vw,10rem);margin:0 auto}
+.cinematic-resume-profile-inner>.scroll-story-frame:first-child>h2{max-width:9ch;margin:1rem 0 0;font-size:clamp(3.5rem,8vw,8rem);font-weight:500;line-height:.84;letter-spacing:-.095em}
+.cinematic-resume-profile-facts{display:flex;flex-direction:column;gap:1.4rem;color:rgba(243,247,252,.72);font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.7}
+.cinematic-resume-profile-facts>p,.cinematic-resume-profile-facts>a{display:flex;align-items:center;gap:.7rem;margin:0;color:rgba(243,247,252,.84)}
+.cinematic-resume-profile-facts>p svg,.cinematic-resume-profile-facts>a svg{flex:0 0 auto;color:#89c3ff}
+.cinematic-resume-profile-facts>a:hover{color:#9bcaff}
+.cinematic-resume-profile-facts>div{padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.17)}
+.cinematic-resume-profile-facts>div>span{color:rgba(243,247,252,.44);font-size:.62rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.cinematic-resume-profile-facts>div>p{margin:.65rem 0 0;color:#f7f9fc;font-size:clamp(1rem,1.5vw,1.35rem);line-height:1.8}
+.cinematic-resume-foundations{display:block;min-height:0;padding:clamp(6rem,12vh,11rem) clamp(1.5rem,8vw,9rem);background:#05070b;color:#f7f9fc}
+.cinematic-resume-foundations-heading,.cinematic-resume-foundations>.grid{max-width:1800px;margin-right:auto;margin-left:auto}
+.cinematic-resume-foundations-heading{margin-bottom:clamp(3rem,7vh,6rem)}
+.cinematic-resume-foundations-heading .mb-8.border-b{border-color:rgba(255,255,255,.2)}
+.cinematic-resume-foundations>.grid{gap:clamp(3rem,8vw,8rem)}
+.cinematic-resume-foundations>.grid>div>div{border:0;border-top:1px solid rgba(255,255,255,.18);padding:1.4rem 0 0}
+.cinematic-resume-foundations>.grid>div>div>div>div{border-color:rgba(255,255,255,.18)}
+.cinematic-resume-foundations>.grid>div>div>div>div>p:first-child{font-size:1.05rem}
+.cinematic-resume-foundations>.grid>div>div>div>div>p:nth-child(2){color:rgba(243,247,252,.64)}
+.cinematic-resume-foundations>.grid>div>div>div>div>p:nth-child(3){color:rgba(243,247,252,.4)}
+.cinematic-resume-content>.cinematic-resume-work{min-height:0;padding:clamp(5rem,10vh,9rem) 0 0;background:#080a0e}
+.cinematic-resume-work .cinematic-resume-work-heading{max-width:1800px;margin:0 auto;padding:0 clamp(1.5rem,8vw,9rem) 3rem}
+.cinematic-resume-work .cinematic-resume-work-heading>div{max-width:none;margin:0;border-color:rgba(255,255,255,.2)}
+.cinematic-resume-content .cinematic-resume-cta{display:block;min-height:42svh;margin:0;padding:clamp(5rem,10vh,9rem) clamp(1.5rem,8vw,9rem);border:0;background:#080a0e;color:#f7f9fc}
+.cinematic-resume-cta>div{max-width:1800px;margin:0 auto;border-color:rgba(255,255,255,.2)}
+.cinematic-resume-cta h2{max-width:11ch;font-size:clamp(3rem,6vw,6rem);font-weight:500;line-height:.88;letter-spacing:-.09em}
+.cinematic-career{position:relative;margin:0;background:#03050a;color:#f7f9fc;scroll-margin-top:0}
+.cinematic-career-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#03050a}
+.cinematic-career-art{position:absolute;z-index:-2;inset:-12% -7%;overflow:hidden;pointer-events:none;will-change:transform}
+.cinematic-career-art img{object-fit:cover;object-position:center 52%;filter:saturate(.68) brightness(.68) contrast(1.06)}
+.cinematic-career-grade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.92),rgba(3,5,9,.68) 47%,rgba(3,5,9,.16)),linear-gradient(0deg,rgba(3,5,9,.9),transparent 56%),radial-gradient(ellipse at 74% 40%,rgba(33,102,172,.15),transparent 46%);pointer-events:none}
+.cinematic-career-thread{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;opacity:.65;pointer-events:none}
+.cinematic-career-thread-base,.cinematic-career-thread-progress{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cinematic-career-thread-base{stroke:rgba(145,197,255,.1);stroke-width:3}
+.cinematic-career-thread-progress{stroke:#1681ff;stroke-width:2.5;filter:drop-shadow(0 0 7px rgba(22,129,255,.76))}
+.cinematic-career-topline{position:absolute;z-index:5;top:clamp(1.4rem,4vh,3rem);right:clamp(1.4rem,7vw,8rem);left:clamp(1.4rem,7vw,8rem);display:flex;align-items:center;justify-content:space-between;color:rgba(244,247,251,.62);font-size:.63rem;font-weight:650;letter-spacing:.17em;text-transform:uppercase;pointer-events:none}
+.cinematic-career-topline p{display:flex;align-items:center;gap:.7rem;margin:0}
+.cinematic-career-topline p span{color:#8bc3ff}
+.cinematic-career-topline i{color:rgba(255,255,255,.35);font-style:normal}
+.cinematic-career-track{position:absolute;inset:0}
+.cinematic-career-scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(20rem,.78fr);align-items:end;gap:clamp(3rem,8vw,9rem);padding:clamp(8rem,18vh,13rem) clamp(1.5rem,10vw,11rem) clamp(5rem,12vh,9rem);transform-origin:center}
+.cinematic-career-copy{position:relative;z-index:2;max-width:54rem}
+.cinematic-career-index{display:flex;align-items:center;gap:.65rem;margin:0 0 1.5rem;color:rgba(244,247,251,.62);font-size:.66rem;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
+.cinematic-career-index:first-letter{color:#8bc3ff}
+.cinematic-career-index i{color:#8bc3ff;font-style:normal}
+.cinematic-career-copy h2{max-width:10ch;margin:0;color:#f8faff;font-size:clamp(4rem,9vw,9rem);font-weight:500;line-height:.82;letter-spacing:-.1em;text-wrap:balance}
+.cinematic-career-company{margin:1.5rem 0 0;color:#9acaff;font-size:clamp(1.2rem,2.2vw,2.1rem);letter-spacing:-.035em}
+.cinematic-career-location{display:flex;align-items:center;gap:.55rem;margin:1rem 0 0;color:rgba(243,247,252,.5);font-size:.76rem;letter-spacing:.05em}
+.cinematic-career-location svg{color:#8bc3ff}
+.cinematic-career-details{display:flex;flex-direction:column;gap:0;margin:0;padding:0 0 .2rem;list-style:none}
+.cinematic-career-details li{display:grid;grid-template-columns:2.2rem 1fr;gap:1rem;padding:1.15rem 0;border-top:1px solid rgba(236,244,255,.22)}
+.cinematic-career-details li>span{padding-top:.25rem;color:#8bc3ff;font-size:.6rem;letter-spacing:.12em}
+.cinematic-career-details li>p{margin:0;color:rgba(244,247,251,.79);font-size:clamp(.95rem,1.25vw,1.15rem);line-height:1.65}
+.cinematic-career-scene--reverse{grid-template-columns:minmax(20rem,.78fr) minmax(0,1fr)}
+.cinematic-career-scene--reverse .cinematic-career-copy{grid-column:2;grid-row:1}
+.cinematic-career-scene--reverse .cinematic-career-details{grid-column:1;grid-row:1}
+.cinematic-career-progress{position:absolute;z-index:8;right:clamp(1.4rem,7vw,8rem);bottom:1.35rem;left:clamp(1.4rem,7vw,8rem);height:1px;background:rgba(255,255,255,.22)}
+.cinematic-career-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#4a9bff,#d0e6ff);transform-origin:left}
+.cinematic-career-hint{position:absolute;z-index:5;right:clamp(1.4rem,7vw,8rem);bottom:2rem;margin:0;color:rgba(244,247,251,.53);font-size:.55rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.cinematic-career-hint span{margin-left:.5rem;color:#8bc3ff}
+.cinematic-career-empty{display:grid;min-height:35svh;place-items:center;padding:3rem;color:rgba(244,247,251,.6)}
+.cinematic-career--reduced{height:auto!important}
+.cinematic-career--reduced .cinematic-career-stage{position:relative;height:auto;min-height:0;overflow:hidden;padding:5rem 0 2rem}
+.cinematic-career--reduced .cinematic-career-track{position:relative;inset:auto;display:flex;flex-direction:column;padding:4rem clamp(1.5rem,8vw,9rem)}
+.cinematic-career--reduced .cinematic-career-scene{position:relative;inset:auto;min-height:76svh;padding:4rem 0;opacity:1!important;transform:none!important}
+.cinematic-career--reduced .cinematic-career-progress,.cinematic-career--reduced .cinematic-career-hint{display:none}
+@media(max-width:767px){
+  .cinematic-resume-career>.cinematic-resume-work-heading{padding:5rem 1.35rem 2rem}
+  .cinematic-resume-profile{min-height:0;padding:6rem 1.35rem}
+  .cinematic-resume-profile-inner{grid-template-columns:1fr;gap:3rem}
+  .cinematic-resume-profile-inner>.scroll-story-frame:first-child>h2{font-size:clamp(3.2rem,14vw,5rem)}
+  .cinematic-resume-foundations{padding:5rem 1.35rem}
+  .cinematic-resume-work .cinematic-resume-work-heading{padding:0 1.35rem 2rem}
+  .cinematic-resume-content .cinematic-resume-cta{min-height:0;padding:5rem 1.35rem}
+  .cinematic-career-stage{height:100svh}
+  .cinematic-career-art{inset:-8% -35%;opacity:.8}
+  .cinematic-career-art img{object-position:69% center}
+  .cinematic-career-grade{background:linear-gradient(0deg,rgba(3,5,9,.94),rgba(3,5,9,.62) 66%,rgba(3,5,9,.12)),linear-gradient(90deg,rgba(3,5,9,.42),transparent 65%)}
+  .cinematic-career-thread{opacity:.3}
+  .cinematic-career-topline{top:1.2rem;right:1.25rem;left:1.25rem;font-size:.49rem;letter-spacing:.1em}
+  .cinematic-career-topline p{gap:.4rem}
+  .cinematic-career-scene,.cinematic-career-scene--reverse{grid-template-columns:1fr;align-content:end;gap:1.5rem;padding:7rem 1.35rem 5rem}
+  .cinematic-career-scene--reverse .cinematic-career-copy,.cinematic-career-scene--reverse .cinematic-career-details{grid-column:1;grid-row:auto}
+  .cinematic-career-copy h2{font-size:clamp(3.5rem,15vw,6rem)}
+  .cinematic-career-company{margin-top:.9rem;font-size:1.3rem}
+  .cinematic-career-location{font-size:.68rem}
+  .cinematic-career-details li{grid-template-columns:1.6rem 1fr;gap:.65rem;padding:.8rem 0}
+  .cinematic-career-details li>p{font-size:.88rem;line-height:1.5}
+  .cinematic-career-progress{right:1.25rem;bottom:1rem;left:1.25rem}
+  .cinematic-career-hint{right:1.25rem;bottom:1.45rem;font-size:.48rem;letter-spacing:.1em}
+  .cinematic-career--reduced .cinematic-career-stage{padding:4rem 0 1rem}
+  .cinematic-career--reduced .cinematic-career-track{padding:2rem 1.35rem}
+  .cinematic-career--reduced .cinematic-career-scene,.cinematic-career--reduced .cinematic-career-scene--reverse{min-height:82svh;padding:4rem 0}
+}
 @media(max-width:767px){
   .cinematic-case-details-art,.cinematic-case-toolset-art{inset:-8% -20%;opacity:.52}
   .cinematic-opening-motion{will-change:auto}
