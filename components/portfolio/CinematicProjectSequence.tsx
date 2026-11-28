@@ -102,7 +102,7 @@ function CinematicProjectScene({
 }
 
 /** Full-screen project scenes move horizontally as the viewer scrolls vertically. */
-export function CinematicProjectSequence({ projects }: { projects: Project[] }) {
+export function CinematicProjectSequence({ projects, chapterNumber = "03" }: { projects: Project[]; chapterNumber?: string }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -131,7 +131,7 @@ export function CinematicProjectSequence({ projects }: { projects: Project[] }) 
     >
       <div className="cinematic-reel-stage">
         <div className="cinematic-reel-topline">
-          <p><span>03</span> / Selected work</p>
+          <p><span>{chapterNumber}</span> / Selected work</p>
           <p className="cinematic-reel-counter"><motion.span>{current}</motion.span><span> / {String(projects.length).padStart(2, "0")}</span></p>
         </div>
 

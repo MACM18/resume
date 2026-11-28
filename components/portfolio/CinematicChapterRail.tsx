@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 const chapters = [
   ["intro", "Opening"],
   ["proof", "Perspective"],
+  ["experience", "Practice"],
   ["work", "Selected work"],
   ["story", "Story"],
   ["skills", "Craft"],

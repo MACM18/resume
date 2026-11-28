@@ -8,6 +8,7 @@ import { ChapterArt } from "@/components/portfolio/ChapterArt";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
+import { CinematicAchievementSequence } from "@/components/portfolio/CinematicAchievementSequence";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { CinematicProofSequence } from "@/components/portfolio/CinematicProofSequence";
@@ -147,14 +148,14 @@ function SelectedWork({ projects }: { projects: Project[] }) {
   if (projects.length === 0) {
     return (
       <section id='work' data-chapter='work' className='cinematic-projects-empty'>
-        <p className='cinematic-overline'><span>03</span> Selected work</p>
+        <p className='cinematic-overline'><span>04</span> Selected work</p>
         <h2>The next chapter starts here.</h2>
         <p>New projects are taking shape. In the meantime, get in touch and tell me what you want to make possible.</p>
         <Link href='/contact'>Start a conversation <ArrowUpRight size={17} /></Link>
       </section>
     );
   }
-  return <CinematicProjectSequence projects={projects} />;
+  return <CinematicProjectSequence projects={projects} chapterNumber="04" />;
 }
 
 function CapabilitiesSection({ data }: { data: HomeData }) {
@@ -166,7 +167,7 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
       <div className='cinematic-skills-frame'>
       <Reveal>
         <SectionIntro
-          eyebrow='Capabilities'
+          eyebrow='06 / Capabilities'
           title='The craft behind the screen.'
           description='A connected set of skills, brought together to make useful things feel effortless.'
         />
@@ -200,7 +201,7 @@ function AboutTeaser({ data }: { data: HomeData }) {
       <div aria-hidden='true' className='cinematic-interlude-shade' />
       <Reveal className='cinematic-interlude-frame-reveal'>
       <div className='cinematic-interlude-frame'>
-        <p className='cinematic-overline'><span>04</span> The person behind the work</p>
+        <p className='cinematic-overline'><span>05</span> The person behind the work</p>
         <div className='cinematic-interlude-grid'>
           <h2>First, understand what matters.</h2>
           <div className='cinematic-interlude-copy'>
@@ -209,43 +210,9 @@ function AboutTeaser({ data }: { data: HomeData }) {
           </div>
         </div>
         <ChapterArt variant='story' className='cinematic-interlude-trace' />
-        <span className='cinematic-interlude-index'>04 <i>/</i> 06</span>
+        <span className='cinematic-interlude-index'>05 <i>/</i> 07</span>
       </div>
       </Reveal>
-    </section>
-  );
-}
-
-function AchievementsRow({ data }: { data: HomeData }) {
-  if (data.achievements.length === 0) return null;
-
-  return (
-    <section id='experience' className='cinematic-achievements relative isolate overflow-hidden'>
-      <span aria-hidden='true' className='cinematic-achievements-watermark'>02</span>
-      <div className='cinematic-achievements-frame'>
-        <Reveal className='cinematic-achievements-heading-reveal'>
-          <header className='cinematic-achievements-heading'>
-            <p className='cinematic-overline'><span>02</span> / In practice</p>
-            <h2>Work that<br />moves things forward.</h2>
-            <p>Selected moments where the craft met a real need.</p>
-          </header>
-        </Reveal>
-        <div className='cinematic-achievements-sequence'>
-          {data.achievements.slice(0, 3).map((achievement, index) => (
-            <Reveal key={achievement.title} className='cinematic-achievement-reveal' delay={index * 0.07}>
-              <article className='cinematic-achievement-entry'>
-                <span className='cinematic-achievement-index'>{String(index + 1).padStart(2, '0')}</span>
-                <p className='cinematic-achievement-metric'>{achievement.metric}</p>
-                <div className='cinematic-achievement-copy'>
-                  <h3>{achievement.title}</h3>
-                  <p>{achievement.description}</p>
-                </div>
-                <span className='cinematic-achievement-marker' aria-hidden='true'><span /></span>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
@@ -259,7 +226,7 @@ function HomeCTA({ data }: { data: HomeData }) {
         <div className='story-contact-card'>
           <div className='story-contact-copy'>
             <ChapterArt variant='contact' className='contact-svg-scene' />
-            <p className='story-kicker'><span>06</span> / Start a conversation</p>
+            <p className='story-kicker'><span>07</span> / Start a conversation</p>
             <h2>{data.callToAction.title || "Have a project in mind?"}</h2>
             <p className='story-contact-description'>{data.callToAction.description || "Tell me what you are working on and where you want to take it."}</p>
             <div className='story-contact-aside'>
@@ -339,7 +306,7 @@ export default function HomeClient({
             currentWork={initialWork}
             projectCount={initialProjects.length}
           />
-          <AchievementsRow data={homePageData} />
+          <CinematicAchievementSequence achievements={homePageData.achievements} />
           <SelectedWork projects={selectedProjects} />
           <AboutTeaser data={homePageData} />
           <CapabilitiesSection data={homePageData} />

@@ -114,7 +114,7 @@ export function CinematicProofSequence({
           ))}
         </div>
         <div className="cinematic-proof-footer">
-          <span>02 / 06 <i>—</i> Perspective</span>
+          <span>02 / 07 <i>—</i> Perspective</span>
           <span className="cinematic-proof-scroll-cue">Scroll to continue <b aria-hidden="true">↓</b></span>
         </div>
         <div className="cinematic-proof-progress" aria-hidden="true"><motion.span style={{ scaleX: scrollYProgress }} /></div>
