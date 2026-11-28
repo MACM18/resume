@@ -1,11 +1,9 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import { useRef } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { LuChevronLeft as ChevronLeft, LuChevronRight as ChevronRight, LuPause as Pause, LuPlay as Play, LuX as X } from "react-icons/lu";
-import { Button } from "@/components/ui/button";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 interface GalleryImage {
   id: string;
@@ -28,6 +26,8 @@ export function GalleryLightbox({
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isAutoplay, setIsAutoplay] = useState(false);
   const tileRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: tileRef,
@@ -42,6 +42,11 @@ export function GalleryLightbox({
   useEffect(() => {
     if (!isOpen) return;
 
+    const tile = tileRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
       if (e.key === "ArrowRight") {
@@ -50,11 +55,28 @@ export function GalleryLightbox({
       if (e.key === "ArrowLeft") {
         setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
       }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>("button:not(:disabled), [href], [tabindex]:not([tabindex='-1'])");
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, currentIndex, images.length]);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      tile?.focus();
+    };
+  }, [isOpen, images.length]);
 
   // Autoplay timer
   useEffect(() => {
@@ -75,8 +97,8 @@ export function GalleryLightbox({
     setCurrentIndex((prev) => (prev + 1) % images.length);
   }, [images.length]);
 
-  if (!isOpen) {
-    return (
+  return (
+    <>
       <motion.div
         ref={tileRef}
         style={{ y: tileY, opacity: tileOpacity }}
@@ -118,124 +140,76 @@ export function GalleryLightbox({
           </div>
         </div>
       </motion.div>
-    );
-  }
-
-  return (
-    <>
-      {/* Modal backdrop */}
-      <div
-        className='fixed inset-0 bg-black/80 z-50 backdrop-blur-sm'
-        onClick={() => setIsOpen(false)}
-      />
-
-      {/* Modal content */}
-      <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
-        <div
-          className='relative w-full h-full max-w-6xl max-h-[90vh] flex flex-col bg-background rounded-xl overflow-hidden shadow-2xl'
-          onClick={(e) => e.stopPropagation()}
+      <AnimatePresence mode="wait">
+      {isOpen && (
+        <motion.div
+          className="cinematic-lightbox"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.35 }}
         >
-          {/* Header with album name and close */}
-          <div className='flex items-center justify-between p-4 border-b border-foreground/10'>
-            <div>
-              <h2 className='text-xl font-bold'>{albumName}</h2>
-              <p className='text-sm text-foreground/60'>
-                {currentIndex + 1} / {images.length}
-              </p>
-            </div>
-            <div className='flex gap-2'>
-              <Button
-                variant='ghost'
-                size='sm'
-                onClick={() => setIsAutoplay(!isAutoplay)}
-                title={isAutoplay ? "Stop autoplay" : "Start autoplay"}
-              >
-                {isAutoplay ? <Pause size={18} /> : <Play size={18} />}
-              </Button>
-              <Button
-                variant='ghost'
-                size='sm'
-                onClick={() => setIsOpen(false)}
-              >
-                <X size={20} />
-              </Button>
-            </div>
-          </div>
+          <button className="cinematic-lightbox-backdrop" aria-label="Close image viewer" onClick={() => setIsOpen(false)} />
+          <motion.div
+            ref={dialogRef}
+            className="cinematic-lightbox-frame"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cinematic-lightbox-title"
+            initial={reduceMotion ? undefined : { y: 24, scale: 0.985 }}
+            animate={reduceMotion ? undefined : { y: 0, scale: 1 }}
+            exit={reduceMotion ? undefined : { y: 12, scale: 0.99 }}
+            transition={{ duration: reduceMotion ? 0 : 0.45, ease: [0.2, 0.75, 0.2, 1] }}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="cinematic-lightbox-header">
+              <div>
+                <p className="cinematic-lightbox-kicker">Visual archive <span>/</span> {String(currentIndex + 1).padStart(2, "0")} of {String(images.length).padStart(2, "0")}</p>
+                <h2 id="cinematic-lightbox-title">{albumName}</h2>
+              </div>
+              <div className="cinematic-lightbox-tools">
+                <button className="cinematic-lightbox-control cinematic-lightbox-autoplay" onClick={() => setIsAutoplay((value) => !value)} aria-label={isAutoplay ? "Pause slideshow" : "Play slideshow"} title={isAutoplay ? "Pause slideshow" : "Play slideshow"}>
+                  {isAutoplay ? <Pause size={16} /> : <Play size={16} />}<span>{isAutoplay ? "Pause" : "Play"}</span>
+                </button>
+                <button ref={closeRef} className="cinematic-lightbox-control cinematic-lightbox-close" onClick={() => setIsOpen(false)} aria-label="Close viewer" title="Close viewer"><X size={20} /></button>
+              </div>
+            </header>
 
-          {/* Image display */}
-          <div className='flex-1 flex items-center justify-center min-h-0 p-4'>
-            <div className='relative w-full h-full'>
-              <Image
-                key={currentImage.id}
-                src={currentImage.url}
-                alt={`Photo ${currentIndex + 1}`}
-                fill
-                className='object-contain animate-in fade-in duration-300'
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Footer with navigation and metadata */}
-          <div className='flex items-center justify-between p-4 border-t border-foreground/10'>
-            <Button
-              variant='outline'
-              size='sm'
-              onClick={goToPrev}
-              disabled={images.length <= 1}
-              title='Previous (← arrow key)'
-            >
-              <ChevronLeft size={18} />
-            </Button>
-
-            <div className='flex flex-col items-center'>
-              <p className='text-xs text-foreground/60'>
-                {new Date(currentImage.createdAt).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </p>
+            <div className="cinematic-lightbox-stage">
+              <button className="cinematic-lightbox-arrow cinematic-lightbox-previous" onClick={goToPrev} disabled={images.length <= 1} aria-label="Previous image"><ChevronLeft size={25} /></button>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={currentImage.id}
+                  className="cinematic-lightbox-image"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.975, x: 18 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99, x: -12 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.2, 0.75, 0.2, 1] }}
+                >
+                  <Image src={currentImage.url} alt={`${albumName}, image ${currentIndex + 1}`} fill sizes="(max-width: 767px) 100vw, 90vw" priority className="object-contain" />
+                </motion.div>
+              </AnimatePresence>
+              <button className="cinematic-lightbox-arrow cinematic-lightbox-next" onClick={goToNext} disabled={images.length <= 1} aria-label="Next image"><ChevronRight size={25} /></button>
+              <div className="cinematic-lightbox-caption">
+                <span>{new Date(currentImage.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
+                <span>{String(currentIndex + 1).padStart(2, "0")} <i>/</i> {String(images.length).padStart(2, "0")}</span>
+              </div>
             </div>
 
-            <Button
-              variant='outline'
-              size='sm'
-              onClick={goToNext}
-              disabled={images.length <= 1}
-              title='Next (→ arrow key)'
-            >
-              <ChevronRight size={18} />
-            </Button>
-          </div>
-
-          {/* Thumbnail strip */}
-          {images.length > 1 && (
-            <div className='border-t border-foreground/10 p-3 bg-background/50 overflow-x-auto'>
-              <div className='flex gap-2'>
-                {images.map((img, idx) => (
-                  <button
-                    key={img.id}
-                    onClick={() => setCurrentIndex(idx)}
-                    className={`relative h-16 w-16 flex-shrink-0 rounded border-2 overflow-hidden transition-all duration-200 ${
-                      idx === currentIndex
-                        ? "border-primary"
-                        : "border-foreground/20 hover:border-foreground/40"
-                    }`}
-                  >
-                    <Image
-                      src={img.url}
-                      alt={`Thumbnail ${idx + 1}`}
-                      fill
-                      className='object-cover'
-                    />
+            {images.length > 1 && (
+              <div className="cinematic-lightbox-filmstrip" aria-label="Choose an image">
+                {images.map((img, index) => (
+                  <button key={img.id} onClick={() => setCurrentIndex(index)} className={index === currentIndex ? "is-active" : ""} aria-label={`Show image ${index + 1}`} aria-current={index === currentIndex ? "true" : undefined}>
+                    <Image src={img.url} alt="" fill sizes="88px" className="object-cover" />
                   </button>
                 ))}
               </div>
-            </div>
-          )}
-        </div>
-      </div>
+            )}
+            <div className="cinematic-lightbox-progress" aria-hidden="true"><motion.span animate={{ scaleX: (currentIndex + 1) / images.length }} transition={{ duration: reduceMotion ? 0 : 0.35 }} /></div>
+          </motion.div>
+        </motion.div>
+      )}
+      </AnimatePresence>
     </>
   );
 }

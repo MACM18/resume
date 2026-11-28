@@ -23,26 +23,33 @@ export function ScrollStoryFrame({
   const progress = useTransform(scrollYProgress, (value) =>
     Math.max(0, Math.min(1, value - delay * 1.6)),
   );
-  // Keep the scene visibly tied to scroll even when the OS asks for less motion.
-  // In that mode, use a gentle fade and small drift instead of a large camera move.
+  // Keep each scene visibly tied to scroll. Reduced-motion mode keeps the same
+  // reveal timing with smaller movement, rather than switching the scene off.
   const opacity = useTransform(
     progress,
-    [0, 0.2, 0.78, 1],
-    reduceMotion ? [0.48, 1, 1, 0.48] : [0.12, 1, 1, 0.18],
+    [0, 0.24, 0.72, 1],
+    reduceMotion ? [0.36, 1, 1, 0.7] : [0.04, 1, 1, 0.08],
   );
   const y = useTransform(
     progress,
-    [0, 0.2, 0.78, 1],
-    reduceMotion ? ["1.5vw", "0vw", "0vw", "-1.5vw"] : ["8vw", "0vw", "0vw", "-7vw"],
+    [0, 0.24, 0.72, 1],
+    reduceMotion ? ["1.5rem", "0rem", "0rem", "-1rem"] : ["15vh", "0vh", "0vh", "-12vh"],
   );
-  const scale = useTransform(progress, [0, 0.2, 0.78, 1], reduceMotion ? [1, 1, 1, 1] : [0.88, 1, 1, 0.92]);
-  const rotate = useTransform(progress, [0, 0.2, 0.78, 1], reduceMotion ? [0, 0, 0, 0] : [3, 0, 0, -2.5]);
+  const scale = useTransform(progress, [0, 0.24, 0.72, 1], reduceMotion ? [0.985, 1, 1, 0.99] : [0.78, 1, 1, 0.94]);
+  const rotateX = useTransform(progress, [0, 0.24, 0.72, 1], reduceMotion ? [0.5, 0, 0, -0.5] : [9, 0, 0, -5]);
+  const clipPath = useTransform(
+    progress,
+    [0, 0.24, 0.72, 1],
+    reduceMotion
+      ? ["inset(4% 0 4% 0)", "inset(0 0 0 0)", "inset(0 0 0 0)", "inset(3% 0 3% 0)"]
+      : ["inset(12% 0 12% 0 round 1.5rem)", "inset(0 0 0 0 round 0rem)", "inset(0 0 0 0 round 0rem)", "inset(8% 0 8% 0 round 1.2rem)"],
+  );
 
   return (
     <motion.div
       ref={ref}
       className={`scroll-story-frame ${className}`}
-      style={{ opacity, y, scale, rotate }}
+      style={{ opacity, y, scale, rotateX, clipPath }}
     >
       {children}
     </motion.div>

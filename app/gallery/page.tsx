@@ -8,6 +8,7 @@ import { normalizeDomain } from "@/lib/utils";
 import AlbumSelector from "@/components/AlbumSelector";
 import ClientGallerySection from "@/components/ClientGallerySection";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
+import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 
 export const dynamic = "force-dynamic";
 
@@ -65,14 +66,14 @@ export default async function GalleryPage(props: GalleryPageProps) {
 
   return (
     <main className='portfolio-page cinematic-gallery-page relative min-h-screen pb-20'>
-      <section className='cinematic-gallery-opening relative isolate flex min-h-[78svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20'>
+      <section className='cinematic-gallery-opening relative isolate flex min-h-[100svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20'>
         <CinematicArtwork variant='work' className='cinematic-gallery-art' />
         <div aria-hidden='true' className='cinematic-gallery-shade' />
-        <div className='relative z-10 mx-auto w-full max-w-[1700px]'>
+        <CinematicOpeningFrame className='relative z-10 mx-auto w-full max-w-[1700px]'>
           <p className='cinematic-overline'><span>01</span> The visual archive</p>
           <h1 className='cinematic-gallery-title'>Images, held<br />in time.</h1>
           <p className='cinematic-gallery-count'>{images.length} photograph{images.length !== 1 ? "s" : ""} <i>·</i> {Object.keys(grouped).length} album{Object.keys(grouped).length !== 1 ? "s" : ""}</p>
-        </div>
+        </CinematicOpeningFrame>
       </section>
 
       {/* Content Section */}

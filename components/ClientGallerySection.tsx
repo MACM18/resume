@@ -1,6 +1,7 @@
 "use client";
 
 import { GalleryLightbox } from "./GalleryLightbox";
+import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 
 interface ImageRecord {
   id: string;
@@ -21,15 +22,13 @@ export default function ClientGallerySection({
       {Object.entries(grouped).map(([album, imgs]) => (
         <section key={album} className='scroll-mt-20'>
           {/* Album header */}
-          <div className='mb-8'>
-            <div className='flex items-baseline gap-3 mb-2'>
-              <h2 className='text-3xl font-bold'>{album}</h2>
-              <span className='text-sm text-foreground/50 font-medium'>
-                {imgs.length} photo{imgs.length !== 1 ? "s" : ""}
-              </span>
+          <ScrollStoryFrame className='cinematic-gallery-album-heading'>
+            <div className='cinematic-gallery-album-title'>
+              <p className='cinematic-overline'>Album / {String(imgs.length).padStart(2, '0')} frames</p>
+              <h2>{album}</h2>
             </div>
-            <div className='w-12 h-1 bg-gradient-to-r from-primary to-transparent rounded-full' />
-          </div>
+            <span className='cinematic-gallery-album-mark' aria-hidden='true' />
+          </ScrollStoryFrame>
 
           {/* Image grid with lightbox */}
           <div className='cinematic-gallery-masonry'>
