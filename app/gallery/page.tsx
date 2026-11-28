@@ -7,6 +7,7 @@ import {
 import { normalizeDomain } from "@/lib/utils";
 import AlbumSelector from "@/components/AlbumSelector";
 import ClientGallerySection from "@/components/ClientGallerySection";
+import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 
 export const dynamic = "force-dynamic";
 
@@ -63,26 +64,20 @@ export default async function GalleryPage(props: GalleryPageProps) {
   });
 
   return (
-    <div className='min-h-screen relative pb-20'>
-      {/* Hero Section */}
-      <section className='pt-32 pb-20 px-6'>
-        <div className='max-w-6xl mx-auto'>
-          <div className='text-center max-w-3xl mx-auto'>
-            <h1 className='text-5xl md:text-6xl lg:text-7xl font-bold mb-6 tracking-tight'>
-              Gallery
-            </h1>
-            <p className='text-xl md:text-2xl text-foreground/60 font-light leading-relaxed'>
-              {images.length} photo{images.length !== 1 ? "s" : ""} across{" "}
-              {Object.keys(grouped).length} album
-              {Object.keys(grouped).length !== 1 ? "s" : ""}
-            </p>
-          </div>
+    <main className='portfolio-page cinematic-gallery-page relative min-h-screen pb-20'>
+      <section className='cinematic-gallery-opening relative isolate flex min-h-[78svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20'>
+        <CinematicArtwork variant='work' className='cinematic-gallery-art' />
+        <div aria-hidden='true' className='cinematic-gallery-shade' />
+        <div className='relative z-10 mx-auto w-full max-w-[1700px]'>
+          <p className='cinematic-overline'><span>01</span> The visual archive</p>
+          <h1 className='cinematic-gallery-title'>Images, held<br />in time.</h1>
+          <p className='cinematic-gallery-count'>{images.length} photograph{images.length !== 1 ? "s" : ""} <i>·</i> {Object.keys(grouped).length} album{Object.keys(grouped).length !== 1 ? "s" : ""}</p>
         </div>
       </section>
 
       {/* Content Section */}
-      <section className='px-6 pb-20'>
-        <div className='max-w-6xl mx-auto'>
+      <section className='cinematic-gallery-content px-6 pb-20 md:px-16'>
+        <div className='mx-auto max-w-[1700px]'>
           {images.length === 0 ? (
             <div className='text-center py-12'>
               <p className='text-foreground/60 mb-4'>
@@ -104,6 +99,6 @@ export default async function GalleryPage(props: GalleryPageProps) {
           )}
         </div>
       </section>
-    </div>
+    </main>
   );
 }
