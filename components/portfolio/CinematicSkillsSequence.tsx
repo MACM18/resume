@@ -20,12 +20,15 @@ function SkillWord({
   reverse: boolean;
   reducedMotion: boolean;
 }) {
-  const start = Math.min(0.78, 0.12 + index * 0.025);
-  const opacity = useTransform(progress, [0, start, Math.min(0.94, start + 0.16), 1], [0, 0, 0.68, 1]);
-  const x = useTransform(progress, [0, 1], reducedMotion ? [reverse ? "-0.5rem" : "0.5rem", "0rem"] : [reverse ? "-2.5rem" : "2.5rem", "0rem"]);
-  const y = useTransform(progress, [0, 1], reducedMotion ? ["0.35rem", "0rem"] : ["1.2rem", "0rem"]);
+  const start = Math.min(0.72, 0.08 + index * 0.035);
+  const opacity = useTransform(progress, [0, start, Math.min(0.94, start + 0.18), 1], [0, 0, 0.72, 1]);
+  const x = useTransform(progress, [0, start, 1], reducedMotion ? [reverse ? "-0.5rem" : "0.5rem", "0rem", "0rem"] : [reverse ? "-5vw" : "5vw", "0vw", "0vw"]);
+  const y = useTransform(progress, [0, start, 1], reducedMotion ? ["0.35rem", "0rem", "0rem"] : ["4vh", "0vh", "0vh"]);
+  const scale = useTransform(progress, [0, start, 1], reducedMotion ? [0.96, 1, 1] : [0.72, 1, 1]);
+  const rotate = useTransform(progress, [0, start, 1], reducedMotion ? [0, 0, 0] : [reverse ? -9 : 9, 0, 0]);
+  const blur = useTransform(progress, [0, start, Math.min(0.96, start + 0.2), 1], reducedMotion ? ["1px", "0px", "0px", "0px"] : ["10px", "7px", "0px", "0px"]);
 
-  return <motion.span style={{ opacity, x, y }}>{word}</motion.span>;
+  return <motion.span style={{ opacity, x, y, scale, rotate, filter: blur }}>{word}</motion.span>;
 }
 
 function CapabilityScene({
@@ -41,7 +44,9 @@ function CapabilityScene({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   reducedMotion: boolean;
 }) {
-  const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
+  const active = useTransform(progress, (value) =>
+    count === 1 ? Math.max(0, Math.min(1, value)) : scrollSceneActivity(value, index, count),
+  );
   const opacity = useTransform(active, [0, 0.45, 1], reducedMotion ? [0.12, 0.72, 1] : [0, 0.7, 1]);
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["14vh", "0vh"]);
   const scale = useTransform(active, [0, 1], reducedMotion ? [0.99, 1] : [0.9, 1]);
@@ -122,7 +127,6 @@ export function CinematicSkillsSequence({ expertise }: { expertise: Expertise[] 
             />
           ))}
         </div>
-        <div className="cinematic-capabilities-spine" aria-hidden="true"><motion.span style={{ scaleY: scrollYProgress }} /></div>
         <div className="cinematic-capabilities-footer">
           <span>06 / 07 <i>—</i> The craft</span>
           <span>Scroll to reveal each layer <b aria-hidden="true">↓</b></span>
