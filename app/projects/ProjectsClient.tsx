@@ -21,7 +21,7 @@ export default function ProjectsClient({ initialProfile, initialProjects, hostna
     <main className="portfolio-page cinematic-projects-page min-h-screen">
       <CinematicChapterRail chapters={[["intro", "Opening"], ["work", "Projects"], ["ending", "Next scene"]]} />
       <section id="intro" data-chapter="intro" className="cinematic-projects-opening relative isolate flex min-h-[100svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20">
-        <CinematicArtwork variant="work" className="cinematic-projects-art" />
+        <CinematicArtwork variant="projects" className="cinematic-projects-art" />
         <div aria-hidden="true" className="cinematic-projects-shade" />
         <CinematicOpeningFrame className="relative z-10 mx-auto w-full max-w-[1700px]">
           <p className="cinematic-overline"><span>01</span> Selected work <span>/ {String(projects.length).padStart(2, "0")} chapters</span></p>

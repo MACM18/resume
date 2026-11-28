@@ -4,12 +4,13 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 
-type ArtworkVariant = "hero" | "opening" | "work" | "story" | "skills" | "contact" | "atmosphere";
+type ArtworkVariant = "hero" | "opening" | "work" | "projects" | "story" | "skills" | "contact" | "atmosphere";
 
 const artwork = {
   hero: "/images/cinematic-opening-v7.webp",
   opening: "/images/cinematic-opening.webp",
   work: "/images/cinematic-work-v2.webp",
+  projects: "/images/cinematic-project-gallery-v1.webp",
   story: "/images/cinematic-story-v2.webp",
   skills: "/images/cinematic-skills.webp",
   contact: "/images/cinematic-contact-v2.webp",
@@ -48,7 +49,7 @@ export function CinematicArtwork({
         src={artwork[variant]}
         alt=""
         fill
-        priority={variant === "opening" || variant === "hero"}
+        priority={variant === "opening" || variant === "hero" || variant === "projects"}
         sizes="100vw"
         quality={75}
         draggable={false}
