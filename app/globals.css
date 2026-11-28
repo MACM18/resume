@@ -1703,6 +1703,35 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 }
 @media(prefers-reduced-motion:reduce){.cinematic-opening-thread-light{animation:none}}
 
+/* Proof chapter: an animated career trace moves behind each full-frame metric. */
+.cinematic-proof-stage::before{background:radial-gradient(ellipse at 72% 58%,rgba(14,65,122,.16),transparent 44%),linear-gradient(0deg,rgba(3,5,9,.3),transparent 36%,rgba(3,5,9,.14));mask-image:none}
+.cinematic-proof-stage::after{background:linear-gradient(90deg,rgba(3,5,9,.6),rgba(3,5,9,.08) 62%,rgba(3,5,9,.18)),linear-gradient(0deg,rgba(3,5,9,.82),transparent 26%,transparent 75%,rgba(3,5,9,.52))}
+.cinematic-proof-art img{filter:saturate(.68) brightness(.62) contrast(1.12)}
+.cinematic-proof-focus{top:clamp(5.5rem,13vh,10rem);left:clamp(1.5rem,8vw,9rem);max-width:min(36rem,40vw);padding-left:1.15rem;border-left:1px solid rgba(131,186,255,.7)}
+.cinematic-proof-focus .cinematic-overline{letter-spacing:.2em}
+.cinematic-proof-beat{inset:23% clamp(1.5rem,8vw,9rem) 14%;display:grid;width:auto;grid-template-columns:minmax(0,1.1fr) minmax(20rem,.9fr);align-content:center;align-items:center;gap:clamp(1rem,4vw,5rem);transform-origin:center}
+.cinematic-proof-beat-index{top:-2rem;left:0;color:rgba(244,248,253,.65)}
+.cinematic-proof-beat-metric{position:relative;z-index:1;align-self:center;font-size:clamp(10rem,24vw,28rem);line-height:.72;letter-spacing:-.15em;text-shadow:0 12px 60px rgba(0,0,0,.62),0 0 85px rgba(37,123,222,.2)}
+.cinematic-proof-beat-copy{position:relative;z-index:2;max-width:35rem;padding:1.2rem 0 1.2rem clamp(1.2rem,3vw,3rem);border-left:1px solid rgba(192,218,249,.35)}
+.cinematic-proof-beat-copy h2{max-width:8ch;font-size:clamp(3.1rem,6vw,7rem);line-height:.84}
+.cinematic-proof-beat-copy>p{margin-top:1.2rem}
+.cinematic-proof-beat-copy .cinematic-proof-beat-description{max-width:27rem;margin-top:1rem}
+.cinematic-proof-traverse{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;mask-image:linear-gradient(180deg,transparent 8%,black 28%,black 79%,transparent 95%)}
+.cinematic-proof-traverse path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cinematic-proof-traverse-glow{stroke:rgba(46,132,242,.35);stroke-width:16;filter:blur(10px)}
+.cinematic-proof-traverse-line{stroke:rgba(157,202,255,.67);stroke-width:1.6;filter:drop-shadow(0 0 8px rgba(54,134,235,.82))}
+.cinematic-proof-progress span{background:linear-gradient(90deg,#4a9bff,#edf6ff,#4a9bff)}
+@media(max-width:767px){
+  .cinematic-proof-focus{top:5.5rem;left:1.25rem;max-width:76vw}
+  .cinematic-proof-beat{inset:28% 1.35rem 18%;grid-template-columns:1fr;align-content:center;align-items:start;gap:1.5rem}
+  .cinematic-proof-beat-index{top:-2.2rem}
+  .cinematic-proof-beat-metric{font-size:clamp(8rem,38vw,13rem)}
+  .cinematic-proof-beat-copy{max-width:29rem;padding:.5rem 0 .5rem 1rem;border-left:1px solid rgba(192,218,249,.45)}
+  .cinematic-proof-beat-copy h2{font-size:clamp(2.8rem,12vw,4.8rem)}
+  .cinematic-proof-traverse{inset:0 -18%;width:136%}
+  .cinematic-proof-traverse-glow{stroke-width:11}
+}
+
 /* Skills play as one pinned sequence, with each discipline entering as a new shot. */
 .cinematic-capabilities{position:relative;min-height:0;margin:0;padding:0;background:#05080d;color:#f7f9fc;scroll-margin-top:0}
 .cinematic-capabilities-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#05080d}

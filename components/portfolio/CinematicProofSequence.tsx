@@ -79,6 +79,8 @@ export function CinematicProofSequence({
   const artworkY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1vh", "-1vh"] : ["5vh", "-7vh"]);
   const beamX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["-10vw", "10vw"] : ["-78vw", "105vw"]);
   const beamOpacity = useTransform(scrollYProgress, [0, 0.12, 0.82, 1], reducedMotion ? [0, 0.08, 0.08, 0] : [0, 0.56, 0.28, 0]);
+  const traverse = useTransform(scrollYProgress, [0.04, 0.92], [0, 1]);
+  const traverseOpacity = useTransform(scrollYProgress, [0, 0.12, 0.82, 1], [0, 0.82, 0.64, 0]);
 
   return (
     <section
@@ -94,8 +96,10 @@ export function CinematicProofSequence({
           <Image src="/images/cinematic-proof-v3.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
         </motion.div>
         <motion.div className="cinematic-proof-beam" aria-hidden="true" style={{ x: beamX, opacity: beamOpacity }} />
-        <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--one" />
-        <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--two" />
+        <motion.svg className="cinematic-proof-traverse" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" style={{ opacity: traverseOpacity }}>
+          <motion.path className="cinematic-proof-traverse-glow" d="M-80 780 C180 780 190 590 405 590 S650 830 820 720 S1010 390 1190 430 S1390 740 1530 620 S1720 310 2000 325" style={{ pathLength: traverse }} />
+          <motion.path className="cinematic-proof-traverse-line" d="M-80 780 C180 780 190 590 405 590 S650 830 820 720 S1010 390 1190 430 S1390 740 1530 620 S1720 310 2000 325" style={{ pathLength: traverse }} />
+        </motion.svg>
         <div className="cinematic-proof-topline">
           <p><span>02</span> / Evidence in practice</p>
           <p><motion.span>{current}</motion.span> / {String(items.length).padStart(2, "0")}</p>
