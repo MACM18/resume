@@ -45,7 +45,7 @@ export function CinematicArtwork({
         fill
         priority={variant === "opening" || variant === "hero"}
         sizes="100vw"
-        quality={82}
+        quality={75}
         draggable={false}
         className="cinematic-artwork-image"
       />

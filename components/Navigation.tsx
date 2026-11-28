@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChapterNavigation } from "@/components/ChapterNavigation";
 
 const siteLinks = [
   { path: "/", label: "Home" },
@@ -15,7 +14,7 @@ const siteLinks = [
 export function Navigation() {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return null;
-  if (pathname === "/") return <ChapterNavigation />;
+  if (pathname === "/") return null;
 
   return <>
     <div className="fixed inset-x-0 top-4 z-50 hidden justify-center px-4 lg:flex">
