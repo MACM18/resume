@@ -2242,6 +2242,13 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 }
 .cinematic-opening-title{line-height:.84!important}
 .cinematic-about-deck,.cinematic-narrative-beats article>p{letter-spacing:-.018em}
+.cinematic-reel-topline,.cinematic-case-sequence-topline,.cinematic-proof-topline,
+.cinematic-achievements-topline,.cinematic-story-topline,.cinematic-project-film-topline,
+.cinematic-capabilities-topline,.cinematic-contact-topline,.cinematic-narrative-topline,
+.cinematic-studio-invite-topline,.cinematic-gallery-reel-topline,
+.cinematic-resume-interlude-topline,.cinematic-career-topline{
+  top:clamp(5rem,9vh,6.5rem);
+}
 .cinematic-chapter-thread-track{stroke:rgba(197,220,250,.44);stroke-width:1.5}
 .cinematic-chapter-thread-draw{stroke:#63aaff;stroke-width:3;filter:drop-shadow(0 0 7px rgba(67,145,255,.9)) drop-shadow(0 0 18px rgba(42,115,224,.45))}
 .cinematic-chapter-link{padding-right:1.15rem}
@@ -2299,6 +2306,11 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-project-film-shot:nth-of-type(even) .cinematic-project-film-copy{right:auto;left:1.5rem}
 }
 @media(max-width:767px){
+  .cinematic-reel-topline,.cinematic-case-sequence-topline,.cinematic-proof-topline,
+  .cinematic-achievements-topline,.cinematic-story-topline,.cinematic-project-film-topline,
+  .cinematic-capabilities-topline,.cinematic-narrative-topline,
+  .cinematic-studio-invite-topline,.cinematic-gallery-reel-topline,
+  .cinematic-resume-interlude-topline,.cinematic-career-topline{top:4.65rem}
   .cinematic-opening-title{font-size:clamp(4.4rem,18vw,8rem);line-height:.86!important}
   .cinematic-project-film-art,.cinematic-project-film-shot:nth-of-type(even) .cinematic-project-film-art{inset:0 0 58%;border:0;border-radius:0;box-shadow:none}
   .cinematic-project-film-art img{object-position:center 42%}
