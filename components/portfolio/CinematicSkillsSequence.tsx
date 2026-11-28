@@ -102,7 +102,7 @@ function CapabilityScene({
   );
 }
 
-export function CinematicSkillsSequence({ expertise }: { expertise: Expertise[] }) {
+export function CinematicSkillsSequence({ expertise, chapter = "06", chapterCount = "07" }: { expertise: Expertise[]; chapter?: string; chapterCount?: string }) {
   const items = expertise;
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -136,7 +136,7 @@ export function CinematicSkillsSequence({ expertise }: { expertise: Expertise[] 
         <div className="cinematic-capabilities-grade" aria-hidden="true" />
         <motion.div className="cinematic-capabilities-beam" aria-hidden="true" style={{ x: beamX, opacity: beamOpacity }} />
         <div className="cinematic-capabilities-topline">
-          <p><span>06</span> / The craft</p>
+          <p><span>{chapter}</span> / The craft</p>
           <p><motion.span>{current}</motion.span> / {String(items.length).padStart(2, "0")}</p>
         </div>
         <motion.header className="cinematic-capabilities-heading" style={{ y: headingY, opacity: headingOpacity }}>
@@ -156,7 +156,7 @@ export function CinematicSkillsSequence({ expertise }: { expertise: Expertise[] 
           ))}
         </div>
         <div className="cinematic-capabilities-footer">
-          <span>06 / 07 <i>—</i> The craft</span>
+          <span>{chapter} / {chapterCount} <i>—</i> The craft</span>
           <span>Scroll to reveal each layer <b aria-hidden="true">↓</b></span>
         </div>
         <div className="cinematic-capabilities-progress" aria-hidden="true"><motion.span style={{ scaleX: scrollYProgress }} /></div>

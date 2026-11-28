@@ -7,7 +7,7 @@ import { LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { useRef } from "react";
 
 /** A scroll-pinned final shot introducing MACM Studio. */
-export function CinematicStudioInvite() {
+export function CinematicStudioInvite({ chapter = "08", chapterCount = "08" }: { chapter?: string; chapterCount?: string }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -44,7 +44,7 @@ export function CinematicStudioInvite() {
           <span>Colombo <i>·</i> Worldwide</span>
         </div>
         <motion.div className="cinematic-studio-invite-copy" style={{ opacity: titleOpacity, x: titleX, y: titleY }}>
-          <p className="cinematic-overline"><span>08</span> The work continues</p>
+          <p className="cinematic-overline"><span>{chapter}</span> The work continues</p>
           <h2><motion.span style={{ clipPath: revealFirst }}>Digital work,</motion.span><motion.span style={{ clipPath: revealSecond }}>made useful.</motion.span></h2>
           <motion.p className="cinematic-studio-invite-description" style={{ opacity: copyOpacity, y: copyY }}>
             At macm.lk, design and development come together for businesses that need a clear, maintainable digital presence.
@@ -55,7 +55,7 @@ export function CinematicStudioInvite() {
           </motion.div>
         </motion.div>
         <div className="cinematic-studio-invite-footer">
-          <span>08 / 08 <i>—</i> End credits</span>
+          <span>{chapter} / {chapterCount} <i>—</i> End credits</span>
           <span>Scroll to close <b aria-hidden="true">↓</b></span>
         </div>
         <div className="cinematic-studio-invite-progress" aria-hidden="true"><motion.span style={{ scaleX: scrollYProgress }} /></div>

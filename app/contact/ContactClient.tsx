@@ -14,7 +14,9 @@ export default function ContactClient({ initialProfile }: { initialProfile: Prof
     <CinematicContactScene
       data={homeData?.callToAction || { title: "Let's make something useful.", description: "Have a project, idea, or opportunity in mind? Share a little context and I’ll get back to you soon.", email: "" }}
       contactNumbers={initialProfile.contact_numbers}
+      chapter="01"
+      chapterCount="02"
     />
-    <CinematicStudioInvite />
+    <CinematicStudioInvite chapter="02" chapterCount="02" />
   </main>;
 }

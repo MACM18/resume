@@ -34,7 +34,7 @@ export default function ProjectsClient({ initialProfile, initialProjects, hostna
       </section>
 
       {projects.length > 0 ? (
-        <CinematicProjectSequence projects={projects} />
+        <CinematicProjectSequence projects={projects} chapterNumber="02" />
       ) : (
         <section className="cinematic-projects-empty">
           <p className="cinematic-overline"><span>02</span> The next chapter</p>

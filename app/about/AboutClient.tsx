@@ -52,7 +52,7 @@ function AboutHero({
         </div>
         {contactEmail && <a href={`mailto:${contactEmail}`} className='cinematic-about-email'><Mail size={15} />{contactEmail}</a>}
       </CinematicOpeningFrame>
-      <span className='cinematic-about-chapter'>02 <i>/</i> The person behind the work</span>
+      <span className='cinematic-about-chapter'>01 <i>/</i> 04 — The person behind the work</span>
     </section>
   );
 }
@@ -63,7 +63,7 @@ function StorySection({ data }: { data: AboutPageData }) {
 
 function SkillsSection({ data }: { data: AboutPageData }) {
   if (data.skills.length === 0) return null;
-  return <CinematicSkillsSequence expertise={data.skills.map(({ category, items }) => ({ name: category, skills: items }))} />;
+  return <CinematicSkillsSequence expertise={data.skills.map(({ category, items }) => ({ name: category, skills: items }))} chapter="03" chapterCount="04" />;
 }
 
 function ContactSection({
@@ -73,7 +73,7 @@ function ContactSection({
   profile: Profile;
   data: AboutPageData;
 }) {
-  return <CinematicContactScene data={data.callToAction} contactNumbers={profile.contact_numbers} />;
+  return <CinematicContactScene data={data.callToAction} contactNumbers={profile.contact_numbers} chapter="04" chapterCount="04" />;
 }
 
 const AboutClient = ({

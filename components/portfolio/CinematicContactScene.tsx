@@ -13,9 +13,13 @@ type CallToAction = { title: string; description: string; email: string };
 export function CinematicContactScene({
   data,
   contactNumbers,
+  chapter = "07",
+  chapterCount = "07",
 }: {
   data: CallToAction;
   contactNumbers?: Profile["contact_numbers"];
+  chapter?: string;
+  chapterCount?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -58,7 +62,7 @@ export function CinematicContactScene({
         <div className="cinematic-contact-grade" aria-hidden="true" />
         <motion.div className="cinematic-contact-light" aria-hidden="true" style={{ x: lightX, opacity: lightOpacity }} />
         <div className="cinematic-contact-topline">
-          <p><span>07</span> / The next scene</p>
+          <p><span>{chapter}</span> / The next scene</p>
           <span>Every good thing starts somewhere</span>
         </div>
         <div className="cinematic-contact-content">
@@ -76,7 +80,7 @@ export function CinematicContactScene({
           </motion.div>
         </div>
         <div className="cinematic-contact-footer">
-          <span>07 / 07 <i>—</i> The conversation</span>
+          <span>{chapter} / {chapterCount} <i>—</i> The conversation</span>
           <span>Take your time <b aria-hidden="true">↓</b></span>
         </div>
         <div className="cinematic-contact-progress" aria-hidden="true"><motion.span style={{ scaleX: scrollYProgress }} /></div>
