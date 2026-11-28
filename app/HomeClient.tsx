@@ -123,14 +123,24 @@ export default function HomeClient({
           <CinematicSkillsSequence expertise={homePageData.technicalExpertise} />
           <CinematicContactScene data={homePageData.callToAction} />
         </div>
-        <footer className='border-t border-foreground/10 px-6 py-5'>
-          <div className='mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-xs text-foreground/55'>
-            <span>© {new Date().getFullYear()} {homePageData.name}</span>
-            <a href='https://macm.lk' target='_blank' rel='noopener noreferrer' className='inline-flex items-center gap-2 rounded-md px-2 py-1 transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
-              <Image src='https://cdn.macm.dev/macm-icon.webp' alt='' width={22} height={22} className='rounded' />
-              <span>Built by MACM · macm.lk</span>
-              <ArrowUpRight size={13} aria-hidden='true' />
+        <footer className='cinematic-site-footer'>
+          <div className='cinematic-site-footer-rule' aria-hidden='true'><span /></div>
+          <div className='cinematic-site-footer-main'>
+            <a href='https://macm.lk' target='_blank' rel='noopener noreferrer' className='cinematic-site-footer-brand'>
+              <Image src='https://cdn.macm.dev/macm-icon.webp' alt='' width={42} height={42} className='rounded' />
+              <span><b>MACM</b><small>Independent digital practice · Sri Lanka</small></span>
+              <ArrowUpRight size={16} aria-hidden='true' />
             </a>
+            <a className='cinematic-site-footer-top' href='#intro'>Back to first light <ArrowUpRight size={15} aria-hidden='true' /></a>
+          </div>
+          <div className='cinematic-site-footer-meta'>
+            <span>© {new Date().getFullYear()} {homePageData.name}</span>
+            <nav aria-label='Footer navigation'>
+              <Link href='/projects'>Projects</Link>
+              <Link href='/about'>About</Link>
+              <Link href='/contact'>Contact</Link>
+            </nav>
+            <span>Designed and built by MACM</span>
           </div>
         </footer>
       </main>
