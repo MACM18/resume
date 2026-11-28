@@ -56,14 +56,18 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   return <>
     {siteKey && <Script src={`https://www.google.com/recaptcha/api.js?render=${siteKey}`} strategy="afterInteractive" />}
     <form onSubmit={submit} className={`contact-form ${compact ? "contact-form-compact" : ""}`}>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="contact-field">Name<Input name="name" autoComplete="name" placeholder="Your name" value={fields.name} onChange={(event) => update("name", event.target.value)} required maxLength={120} /></label>
-        <label className="contact-field">Email<Input name="email" type="email" autoComplete="email" placeholder="you@example.com" value={fields.email} onChange={(event) => update("email", event.target.value)} required maxLength={254} /></label>
+      <div className="contact-form-intro">
+        <p><span>01</span> / A direct line</p>
+        <h3>{compact ? "Tell me what you want to make possible." : "Let’s start with the important details."}</h3>
       </div>
-      <label className="contact-field">What would you like to discuss?<Input name="subject" placeholder="A new build, an improvement, or a role" value={fields.subject} onChange={(event) => update("subject", event.target.value)} required maxLength={160} /></label>
-      <label className="contact-field">A little context<Textarea name="message" placeholder="What are you trying to do, and what would a good outcome look like?" rows={compact ? 5 : 8} value={fields.message} onChange={(event) => update("message", event.target.value)} required maxLength={6000} className="resize-y" /></label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="contact-field"><span className="contact-field-label"><span className="contact-field-index">02</span><span>Name</span></span><Input name="name" autoComplete="name" placeholder="Your name" value={fields.name} onChange={(event) => update("name", event.target.value)} required maxLength={120} /></label>
+        <label className="contact-field"><span className="contact-field-label"><span className="contact-field-index">03</span><span>Email</span></span><Input name="email" type="email" autoComplete="email" placeholder="you@example.com" value={fields.email} onChange={(event) => update("email", event.target.value)} required maxLength={254} /></label>
+      </div>
+      <label className="contact-field"><span className="contact-field-label"><span className="contact-field-index">04</span><span>What would you like to discuss?</span></span><Input name="subject" placeholder="A new build, an improvement, or a role" value={fields.subject} onChange={(event) => update("subject", event.target.value)} required maxLength={160} /></label>
+      <label className="contact-field"><span className="contact-field-label"><span className="contact-field-index">05</span><span>A little context</span></span><Textarea name="message" placeholder="What are you trying to do, and what would a good outcome look like?" rows={compact ? 5 : 8} value={fields.message} onChange={(event) => update("message", event.target.value)} required maxLength={6000} className="resize-y" /></label>
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg" disabled={pending} className="h-12 rounded-full px-6">{pending ? <><Loader2 size={17} className="animate-spin" /> Sending</> : <>Send message <Send size={16} /></>}</Button>
+        <Button type="submit" size="lg" disabled={pending} className="contact-form-submit h-12 rounded-full px-6">{pending ? <><Loader2 size={17} className="animate-spin" /> Sending</> : <>Send message <Send size={16} /></>}</Button>
         <p aria-live="polite" role="status" className={`text-sm ${result?.ok ? "text-primary" : result ? "text-destructive" : "text-foreground/45"}`}>{result?.text || "Your details are only used to reply to this message."}</p>
       </div>
     </form>
