@@ -19,16 +19,26 @@ export function ScrollStoryFrame({
     target: ref,
     offset: ["start 92%", "end 8%"],
   });
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], [0.12, 1, 1, 0.18]);
-  const y = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], ["8vw", "0vw", "0vw", "-7vw"]);
-  const scale = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], [0.88, 1, 1, 0.92]);
-  const rotate = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], [3, 0, 0, -2.5]);
+  // Keep the scene visibly tied to scroll even when the OS asks for less motion.
+  // In that mode, use a gentle fade and small drift instead of a large camera move.
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.78, 1],
+    reduceMotion ? [0.48, 1, 1, 0.48] : [0.12, 1, 1, 0.18],
+  );
+  const y = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.78, 1],
+    reduceMotion ? ["1.5vw", "0vw", "0vw", "-1.5vw"] : ["8vw", "0vw", "0vw", "-7vw"],
+  );
+  const scale = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], reduceMotion ? [1, 1, 1, 1] : [0.88, 1, 1, 0.92]);
+  const rotate = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], reduceMotion ? [0, 0, 0, 0] : [3, 0, 0, -2.5]);
 
   return (
     <motion.div
       ref={ref}
       className={`scroll-story-frame ${className}`}
-      style={reduceMotion ? undefined : { opacity, y, scale, rotate }}
+      style={{ opacity, y, scale, rotate }}
       transition={{ delay }}
     >
       {children}

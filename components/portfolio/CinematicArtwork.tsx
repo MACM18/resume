@@ -30,16 +30,16 @@ export function CinematicArtwork({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["9vw", "-9vw"]);
-  const x = useTransform(scrollYProgress, [0, 1], ["-4vw", "4vw"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1.18]);
+  const y = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1.5vw", "-1.5vw"] : ["9vw", "-9vw"]);
+  const x = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["-1vw", "1vw"] : ["-4vw", "4vw"]);
+  const scale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.02, 1.04] : [1.04, 1.18]);
 
   return (
     <motion.div
       ref={ref}
       aria-hidden="true"
       className={`cinematic-artwork ${className}`}
-      style={reducedMotion ? undefined : { x, y, scale }}
+      style={{ x, y, scale }}
     >
       <Image
         src={artwork[variant]}
