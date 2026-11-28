@@ -14,6 +14,8 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SaveContactButton } from "@/components/SaveContactButton";
 import { ChapterArt } from "@/components/portfolio/ChapterArt";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
+import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
+import { ProjectParallaxImage } from "@/components/portfolio/ProjectParallaxImage";
 import { ContactForm } from "@/components/ContactForm";
 import { generateStructuredData, serializeJsonLd } from "@/lib/seo";
 import { getDynamicIcon } from "@/lib/icons";
@@ -38,12 +40,9 @@ function Reveal({
   delay?: number;
 }) {
   return (
-    <div
-      className={`story-reveal ${className}`}
-      style={{ "--story-delay": `${delay}s` } as React.CSSProperties}
-    >
+    <ScrollStoryFrame className={`story-reveal ${className}`} delay={delay}>
       {children}
-    </div>
+    </ScrollStoryFrame>
   );
 }
 
@@ -99,7 +98,7 @@ function HomeHero({
         <div className='absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_42%)]' />
       </div>
 
-      <CinematicArtwork variant='hero' className='cinematic-artwork--hero' />
+      <CinematicArtwork variant='opening' className='cinematic-artwork--hero' />
       <ChapterArt className='hero-svg-scene' />
       <div className='mx-auto grid min-h-[min(800px,calc(100svh-2rem))] max-w-7xl items-center gap-12 px-6 pb-16 pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:gap-20 lg:pb-20 lg:pt-32'>
         <div className='max-w-3xl'>
@@ -250,7 +249,7 @@ function HomeProofStrip({
   ];
 
   return (
-    <section id='proof' data-chapter='proof' className='scroll-mt-28 border-b border-foreground/10'>
+    <section id='proof' data-chapter='proof' className='cinematic-proof scroll-mt-28 border-b border-foreground/10'>
       <div className='mx-auto grid max-w-7xl gap-8 px-6 py-8 md:grid-cols-[1.15fr_1fr_1fr_1fr] md:items-center md:gap-0'>
         <div className='flex items-start gap-3 md:border-r md:border-foreground/10 md:pr-8'>
           <CheckCircle2 className='mt-0.5 h-5 w-5 shrink-0 text-primary' />
@@ -306,7 +305,7 @@ function SelectedWork({ projects }: { projects: Project[] }) {
 
   return (
     <section id='work' data-chapter='work' className='cinematic-section cinematic-section--work mx-auto max-w-7xl scroll-mt-28 px-6'>
-      <CinematicArtwork className='cinematic-artwork--work' />
+      <CinematicArtwork variant='work' className='cinematic-artwork--work' />
       <Reveal>
         <div className='chapter-heading-art'><ChapterArt variant='work' className='chapter-svg-mark' /><span>03 / Selected work</span></div>
         <SectionIntro
@@ -316,38 +315,34 @@ function SelectedWork({ projects }: { projects: Project[] }) {
         />
       </Reveal>
 
-      <div className='story-project-grid grid gap-6 md:grid-cols-2'>
+      <div className='story-project-grid grid gap-16'>
         {projects.map((project, index) => {
           const isLead = index === 0;
-          const image = projectImageUrl(project.image) ?? "/images/project-placeholder.webp";
-          const imageAlt = project.image ? project.title : "Abstract cyan thread project artwork";
+          const image = projectImageUrl(project.image);
+          const imageAlt = `${project.title} project preview`;
 
           return (
-            <Reveal key={project.id} delay={index * 0.06} className={isLead ? 'md:col-span-2' : ''}>
-              <article className={`group overflow-hidden border border-foreground/10 bg-background/25 ${isLead ? 'grid rounded-[2rem] lg:grid-cols-[1.15fr_0.85fr]' : 'rounded-[1.5rem]'}`}>
+            <Reveal key={project.id} delay={index * 0.06} className='cinematic-project-frame'>
+              <article data-project-card className={`cinematic-project-card group ${isLead ? 'cinematic-project-card--lead' : ''}`}>
                 <Link
                   href={`/projects/${project.id}`}
-                  className={`relative block overflow-hidden ${image ? (isLead ? 'min-h-[300px] lg:min-h-[430px]' : 'aspect-[4/3]') : 'flex min-h-20 items-center justify-between gap-4 border-b border-foreground/10 bg-background/20 px-6 py-4'}`}
+                  className={`cinematic-project-visual relative block overflow-hidden ${image ? (isLead ? 'min-h-[380px] lg:min-h-[560px]' : 'min-h-[320px]') : 'flex min-h-[260px] flex-col items-start justify-between gap-6 px-7 py-8 md:px-10 md:py-12'}`}
                   aria-label={`View ${project.title} project`}
                 >
                   {image ? (
                     <>
-                      <Image
+                      <ProjectParallaxImage
                         src={image}
                         alt={imageAlt}
-                        fill
                         priority={index === 0}
                         sizes={isLead ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 768px) 100vw, 50vw'}
-                        className='object-cover transition duration-700 group-hover:scale-105'
                       />
                       <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent' />
                     </>
                   ) : (
                     <>
-                      <span className='text-xs font-semibold uppercase tracking-[0.18em] text-primary'>
-                        {String(index + 1).padStart(2, "0")} <span className='text-foreground/40'>/ Case study</span>
-                      </span>
-                      <span className='text-xs text-foreground/45'>Open project <ArrowUpRight size={14} className='ml-1 inline' aria-hidden='true' /></span>
+                      <span className='cinematic-project-index'>{String(index + 1).padStart(2, "0")} <span>/ {project.featured ? 'Featured project' : 'Case study'}</span></span>
+                      <span className='cinematic-project-open'>Explore case study <ArrowUpRight size={18} aria-hidden='true' /></span>
                     </>
                   )}
                   {project.featured && image && (
@@ -355,15 +350,16 @@ function SelectedWork({ projects }: { projects: Project[] }) {
                       Featured
                     </span>
                   )}
-                  {image && <span className='absolute bottom-5 left-5 text-sm font-medium text-white/85'>
-                    0{index + 1}
-                  </span>}
+                  {image && (<>
+                    <span className='cinematic-project-index cinematic-project-index--on-image'>0{index + 1} <span>/ {project.featured ? 'Featured project' : 'Case study'}</span></span>
+                    <span className='cinematic-project-open cinematic-project-open--on-image'>Explore <ArrowUpRight size={18} aria-hidden='true' /></span>
+                  </>)}
                 </Link>
 
                 <div className='flex flex-col justify-between p-6 md:p-8 lg:p-10'>
                   <div>
                     <div className='mb-5 flex items-start justify-between gap-4'>
-                      <h3 className='text-2xl font-semibold tracking-tight text-foreground md:text-3xl'>
+                      <h3 className='cinematic-project-title text-2xl font-semibold tracking-tight text-foreground md:text-3xl'>
                         {project.title}
                       </h3>
                       <ArrowUpRight className='mt-1 h-5 w-5 shrink-0 text-primary transition-transform group-hover:-translate-y-1 group-hover:translate-x-1' />
@@ -376,7 +372,7 @@ function SelectedWork({ projects }: { projects: Project[] }) {
                   <div className='mt-8'>
                     <div className='mb-6 flex flex-wrap gap-2'>
                       {project.tech.slice(0, 5).map((tech) => (
-                        <span key={tech} className='border-b border-foreground/15 pb-1 text-xs text-foreground/50'>
+                        <span key={tech} className='rounded-full border border-foreground/10 bg-foreground/[0.035] px-3 py-1.5 text-xs text-foreground/60 transition-colors group-hover:border-primary/25'>
                           {tech}
                         </span>
                       ))}
@@ -422,7 +418,7 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
   if (data.technicalExpertise.length === 0) return null;
 
   return (
-    <section id='skills' data-chapter='skills' className='mx-auto max-w-7xl scroll-mt-28 px-6'>
+    <section id='skills' data-chapter='skills' className='cinematic-section cinematic-skills mx-auto max-w-7xl scroll-mt-28 px-6'>
       <Reveal>
         <SectionIntro
           eyebrow='Capabilities'
@@ -456,9 +452,8 @@ function CapabilitiesSection({ data }: { data: HomeData }) {
 function AboutTeaser({ data }: { data: HomeData }) {
   return (
     <section id='story' data-chapter='story' className='cinematic-section cinematic-section--story mx-auto max-w-7xl scroll-mt-28 px-6'>
-      <CinematicArtwork className='cinematic-artwork--story' />
       <Reveal>
-        <div className='grid overflow-hidden rounded-[2rem] border border-foreground/10 bg-gradient-to-br from-primary/10 via-background/30 to-secondary/10 lg:grid-cols-[0.8fr_1.2fr]'>
+        <div className='cinematic-story-card grid overflow-hidden rounded-[2rem] border border-foreground/10 bg-gradient-to-br from-primary/10 via-background/30 to-secondary/10 lg:grid-cols-[0.8fr_1.2fr]'>
           <div className='relative border-b border-foreground/10 p-8 md:p-12 lg:border-b-0 lg:border-r'>
             <ChapterArt variant='story' className='chapter-svg-mark story-svg-mark' />
             <p className='text-xs font-semibold uppercase tracking-[0.24em] text-primary'>
@@ -488,7 +483,7 @@ function AchievementsRow({ data }: { data: HomeData }) {
   if (data.achievements.length === 0) return null;
 
   return (
-    <section id='experience' className='mx-auto max-w-7xl scroll-mt-28 px-6'>
+    <section id='experience' className='cinematic-achievements mx-auto max-w-7xl scroll-mt-28 px-6'>
       <Reveal>
         <div className='border-y border-foreground/10 py-8'>
           <div className='mb-7 flex items-center gap-3'>
@@ -518,11 +513,11 @@ function AchievementsRow({ data }: { data: HomeData }) {
 
 function HomeCTA({ data }: { data: HomeData }) {
   return (
-    <section id='contact' data-chapter='contact' className='story-contact mx-auto max-w-7xl scroll-mt-28 px-6 pb-24'>
+    <section id='contact' data-chapter='contact' className='cinematic-section story-contact mx-auto max-w-7xl scroll-mt-28 px-6 pb-24'>
       <Reveal>
         <div className='story-contact-card'>
           <div className='story-contact-copy'>
-            <CinematicArtwork className='cinematic-artwork--contact' />
+            <CinematicArtwork variant='contact' className='cinematic-artwork--contact' />
             <ChapterArt variant='contact' className='contact-svg-scene' />
             <p className='story-kicker'><span>06</span> / Start a conversation</p>
             <h2>{data.callToAction.title || "Have a project in mind?"}</h2>

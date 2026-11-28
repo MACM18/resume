@@ -1,19 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ExternalLink, Github } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
 import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { projectImageUrl } from "@/lib/project-images";
 import type { Project } from "@/types/portfolio";
 import { ChapterArt } from "@/components/portfolio/ChapterArt";
+import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
+import { ProjectParallaxImage } from "@/components/portfolio/ProjectParallaxImage";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 
 function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const reducedMotion = useReducedMotion();
-  return <motion.div initial={{ opacity: 0, y: reducedMotion ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.55, delay }} className={className}>{children}</motion.div>;
+  return <ScrollStoryFrame className={className} delay={delay}>{children}</ScrollStoryFrame>;
 }
 
 export default function ProjectClient({ initialProject }: { initialProject: Project | null }) {
@@ -22,13 +21,13 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
     return <div className='flex min-h-[70vh] items-center justify-center px-6'><GlassCard variant='bordered' className='max-w-lg p-10 text-center'><p className='text-xs font-semibold uppercase tracking-[0.22em] text-primary'>404 / project</p><h1 className='mt-4 text-3xl font-semibold'>Project not found</h1><p className='mt-4 leading-7 text-foreground/60'>The project you&apos;re looking for may have been unpublished or moved.</p><Button asChild className='mt-8 rounded-full px-6'><Link href='/projects'><ArrowLeft size={16} /> Back to projects</Link></Button></GlassCard></div>;
   }
 
-  const image = projectImageUrl(project.image) ?? "/images/project-placeholder.webp";
+  const image = projectImageUrl(project.image);
   const description = project.long_description || project.description || "More details about this project will be added soon.";
 
   return (
     <main className='portfolio-page min-h-screen pb-24'>
       <section className='cinematic-section cinematic-section--route relative isolate overflow-hidden border-b border-foreground/10 px-6 pb-16 pt-28 md:pb-24 md:pt-36'>
-        <CinematicArtwork className='cinematic-artwork--route' />
+        <CinematicArtwork variant='work' className='cinematic-artwork--route' />
         <div className='relative z-10 mx-auto max-w-7xl'>
           <ChapterArt variant='work' className='route-svg-art' />
           <Reveal><Link href='/projects' className='inline-flex items-center gap-2 text-sm text-foreground/50 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'><ArrowLeft size={15} /> All projects</Link></Reveal>
@@ -46,14 +45,14 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
         </div>
       </section>
 
-      <div className='mx-auto max-w-7xl space-y-14 px-6 pt-12 md:space-y-20 md:pt-16'>
+      <div className='cinematic-case-content mx-auto max-w-7xl space-y-14 px-6 pt-12 md:space-y-20 md:pt-16'>
         <Reveal>
           {image ? (
-            <div className='relative aspect-[16/9] overflow-hidden rounded-[1.5rem] border border-foreground/10 bg-foreground/[0.03]'>
-              <Image src={image} alt={project.image ? `${project.title} project preview` : "Abstract cyan thread project artwork"} fill priority sizes='(max-width: 1024px) 100vw, 1200px' className='object-cover' />
+            <div data-project-card className='project-detail-cover relative aspect-[16/9] overflow-hidden rounded-[1.5rem] border border-foreground/10 bg-foreground/[0.03]'>
+              <ProjectParallaxImage src={image} alt={`${project.title} project preview`} priority sizes='(max-width: 1024px) 100vw, 1200px' />
             </div>
           ) : (
-            <div className='flex flex-wrap items-center justify-between gap-4 rounded-xl border border-foreground/10 bg-card/50 px-5 py-4'>
+            <div data-project-card className='project-detail-cover flex min-h-48 flex-wrap items-center justify-between gap-6 rounded-2xl border border-foreground/10 bg-card/50 px-8 py-10'>
               <div><p className='text-xs font-semibold uppercase tracking-[0.18em] text-primary'>Project brief</p><p className='mt-1 text-sm text-foreground/55'>No cover image is available for this case study.</p></div>
               <div className='flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground/50'>{project.tech.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}</div>
             </div>

@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Code, Mail } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { ContactNumbersDisplay } from "@/components/ContactNumbersDisplay";
 import type { AboutPageData, Profile } from "@/types/portfolio";
 import { getDynamicIcon } from "@/lib/icons";
 import { ChapterArt } from "@/components/portfolio/ChapterArt";
+import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 
 function AboutReveal({
@@ -22,19 +23,7 @@ function AboutReveal({
   className?: string;
   delay?: number;
 }) {
-  const reducedMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: reducedMotion ? 0 : 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
-      transition={{ duration: reducedMotion ? 0 : 0.55, delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <ScrollStoryFrame className={className} delay={delay}>{children}</ScrollStoryFrame>;
 }
 
 function AboutSectionIntro({
@@ -81,7 +70,7 @@ function AboutHero({
         <div className='absolute bottom-0 left-[12%] h-64 w-64 rounded-full bg-secondary/10 blur-[120px]' />
       </div>
 
-      <CinematicArtwork className='cinematic-artwork--route' />
+      <CinematicArtwork variant='work' className='cinematic-artwork--route' />
       <ChapterArt variant='story' className='route-svg-art about-svg-art' />
       <div className='relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24 lg:pb-28 lg:pt-40'>
         <AboutReveal className='relative mx-auto w-full max-w-[420px] lg:order-1 lg:ml-auto'>
@@ -169,7 +158,7 @@ function StorySection({ data }: { data: AboutPageData }) {
   const story = data.story.filter((paragraph) => paragraph.trim());
 
   return (
-    <section className='mx-auto max-w-7xl px-6'>
+    <section className='cinematic-about-story mx-auto max-w-7xl px-6'>
       <AboutReveal>
         <AboutSectionIntro
           eyebrow='The story'
@@ -206,7 +195,7 @@ function SkillsSection({ data }: { data: AboutPageData }) {
   if (data.skills.length === 0) return null;
 
   return (
-    <section className='mx-auto max-w-7xl px-6'>
+    <section className='cinematic-about-skills mx-auto max-w-7xl px-6'>
       <AboutReveal>
         <AboutSectionIntro
           eyebrow='Ways of working'
@@ -255,9 +244,10 @@ function ContactSection({
   const hasContactNumbers = Boolean(profile.contact_numbers?.length);
 
   return (
-    <section className='mx-auto max-w-7xl px-6 pb-20'>
+    <section className='cinematic-about-contact mx-auto max-w-7xl px-6 pb-20'>
       <AboutReveal>
-        <div className='relative overflow-hidden rounded-[2rem] border border-primary/20 bg-primary/10 p-8 md:p-12 lg:p-16'>
+        <div className='cinematic-about-contact-card relative isolate overflow-hidden rounded-[2rem] border border-primary/20 p-8 md:p-12 lg:p-16'>
+          <CinematicArtwork variant='contact' className='cinematic-artwork--contact' />
           <div aria-hidden='true' className='absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.14),transparent_45%)]' />
           <div className={`relative grid gap-10 ${hasContactNumbers ? 'lg:grid-cols-[0.9fr_1.1fr] lg:items-center' : ''}`}>
             <div>
@@ -323,7 +313,7 @@ const AboutClient = ({
     <ErrorBoundary>
       <main className='portfolio-page relative overflow-hidden pb-8'>
         <AboutHero profile={profileData} data={aboutPageData} contactEmail={contactEmail} />
-        <div className='space-y-16 py-12 md:space-y-24 md:py-16'>
+        <div className='cinematic-about-content space-y-16 py-12 md:space-y-24 md:py-16'>
           <StorySection data={aboutPageData} />
           <SkillsSection data={aboutPageData} />
           <ContactSection profile={profileData} data={aboutPageData} contactEmail={contactEmail} />

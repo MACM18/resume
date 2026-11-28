@@ -4,16 +4,18 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
-type ArtworkVariant = "hero" | "atmosphere";
+type ArtworkVariant = "opening" | "work" | "contact" | "atmosphere";
 
 const artwork = {
-  hero: "/images/cinematic-hero.webp",
-  atmosphere: "/images/cinematic-atmosphere.webp",
+  opening: "/images/cinematic-opening.webp",
+  work: "/images/cinematic-work.webp",
+  contact: "/images/cinematic-contact.webp",
+  atmosphere: "/images/cinematic-work.webp",
 } satisfies Record<ArtworkVariant, string>;
 
 /** Decorative, scroll-scrubbed depth. Its motion naturally reverses with scroll. */
 export function CinematicArtwork({
-  variant = "atmosphere",
+  variant = "work",
   className = "",
 }: {
   variant?: ArtworkVariant;
@@ -25,9 +27,9 @@ export function CinematicArtwork({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["3vh", "-3vh"]);
-  const x = useTransform(scrollYProgress, [0, 1], ["-1vw", "1vw"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.025, 1.085]);
+  const y = useTransform(scrollYProgress, [0, 1], ["9vw", "-9vw"]);
+  const x = useTransform(scrollYProgress, [0, 1], ["-4vw", "4vw"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1.18]);
 
   return (
     <motion.div
@@ -40,7 +42,7 @@ export function CinematicArtwork({
         src={artwork[variant]}
         alt=""
         fill
-        priority={variant === "hero"}
+        priority={variant === "opening"}
         sizes="100vw"
         quality={82}
         draggable={false}

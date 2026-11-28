@@ -7,6 +7,7 @@ import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import type { Profile } from "@/types/portfolio";
 import { ChapterArt } from "@/components/portfolio/ChapterArt";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
+import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 
 export default function ContactClient({ initialProfile }: { initialProfile: Profile; hostname: string }) {
   if (!initialProfile) return <DomainNotClaimed />;
@@ -15,11 +16,11 @@ export default function ContactClient({ initialProfile }: { initialProfile: Prof
   const contactNumbers = initialProfile.contact_numbers || [];
 
   return <main className="portfolio-page story-contact-page relative isolate min-h-screen overflow-hidden px-6 pb-24 pt-32 md:pt-40">
-    <CinematicArtwork className="cinematic-artwork--contact-page" />
+    <CinematicArtwork variant="contact" className="cinematic-artwork--contact-page" />
     <div className="relative z-10 mx-auto max-w-7xl">
       <div className="contact-page-heading"><p className="story-kicker"><span>Contact</span> / Start a conversation</p><ChapterArt variant="contact" className="contact-page-art" /></div>
       <div className="mt-6 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <div>
+        <ScrollStoryFrame className="contact-story-copy">
           <h1 className="max-w-2xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">Let&apos;s make something useful.</h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-foreground/65">{homeData?.callToAction?.description || "Have a project, idea, or opportunity in mind? Share a little context and I’ll get back to you soon."}</p>
           <div className="mt-10 border-t border-foreground/15 pt-6">
@@ -33,8 +34,8 @@ export default function ContactClient({ initialProfile }: { initialProfile: Prof
             <p className="mt-3 max-w-lg text-sm leading-7 text-foreground/65">At <strong className="text-foreground">macm.lk</strong>, I bring design and development together for businesses that need a useful, maintainable digital presence.</p>
             <a href="https://macm.lk" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">Explore macm.lk <ArrowUpRight size={15} /></a>
           </section>
-        </div>
-        <section className="story-contact-page-form" aria-label="Send a message"><ContactForm /></section>
+        </ScrollStoryFrame>
+        <ScrollStoryFrame className="contact-story-form" delay={0.08}><section className="story-contact-page-form" aria-label="Send a message"><ContactForm /></section></ScrollStoryFrame>
       </div>
     </div>
   </main>;
