@@ -9,6 +9,7 @@ import AlbumSelector from "@/components/AlbumSelector";
 import ClientGallerySection from "@/components/ClientGallerySection";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
+import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 
 export const dynamic = "force-dynamic";
 
@@ -66,7 +67,8 @@ export default async function GalleryPage(props: GalleryPageProps) {
 
   return (
     <main className='portfolio-page cinematic-gallery-page relative min-h-screen pb-20'>
-      <section className='cinematic-gallery-opening relative isolate flex min-h-[100svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20'>
+      <CinematicChapterRail chapters={[["intro", "Opening"], ["archive", "Archive"], ["ending", "End credits"]]} />
+      <section id='intro' data-chapter='intro' className='cinematic-gallery-opening relative isolate flex min-h-[100svh] items-end overflow-hidden px-6 pb-16 pt-32 md:px-16 md:pb-20'>
         <CinematicArtwork variant='work' className='cinematic-gallery-art' />
         <div aria-hidden='true' className='cinematic-gallery-shade' />
         <CinematicOpeningFrame className='relative z-10 mx-auto w-full max-w-[1700px]'>
@@ -77,7 +79,7 @@ export default async function GalleryPage(props: GalleryPageProps) {
       </section>
 
       {/* Content Section */}
-      <section className='cinematic-gallery-content px-6 pb-20 md:px-16'>
+      <section id='archive' data-chapter='archive' className='cinematic-gallery-content px-6 pb-20 md:px-16'>
         <div className='mx-auto max-w-[1700px]'>
           {images.length === 0 ? (
             <div className='text-center py-12'>
@@ -100,6 +102,7 @@ export default async function GalleryPage(props: GalleryPageProps) {
           )}
         </div>
       </section>
+      <footer id='ending' data-chapter='ending' className='cinematic-projects-footer'><span>End of the visual archive</span><a href='#intro'>Return to opening <span aria-hidden='true'>↑</span></a></footer>
     </main>
   );
 }

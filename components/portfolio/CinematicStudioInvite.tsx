@@ -27,6 +27,8 @@ export function CinematicStudioInvite() {
   return (
     <section
       ref={ref}
+      id="studio"
+      data-chapter="studio"
       className="cinematic-studio-invite"
       style={{ height: reducedMotion ? "125svh" : "170svh" }}
       aria-label="MACM Studio"

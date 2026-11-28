@@ -11,13 +11,20 @@ import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = isAdminPathname(pathname);
+  const isCinematicPortfolio = pathname === "/"
+    || pathname === "/about"
+    || pathname === "/contact"
+    || pathname === "/gallery"
+    || pathname === "/resume"
+    || pathname === "/projects"
+    || pathname.startsWith("/projects/");
 
   return (
     <div className={isAdmin ? "admin-route" : undefined}>
-      {!isAdmin && <Suspense fallback={null}><Navigation /></Suspense>}
+      {!isAdmin && !isCinematicPortfolio && <Suspense fallback={null}><Navigation /></Suspense>}
       <PageTransition>{children}</PageTransition>
-      {!isAdmin && <ScrollToTopButton />}
-      {!isAdmin && <AuthButton />}
+      {!isAdmin && !isCinematicPortfolio && <ScrollToTopButton />}
+      {!isAdmin && !isCinematicPortfolio && <AuthButton />}
     </div>
   );
 }
