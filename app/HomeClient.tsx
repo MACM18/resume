@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuCircleCheck as CheckCircle2 } from "react-icons/lu";
+import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SaveContactButton } from "@/components/SaveContactButton";
@@ -10,6 +10,7 @@ import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
+import { CinematicProofSequence } from "@/components/portfolio/CinematicProofSequence";
 import { ContactForm } from "@/components/ContactForm";
 import { generateStructuredData, serializeJsonLd } from "@/lib/seo";
 import { getDynamicIcon } from "@/lib/icons";
@@ -118,7 +119,7 @@ function HomeHero({
   );
 }
 
-function HomeProofStrip({
+function HomeProofScene({
   data,
   currentWork,
   projectCount,
@@ -127,48 +128,12 @@ function HomeProofStrip({
   currentWork: WorkExperience | null;
   projectCount: number;
 }) {
-  const proof = data.experienceHighlights.slice(0, 3);
-  const fallbackProof = [
-    { metric: projectCount > 0 ? `${projectCount}+` : "—", title: "Published projects", subtitle: "Selected work", description: "" },
-    { metric: data.technicalExpertise.length > 0 ? `${data.technicalExpertise.length}+` : "—", title: "Capability areas", subtitle: "Technical breadth", description: "" },
-  ];
-
-  return (
-    <section id='proof' data-chapter='proof' className='cinematic-proof scroll-mt-28 border-b border-foreground/10'>
-      <div className='mx-auto grid max-w-7xl gap-8 px-6 py-8 md:grid-cols-[1.15fr_1fr_1fr_1fr] md:items-center md:gap-0'>
-        <div className='flex items-start gap-3 md:border-r md:border-foreground/10 md:pr-8'>
-          <CheckCircle2 className='mt-0.5 h-5 w-5 shrink-0 text-primary' />
-          <div>
-            <p className='text-xs font-semibold uppercase tracking-[0.2em] text-foreground/45'>
-              Current focus
-            </p>
-            <p className='mt-1 font-medium text-foreground/80'>
-              {currentWork?.position || "Building what matters next"}
-            </p>
-            {currentWork?.company && (
-              <p className='text-sm text-foreground/50'>{currentWork.company}</p>
-            )}
-          </div>
-        </div>
-
-        {(proof.length > 0 ? proof : fallbackProof).map((item, index) => (
-          <Reveal
-            key={`${item.title}-${index}`}
-            className='cinematic-proof-mark md:border-r md:border-foreground/10 md:px-8 last:border-0'
-            delay={index * 0.06}
-          >
-            <p className='text-2xl font-semibold tracking-tight text-primary'>
-              {item.metric}
-            </p>
-            <p className='mt-1 text-sm font-medium text-foreground/75'>{item.title}</p>
-            <p className='mt-1 text-xs uppercase tracking-[0.15em] text-foreground/40'>
-              {item.subtitle}
-            </p>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
+  return <CinematicProofSequence
+    highlights={data.experienceHighlights}
+    currentWork={currentWork}
+    projectCount={projectCount}
+    capabilityCount={data.technicalExpertise.length}
+  />;
 }
 
 function SelectedWork({ projects }: { projects: Project[] }) {
@@ -362,7 +327,7 @@ export default function HomeClient({
           hostname={hostname}
         />
         <div id='main-content' className='relative z-10'>
-          <HomeProofStrip
+          <HomeProofScene
             data={homePageData}
             currentWork={initialWork}
             projectCount={initialProjects.length}
