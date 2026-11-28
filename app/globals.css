@@ -1484,49 +1484,45 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-achievements::before,.cinematic-achievements::after{display:none}
 .cinematic-achievements-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#05070b;color:#f7f9fc}
 .cinematic-achievements-art{position:absolute;z-index:-2;inset:-15% -8%;overflow:hidden;opacity:.88;pointer-events:none;will-change:transform}
-.cinematic-achievements-art img{object-fit:cover;object-position:center 55%;filter:saturate(.84) brightness(.67) contrast(1.07)}
-.cinematic-achievements-grading{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.84),rgba(3,5,9,.47) 52%,rgba(3,5,9,.12)),linear-gradient(0deg,rgba(3,5,9,.84),transparent 54%),radial-gradient(ellipse at 80% 48%,rgba(23,94,174,.13),transparent 45%);pointer-events:none}
+.cinematic-achievements-art img{object-fit:cover;object-position:center 55%;filter:saturate(.82) brightness(.82) contrast(1.08)}
+.cinematic-achievements-grading{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.76),rgba(3,5,9,.28) 54%,rgba(3,5,9,.03) 82%),linear-gradient(0deg,rgba(3,5,9,.72),transparent 48%,rgba(3,5,9,.18));pointer-events:none}
 .cinematic-achievements-topline,.cinematic-achievements-footer{position:absolute;z-index:6;right:clamp(1.4rem,7vw,8rem);left:clamp(1.4rem,7vw,8rem);display:flex;align-items:center;justify-content:space-between;color:rgba(244,247,251,.57);font-size:.65rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
 .cinematic-achievements-topline{top:clamp(1.4rem,4vh,3rem)}
 .cinematic-achievements-topline p,.cinematic-achievements-footer span{display:flex;align-items:center;gap:.8rem;margin:0}
 .cinematic-achievements-topline p:first-child span,.cinematic-achievements-footer i{color:#8bc3ff;font-style:normal}
 .cinematic-achievements-topline p:last-child span{color:#fff;font-variant-numeric:tabular-nums}
-.cinematic-achievements-heading{position:absolute;z-index:3;top:17%;left:clamp(1.4rem,8vw,9rem);display:block;width:min(33rem,48vw);margin:0}
+.cinematic-achievements-heading{position:absolute;z-index:3;top:15%;left:clamp(1.4rem,8vw,9rem);display:block;width:min(42rem,48vw);margin:0}
 .cinematic-achievements-heading .cinematic-overline{margin:0 0 .65rem;color:#8bc3ff;font-size:.62rem}
 .cinematic-achievements-heading h2{max-width:10ch;margin:0;color:#f7f9fc;font-size:clamp(2.6rem,5vw,5.4rem);font-weight:480;line-height:.88;letter-spacing:-.09em}
-.cinematic-achievements-shots{position:absolute;z-index:2;inset:39% clamp(1.4rem,10vw,11rem) 15%;perspective:1400px}
-.cinematic-achievement-shot{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(2rem,8vw,8rem);transform-origin:center;backface-visibility:hidden}
-.cinematic-achievement-shot-index{position:absolute;top:-1rem;left:0;color:rgba(242,246,251,.52);font-size:.65rem;letter-spacing:.18em}
+.cinematic-achievements-shots{position:absolute;z-index:2;inset:43% auto 15% clamp(1.4rem,8vw,9rem);width:min(48vw,56rem);perspective:1400px}
+.cinematic-achievement-shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(1.1rem,3.2vh,2.5rem);transform-origin:left center;backface-visibility:hidden}
+.cinematic-achievement-shot-index{position:absolute;top:-1.7rem;left:0;color:rgba(242,246,251,.52);font-size:.65rem;letter-spacing:.18em}
 .cinematic-achievement-shot-index i{padding:0 .35rem;color:#8bc3ff;font-style:normal}
-.cinematic-achievement-shot-metric{grid-column:2;grid-row:1;margin:0;color:#f6f8fb;text-align:right;font-size:clamp(5rem,12vw,13rem);font-weight:430;line-height:.76;letter-spacing:-.13em;font-variant-numeric:tabular-nums;text-shadow:0 20px 90px rgba(43,118,210,.2)}
-.cinematic-achievement-shot-copy{grid-column:1;grid-row:1;align-self:center;max-width:36rem;padding:1.3rem 0 1.3rem 1.5rem;border-left:1px solid rgba(139,195,255,.55)}
-.cinematic-achievement-shot--reverse .cinematic-achievement-shot-metric{grid-column:1;text-align:left}
-.cinematic-achievement-shot--reverse .cinematic-achievement-shot-copy{grid-column:2;border-left:0;border-right:1px solid rgba(139,195,255,.55);padding:1.3rem 1.5rem 1.3rem 0}
+.cinematic-achievement-shot-metric{margin:0;color:#f6f8fb;font-size:clamp(5rem,12vw,13rem);font-weight:430;line-height:.76;letter-spacing:-.13em;font-variant-numeric:tabular-nums;text-shadow:0 20px 90px rgba(43,118,210,.2)}
+.cinematic-achievement-shot-copy{max-width:39rem;padding:0}
 .cinematic-achievement-shot-copy>p{margin:0 0 .8rem;color:#8bc3ff;font-size:.68rem;font-weight:650;letter-spacing:.17em;text-transform:uppercase}
 .cinematic-achievement-shot-copy h2{max-width:10ch;margin:0;color:#f7f9fc;font-size:clamp(2.5rem,5vw,5.8rem);font-weight:500;line-height:.88;letter-spacing:-.085em}
+.cinematic-achievement-title-reveal{width:fit-content;max-width:100%;overflow:hidden;will-change:clip-path}
 .cinematic-achievement-shot-copy>span{display:block;max-width:30rem;margin-top:1.2rem;color:rgba(243,246,251,.67);font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.7}
-.cinematic-achievements-spine{position:absolute;z-index:6;top:50%;right:clamp(1.4rem,4vw,4rem);width:1px;height:38vh;background:rgba(255,255,255,.22);transform:translateY(-50%);transform-origin:top}
-.cinematic-achievements-spine>span:first-child{position:absolute;top:0;left:0;width:1px;height:100%;background:linear-gradient(#8bc3ff,#e1efff);transform-origin:top}
-.cinematic-achievements-spine>span:not(:first-child){position:absolute;left:50%;width:.48rem;height:.48rem;border:1px solid rgba(155,202,255,.68);border-radius:50%;background:#080c12;transform:translate(-50%,-50%)}
 .cinematic-achievements-footer{bottom:clamp(1.2rem,4vh,3rem)}
 .cinematic-achievements-footer span:last-child{color:rgba(244,247,251,.48);font-size:.58rem}
 .cinematic-achievements-footer b{display:inline-grid;width:1.65rem;height:1.65rem;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;color:#9acaff;font-size:.85rem}
 .cinematic-achievements-progress{position:absolute;z-index:7;right:clamp(1.4rem,7vw,8rem);bottom:0;left:clamp(1.4rem,7vw,8rem);height:1px;background:rgba(255,255,255,.2);transform-origin:left}
 .cinematic-achievements-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#4a9bff,#d0e6ff);transform-origin:left}
 @media(max-width:767px){
-  .cinematic-achievements-art{inset:-8% -36%;opacity:.78}
-  .cinematic-achievements-art img{object-position:63% center}
+  .cinematic-achievements-art{inset:-8% -55% -8% -10%;opacity:.86}
+  .cinematic-achievements-art img{object-position:95% center}
+  .cinematic-achievements-grading{background:linear-gradient(90deg,rgba(3,5,9,.88),rgba(3,5,9,.68) 58%,rgba(3,5,9,.22)),linear-gradient(0deg,rgba(3,5,9,.88),transparent 54%,rgba(3,5,9,.2))}
   .cinematic-achievements-topline,.cinematic-achievements-footer{right:1.25rem;left:1.25rem;font-size:.52rem;letter-spacing:.12em}
   .cinematic-achievements-heading{top:16%;left:1.35rem;width:82vw}
   .cinematic-achievements-heading h2{font-size:clamp(2.5rem,10vw,4rem)}
-  .cinematic-achievements-shots{inset:40% 1.35rem 17%}
-  .cinematic-achievement-shot{grid-template-columns:1fr;align-content:center;gap:1.5rem}
+  .cinematic-achievements-shots{inset:43% 1.35rem 17%;width:auto}
+  .cinematic-achievement-shot{align-content:center;gap:1.5rem}
   .cinematic-achievement-shot-index{top:-1.6rem}
-  .cinematic-achievement-shot-metric,.cinematic-achievement-shot--reverse .cinematic-achievement-shot-metric{grid-column:1;grid-row:auto;text-align:left;font-size:clamp(6.5rem,32vw,12rem)}
-  .cinematic-achievement-shot-copy,.cinematic-achievement-shot--reverse .cinematic-achievement-shot-copy{grid-column:1;grid-row:auto;max-width:26rem;padding:0 0 0 1rem;border-left:1px solid rgba(139,195,255,.5);border-right:0}
+  .cinematic-achievement-shot-metric{font-size:clamp(6.5rem,32vw,12rem)}
+  .cinematic-achievement-shot-copy{max-width:26rem}
   .cinematic-achievement-shot-copy h2{font-size:clamp(2.5rem,10vw,4rem)}
   .cinematic-achievement-shot-copy>span{margin-top:.75rem;font-size:.92rem}
-  .cinematic-achievements-spine{right:.55rem;height:32vh}
   .cinematic-achievements-footer span:last-child{display:none}
 }
 

@@ -25,26 +25,40 @@ function AchievementShot({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   reducedMotion: boolean;
 }) {
-  const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
+  const active = useTransform(progress, (value) =>
+    count === 1 ? Math.max(0, Math.min(1, value)) : scrollSceneActivity(value, index, count),
+  );
+  const metricParts = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(achievement.metric.trim());
+  const metricTarget = metricParts ? Number(metricParts[1]) : null;
+  const metricSuffix = metricParts?.[2] ?? "";
+  const metricDigits = metricParts?.[1].split(".")[1]?.length ?? 0;
+  const animatedMetric = useTransform(active, (value) => {
+    if (metricTarget === null || !Number.isFinite(metricTarget)) return achievement.metric;
+    return `${(metricTarget * Math.min(1, value * 2)).toFixed(metricDigits)}${metricSuffix}`;
+  });
   const opacity = useTransform(active, [0, 0.48, 1], reducedMotion ? [0.14, 0.76, 1] : [0, 0.62, 1]);
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["15vh", "0vh"]);
   const scale = useTransform(active, [0, 1], reducedMotion ? [0.99, 1] : [0.82, 1]);
-  const rotateX = useTransform(active, [0, 1], reducedMotion ? [0, 0] : [8, 0]);
-  const blur = useTransform(active, [0, 1], reducedMotion ? ["2px", "0px"] : ["12px", "0px"]);
+  const rotateY = useTransform(active, [0, 1], reducedMotion ? [0, 0] : [index % 2 ? -5 : 5, 0]);
+  const metricY = useTransform(active, [0, 0.5, 1], reducedMotion ? ["0.6rem", "0rem", "0rem"] : ["8vh", "0vh", "0vh"]);
+  const metricOpacity = useTransform(active, [0, 0.35, 0.72, 1], reducedMotion ? [0.2, 0.8, 1, 1] : [0, 0.55, 1, 1]);
+  const copyY = useTransform(active, [0, 0.66, 1], reducedMotion ? ["0.5rem", "0rem", "0rem"] : ["5vh", "1vh", "0vh"]);
+  const copyOpacity = useTransform(active, [0, 0.58, 0.86, 1], reducedMotion ? [0.18, 0.55, 0.9, 1] : [0, 0, 0.88, 1]);
+  const titleReveal = useTransform(active, [0.5, 0.88, 1], ["inset(0 100% 0 0)", "inset(0 0 0 0)", "inset(0 0 0 0)"]);
 
   return (
     <motion.article
-      className={`cinematic-achievement-shot${index % 2 === 1 ? " cinematic-achievement-shot--reverse" : ""}`}
-      style={{ opacity, y, scale, rotateX, filter: blur, transformPerspective: 1400 }}
+      className="cinematic-achievement-shot"
+      style={{ opacity, y, scale, rotateY, transformPerspective: 1400 }}
       aria-label={`${achievement.metric} ${achievement.title}`}
     >
       <span className="cinematic-achievement-shot-index">{String(index + 1).padStart(2, "0")} <i>/</i> {String(count).padStart(2, "0")}</span>
-      <p className="cinematic-achievement-shot-metric">{achievement.metric}</p>
-      <div className="cinematic-achievement-shot-copy">
+      <motion.p className="cinematic-achievement-shot-metric" style={{ opacity: metricOpacity, y: metricY }} aria-label={achievement.metric}>{animatedMetric}</motion.p>
+      <motion.div className="cinematic-achievement-shot-copy" style={{ opacity: copyOpacity, y: copyY }}>
         <p>{achievement.label}</p>
-        <h2>{achievement.title}</h2>
+        <motion.div className="cinematic-achievement-title-reveal" style={{ clipPath: titleReveal }}><h2>{achievement.title}</h2></motion.div>
         <span>{achievement.description}</span>
-      </div>
+      </motion.div>
     </motion.article>
   );
 }
@@ -74,7 +88,7 @@ export function CinematicAchievementSequence({ achievements }: { achievements: A
     >
       <div className="cinematic-achievements-stage">
         <motion.div className="cinematic-achievements-art" aria-hidden="true" style={{ scale: artworkScale, x: artworkX, y: artworkY }}>
-          <Image src="/images/cinematic-practice-v1.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
+          <Image src="/images/cinematic-practice-v2.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
         </motion.div>
         <div className="cinematic-achievements-grading" aria-hidden="true" />
         <div className="cinematic-achievements-topline">
@@ -95,12 +109,6 @@ export function CinematicAchievementSequence({ achievements }: { achievements: A
               progress={scrollYProgress}
               reducedMotion={Boolean(reducedMotion)}
             />
-          ))}
-        </div>
-        <div className="cinematic-achievements-spine" aria-hidden="true">
-          <motion.span style={{ scaleY: scrollYProgress }} />
-          {items.map((achievement, index) => (
-            <span key={achievement.title} style={{ top: `${items.length < 2 ? 50 : (index / (items.length - 1)) * 100}%` }} />
           ))}
         </div>
         <div className="cinematic-achievements-footer">
