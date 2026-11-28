@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
 import type { Project } from "@/types/portfolio";
 import { projectImageUrl } from "@/lib/project-images";
+import { scrollSceneActivity } from "@/components/portfolio/scrollSceneActivity";
 
 function CinematicProjectScene({
   project,
@@ -31,8 +32,7 @@ function CinematicProjectScene({
   const reverse = index % 2 === 1;
   const sceneProgress = useTransform(progress, (value) => {
     if (reducedMotion) return Math.max(0, Math.min(1, value));
-    const center = (index + 0.5) / count;
-    return Math.max(0, Math.min(1, 1 - Math.abs(value - center) * Math.max(1, count - 1) * 1.8));
+    return scrollSceneActivity(value, index, count);
   });
   const contentY = useTransform(sceneProgress, [0, 0.62, 1], reducedMotion ? ["1rem", "0.35rem", "0px"] : ["16vh", "2vh", "0vh"]);
   const contentX = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? "-1rem" : "1rem", "0rem"] : [reverse ? "-5vw" : "5vw", "0vw"]);

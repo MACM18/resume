@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { scrollSceneActivity } from "@/components/portfolio/scrollSceneActivity";
 
 type Achievement = {
   title: string;
@@ -24,10 +25,7 @@ function AchievementShot({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   reducedMotion: boolean;
 }) {
-  const center = count < 2 ? 0 : index / (count - 1);
-  const active = useTransform(progress, (value) =>
-    Math.max(0, Math.min(1, 1 - Math.abs(value - center) * Math.max(1, count - 1) * 1.65)),
-  );
+  const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
   const opacity = useTransform(active, [0, 0.48, 1], reducedMotion ? [0.14, 0.76, 1] : [0, 0.62, 1]);
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["15vh", "0vh"]);
   const scale = useTransform(active, [0, 1], reducedMotion ? [0.99, 1] : [0.82, 1]);

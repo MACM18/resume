@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import type { WorkExperience } from "@/types/portfolio";
+import { scrollSceneActivity } from "@/components/portfolio/scrollSceneActivity";
 
 type ProofItem = {
   metric: string;
@@ -25,10 +26,7 @@ function ProofBeat({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   reducedMotion: boolean;
 }) {
-  const center = count < 2 ? 0 : index / (count - 1);
-  const active = useTransform(progress, (value) =>
-    Math.max(0, Math.min(1, 1 - Math.abs(value - center) * Math.max(1, count - 1) * 1.7)),
-  );
+  const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
   const opacity = useTransform(active, [0, 0.35, 1], reducedMotion ? [0.16, 0.8, 1] : [0, 0.65, 1]);
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["14vh", "0vh"]);
   const scale = useTransform(active, [0, 1], reducedMotion ? [0.98, 1] : [0.84, 1]);
