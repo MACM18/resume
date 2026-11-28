@@ -33,11 +33,12 @@ function ProofBeat({
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["14vh", "0vh"]);
   const scale = useTransform(active, [0, 1], reducedMotion ? [0.98, 1] : [0.84, 1]);
   const rotateX = useTransform(active, [0, 1], reducedMotion ? [0, 0] : [8, 0]);
+  const x = useTransform(active, [0, 1], reducedMotion ? ["0.5rem", "0rem"] : [index % 2 === 0 ? "-12vw" : "12vw", "0vw"]);
 
   return (
     <motion.article
       className="cinematic-proof-beat"
-      style={{ opacity, y, scale, rotateX, transformPerspective: 1200 }}
+      style={{ opacity, y, x, scale, rotateX, transformPerspective: 1200 }}
       aria-label={`${item.metric} ${item.title}`}
     >
       <span className="cinematic-proof-beat-index">{String(index + 1).padStart(2, "0")} <i>/</i> {String(count).padStart(2, "0")}</span>
@@ -76,6 +77,8 @@ export function CinematicProofSequence({
   const artworkScale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.02, 1.06] : [1.02, 1.24]);
   const artworkX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["0vw", "-1vw"] : ["2vw", "-5vw"]);
   const artworkY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1vh", "-1vh"] : ["5vh", "-7vh"]);
+  const beamX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["-10vw", "10vw"] : ["-78vw", "105vw"]);
+  const beamOpacity = useTransform(scrollYProgress, [0, 0.12, 0.82, 1], reducedMotion ? [0, 0.08, 0.08, 0] : [0, 0.56, 0.28, 0]);
 
   return (
     <section
@@ -88,8 +91,9 @@ export function CinematicProofSequence({
     >
       <div className="cinematic-proof-stage">
         <motion.div className="cinematic-proof-art" aria-hidden="true" style={{ scale: artworkScale, x: artworkX, y: artworkY }}>
-          <Image src="/images/cinematic-proof-v2.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
+          <Image src="/images/cinematic-proof-v3.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
         </motion.div>
+        <motion.div className="cinematic-proof-beam" aria-hidden="true" style={{ x: beamX, opacity: beamOpacity }} />
         <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--one" />
         <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--two" />
         <div className="cinematic-proof-topline">
