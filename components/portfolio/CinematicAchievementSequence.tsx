@@ -36,7 +36,7 @@ function AchievementShot({
 
   return (
     <motion.article
-      className="cinematic-achievement-shot"
+      className={`cinematic-achievement-shot${index % 2 === 1 ? " cinematic-achievement-shot--reverse" : ""}`}
       style={{ opacity, y, scale, rotateX, filter: blur, transformPerspective: 1400 }}
       aria-label={`${achievement.metric} ${achievement.title}`}
     >
@@ -76,7 +76,7 @@ export function CinematicAchievementSequence({ achievements }: { achievements: A
     >
       <div className="cinematic-achievements-stage">
         <motion.div className="cinematic-achievements-art" aria-hidden="true" style={{ scale: artworkScale, x: artworkX, y: artworkY }}>
-          <Image src="/images/cinematic-work-v2.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
+          <Image src="/images/cinematic-practice-v1.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
         </motion.div>
         <div className="cinematic-achievements-grading" aria-hidden="true" />
         <div className="cinematic-achievements-topline">
