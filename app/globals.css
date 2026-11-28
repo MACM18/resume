@@ -1628,6 +1628,57 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-story-copy{right:1.35rem;bottom:17%;width:min(82vw,29rem);padding-left:.9rem}
   .cinematic-story-copy p{font-size:1rem;line-height:1.6}
 }
+
+/* Skills play as one pinned sequence, with each discipline entering as a new shot. */
+.cinematic-capabilities{position:relative;min-height:0;margin:0;padding:0;background:#05080d;color:#f7f9fc;scroll-margin-top:0}
+.cinematic-capabilities-stage{position:sticky;top:0;isolation:isolate;width:100%;height:100svh;overflow:hidden;background:#05080d}
+.cinematic-capabilities-art{position:absolute;z-index:-2;inset:-15% -8%;overflow:hidden;pointer-events:none;will-change:transform}
+.cinematic-capabilities-art img{object-fit:cover;object-position:center 53%;filter:saturate(.78) brightness(.7) contrast(1.08)}
+.cinematic-capabilities-grade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.9),rgba(3,5,9,.62) 48%,rgba(3,5,9,.16)),linear-gradient(0deg,rgba(3,5,9,.87),transparent 55%),radial-gradient(ellipse at 77% 47%,rgba(32,127,216,.16),transparent 44%);pointer-events:none}
+.cinematic-capabilities-topline,.cinematic-capabilities-footer{position:absolute;z-index:5;right:clamp(1.4rem,7vw,8rem);left:clamp(1.4rem,7vw,8rem);display:flex;align-items:center;justify-content:space-between;color:rgba(244,247,251,.58);font-size:.64rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
+.cinematic-capabilities-topline{top:clamp(1.4rem,4vh,3rem)}
+.cinematic-capabilities-topline p,.cinematic-capabilities-footer span{display:flex;align-items:center;gap:.8rem;margin:0}
+.cinematic-capabilities-topline p:first-child span,.cinematic-capabilities-footer i{color:#8bc3ff;font-style:normal}
+.cinematic-capabilities-topline p:last-child span{color:white;font-variant-numeric:tabular-nums}
+.cinematic-capabilities-heading{position:absolute;z-index:2;top:16%;left:clamp(1.4rem,8vw,9rem);max-width:min(37rem,48vw)}
+.cinematic-capabilities-heading p{margin:0 0 .7rem;color:#8bc3ff;font-size:.63rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
+.cinematic-capabilities-heading h2{max-width:8ch;margin:0;color:#f7f9fc;font-size:clamp(3.2rem,7vw,7.5rem);font-weight:500;line-height:.8;letter-spacing:-.1em}
+.cinematic-capabilities-scenes{position:absolute;z-index:3;inset:43% clamp(1.4rem,9vw,10rem) 16%;perspective:1400px}
+.cinematic-capability-scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(2rem,7vw,7rem);transform-origin:center;backface-visibility:hidden}
+.cinematic-capability-title>span{color:rgba(242,246,251,.5);font-size:.65rem;letter-spacing:.18em}
+.cinematic-capability-title>span i{padding:0 .25rem;color:#8bc3ff;font-style:normal}
+.cinematic-capability-title h3{max-width:9ch;margin:.9rem 0 0;color:#f8faff;font-size:clamp(2.8rem,6.4vw,7rem);font-weight:480;line-height:.85;letter-spacing:-.09em;text-wrap:balance}
+.cinematic-capability-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.5rem;align-content:center}
+.cinematic-capability-words span{position:relative;display:block;padding:.25rem 0 .55rem;border-bottom:1px solid rgba(235,243,255,.24);color:rgba(245,248,252,.83);font-size:clamp(1rem,1.55vw,1.55rem);letter-spacing:-.035em}
+.cinematic-capability-words span::after{position:absolute;right:0;bottom:-1px;left:0;height:1px;background:linear-gradient(90deg,#4a9bff,rgba(170,213,255,.1));content:"";transform:scaleX(.34);transform-origin:left;transition:transform .35s}
+.cinematic-capability-words span:hover{color:#fff}
+.cinematic-capability-words span:hover::after{transform:scaleX(1)}
+.cinematic-capability-scene--reverse{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.cinematic-capability-scene--reverse .cinematic-capability-title{grid-column:2;grid-row:1;text-align:right}
+.cinematic-capability-scene--reverse .cinematic-capability-words{grid-column:1;grid-row:1}
+.cinematic-capability-scene--reverse .cinematic-capability-words span::after{transform-origin:right}
+.cinematic-capabilities-spine{position:absolute;z-index:6;top:50%;right:clamp(1.4rem,4vw,4rem);width:1px;height:34vh;background:rgba(255,255,255,.2);transform:translateY(-50%);transform-origin:top}
+.cinematic-capabilities-spine span{display:block;width:1px;height:100%;background:linear-gradient(#8bc3ff,#e1efff);transform-origin:top}
+.cinematic-capabilities-footer{bottom:clamp(1.2rem,4vh,3rem)}
+.cinematic-capabilities-footer span:last-child{color:rgba(244,247,251,.48);font-size:.58rem}
+.cinematic-capabilities-footer b{display:inline-grid;width:1.65rem;height:1.65rem;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;color:#9acaff;font-size:.85rem}
+.cinematic-capabilities-progress{position:absolute;z-index:7;right:clamp(1.4rem,7vw,8rem);bottom:0;left:clamp(1.4rem,7vw,8rem);height:1px;background:rgba(255,255,255,.2)}
+.cinematic-capabilities-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#4a9bff,#d0e6ff);transform-origin:left}
+@media(max-width:767px){
+  .cinematic-capabilities-art{inset:-8% -38%;opacity:.86}
+  .cinematic-capabilities-art img{object-position:66% center}
+  .cinematic-capabilities-topline,.cinematic-capabilities-footer{right:1.25rem;left:1.25rem;font-size:.51rem;letter-spacing:.12em}
+  .cinematic-capabilities-heading{top:16%;left:1.35rem;width:83vw;max-width:none}
+  .cinematic-capabilities-heading h2{font-size:clamp(3.2rem,14vw,5.5rem)}
+  .cinematic-capabilities-scenes{inset:46% 1.35rem 16%}
+  .cinematic-capability-scene,.cinematic-capability-scene--reverse{grid-template-columns:1fr;align-content:center;gap:1rem}
+  .cinematic-capability-title,.cinematic-capability-scene--reverse .cinematic-capability-title{grid-column:1;grid-row:1;text-align:left}
+  .cinematic-capability-title h3{max-width:10ch;margin-top:.45rem;font-size:clamp(2.5rem,10vw,4rem)}
+  .cinematic-capability-words,.cinematic-capability-scene--reverse .cinematic-capability-words{grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .9rem}
+  .cinematic-capability-words span{font-size:clamp(.9rem,4.2vw,1.15rem)}
+  .cinematic-capabilities-spine{right:.5rem;height:30vh}
+  .cinematic-capabilities-footer span:last-child{display:none}
+}
 @media(max-width:767px){
   .cinematic-case-details-art,.cinematic-case-toolset-art{inset:-8% -20%;opacity:.52}
   .cinematic-opening-motion{will-change:auto}

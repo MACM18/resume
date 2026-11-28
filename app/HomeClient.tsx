@@ -10,6 +10,7 @@ import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicAchievementSequence } from "@/components/portfolio/CinematicAchievementSequence";
 import { CinematicStoryScene } from "@/components/portfolio/CinematicStoryScene";
+import { CinematicSkillsSequence } from "@/components/portfolio/CinematicSkillsSequence";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { CinematicProofSequence } from "@/components/portfolio/CinematicProofSequence";
@@ -39,32 +40,6 @@ function Reveal({
     <ScrollStoryFrame className={`story-reveal ${className}`} delay={delay}>
       {children}
     </ScrollStoryFrame>
-  );
-}
-
-function SectionIntro({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-}) {
-  return (
-    <div className='mb-10 max-w-2xl'>
-      <p className='mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary'>
-        {eyebrow}
-      </p>
-      <h2 className='text-3xl font-semibold tracking-tight text-foreground md:text-5xl'>
-        {title}
-      </h2>
-      {description && (
-        <p className='mt-4 max-w-xl text-base leading-7 text-foreground/60 md:text-lg'>
-          {description}
-        </p>
-      )}
-    </div>
   );
 }
 
@@ -169,42 +144,6 @@ function SelectedWork({ projects }: { projects: Project[] }) {
   return <CinematicProjectSequence projects={projects} chapterNumber="04" />;
 }
 
-function CapabilitiesSection({ data }: { data: HomeData }) {
-  if (data.technicalExpertise.length === 0) return null;
-
-  return (
-    <section id='skills' data-chapter='skills' className='cinematic-section cinematic-skills scroll-mt-28'>
-      <CinematicArtwork variant='skills' className='cinematic-artwork--story cinematic-skills-art' />
-      <div className='cinematic-skills-frame'>
-      <Reveal>
-        <SectionIntro
-          eyebrow='06 / Capabilities'
-          title='The craft behind the screen.'
-          description='A connected set of skills, brought together to make useful things feel effortless.'
-        />
-      </Reveal>
-      <div className='cinematic-skill-sequence'>
-        {data.technicalExpertise.map((category, index) => (
-          <Reveal key={category.name} delay={index * 0.05} className='cinematic-skill-reveal'>
-            <article className='cinematic-skill-category'>
-              <div className='cinematic-skill-category-title'>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <h3>{category.name}</h3>
-              </div>
-              <div className='cinematic-skill-words'>
-                {category.skills.map((skill, skillIndex) => (
-                  <span key={skill} style={{ '--skill-index': skillIndex } as React.CSSProperties}>{skill}</span>
-                ))}
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-      </div>
-    </section>
-  );
-}
-
 function HomeCTA({ data }: { data: HomeData }) {
   return (
     <section id='contact' data-chapter='contact' className='cinematic-section story-contact scroll-mt-28'>
@@ -297,7 +236,7 @@ export default function HomeClient({
           <CinematicAchievementSequence achievements={homePageData.achievements} />
           <SelectedWork projects={selectedProjects} />
           <CinematicStoryScene description={homePageData.about_card_description || homePageData.about_subtitle || ""} />
-          <CapabilitiesSection data={homePageData} />
+          <CinematicSkillsSequence expertise={homePageData.technicalExpertise} />
           <HomeCTA data={homePageData} />
         </div>
         <footer className='border-t border-foreground/10 px-6 py-5'>
