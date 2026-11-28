@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useState } from "react";
-import { Loader2, Send } from "lucide-react";
+import { LuLoaderCircle as Loader2, LuSend as Send } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Mail } from "lucide-react";
+import { LuArrowUpRight as ArrowUpRight, LuMail as Mail } from "react-icons/lu";
 import { ContactForm } from "@/components/ContactForm";
 import { ContactNumbersDisplay } from "@/components/ContactNumbersDisplay";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";

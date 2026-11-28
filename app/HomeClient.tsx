@@ -1,11 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
+import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuCircleCheck as CheckCircle2, LuSparkles as Sparkles } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SaveContactButton } from "@/components/SaveContactButton";
@@ -175,6 +170,16 @@ function HomeProofStrip({
 }
 
 function SelectedWork({ projects }: { projects: Project[] }) {
+  if (projects.length === 0) {
+    return (
+      <section id='work' data-chapter='work' className='cinematic-projects-empty'>
+        <p className='cinematic-overline'><span>03</span> Selected work</p>
+        <h2>The next chapter starts here.</h2>
+        <p>New projects are taking shape. In the meantime, get in touch and tell me what you want to make possible.</p>
+        <Link href='/contact'>Start a conversation <ArrowUpRight size={17} /></Link>
+      </section>
+    );
+  }
   return <CinematicProjectSequence projects={projects} />;
 }
 

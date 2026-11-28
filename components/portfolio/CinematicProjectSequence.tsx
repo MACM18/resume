@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { ArrowDownRight, ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
 import type { Project } from "@/types/portfolio";
 import { projectImageUrl } from "@/lib/project-images";
 

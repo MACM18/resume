@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Award, Calendar, Download, ExternalLink, GraduationCap, MapPin } from "lucide-react";
+import { LuArrowUpRight as ArrowUpRight, LuAward as Award, LuCalendar as Calendar, LuDownload as Download, LuExternalLink as ExternalLink, LuGraduationCap as GraduationCap, LuMapPin as MapPin } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { ResumePageSkeleton } from "@/components/ui/loading-skeleton";
