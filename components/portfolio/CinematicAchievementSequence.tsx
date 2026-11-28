@@ -32,9 +32,12 @@ function AchievementShot({
   const metricTarget = metricParts ? Number(metricParts[1]) : null;
   const metricSuffix = metricParts?.[2] ?? "";
   const metricDigits = metricParts?.[1].split(".")[1]?.length ?? 0;
-  const animatedMetric = useTransform(active, (value) => {
+  const countProgress = useTransform(progress, (value) =>
+    Math.max(0, Math.min(1, value * count - index)),
+  );
+  const animatedMetric = useTransform(countProgress, (value) => {
     if (metricTarget === null || !Number.isFinite(metricTarget)) return achievement.metric;
-    return `${(metricTarget * Math.min(1, value * 2)).toFixed(metricDigits)}${metricSuffix}`;
+    return `${(metricTarget * value).toFixed(metricDigits)}${metricSuffix}`;
   });
   const opacity = useTransform(active, [0, 0.48, 1], reducedMotion ? [0.14, 0.76, 1] : [0, 0.62, 1]);
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["15vh", "0vh"]);
