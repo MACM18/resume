@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getSiteOwnerId } from "@/lib/site-owner";
 import { projectImageUrl } from "@/lib/project-images";
+import { safeAssetUrl } from "@/lib/remote-assets";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ function transformProject(project: {
     title: project.title,
     description: project.description,
     long_description: project.longDescription,
-    image: projectImageUrl(project.image),
+    image: projectImageUrl(safeAssetUrl(project.image)),
     tech: project.tech,
     demo_url: project.demoUrl,
     github_url: project.githubUrl,

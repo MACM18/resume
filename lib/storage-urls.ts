@@ -10,7 +10,8 @@ export const STORAGE_CATEGORIES = [
 export type StorageCategory = (typeof STORAGE_CATEGORIES)[number];
 
 /**
- * Get the storage main domain (e.g., https://storage.macm.dev)
+ * Get the public storage base. The MACM CDN path is the production default;
+ * private S3 endpoints belong in STORAGE_ENDPOINT and are not browser URLs.
  */
 export function getStorageMainDomain(): string {
   const raw =
@@ -18,8 +19,7 @@ export function getStorageMainDomain(): string {
     process.env.NEXT_PUBLIC_STORAGE_MAIN_DOMAIN ||
     process.env.STORAGE_PUBLIC_URL ||
     process.env.NEXT_PUBLIC_STORAGE_URL ||
-    process.env.STORAGE_ENDPOINT ||
-    "https://storage.macm.dev";
+    "https://cdn.macm.dev/portfolio-macm";
 
   let trimmed = raw.trim().replace(/\/+$/, "");
   if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {

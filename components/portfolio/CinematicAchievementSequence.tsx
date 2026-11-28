@@ -68,6 +68,11 @@ function AchievementShot({
 
 export function CinematicAchievementSequence({ achievements }: { achievements: Achievement[] }) {
   const items = achievements.slice(0, 3);
+  if (items.length === 0) return null;
+  return <AchievementSequenceScene items={items} />;
+}
+
+function AchievementSequenceScene({ items }: { items: Achievement[] }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -79,8 +84,6 @@ export function CinematicAchievementSequence({ achievements }: { achievements: A
   const artworkY = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1vh", "-1vh"] : ["5vh", "-6vh"]);
   const traceLength = useTransform(scrollYProgress, [0.04, 0.94], [0, 1]);
   const traceOpacity = useTransform(scrollYProgress, [0, 0.12, 0.84, 1], [0, 0.78, 0.62, 0]);
-
-  if (items.length === 0) return null;
 
   return (
     <section

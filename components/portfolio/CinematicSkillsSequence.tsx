@@ -103,6 +103,11 @@ function CapabilityScene({
 }
 
 export function CinematicSkillsSequence({ expertise, chapter = "06", chapterCount = "07" }: { expertise: Expertise[]; chapter?: string; chapterCount?: string }) {
+  if (expertise.length === 0) return null;
+  return <CinematicSkillsReel expertise={expertise} chapter={chapter} chapterCount={chapterCount} />;
+}
+
+function CinematicSkillsReel({ expertise, chapter, chapterCount }: { expertise: Expertise[]; chapter: string; chapterCount: string }) {
   const items = expertise;
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -117,8 +122,6 @@ export function CinematicSkillsSequence({ expertise, chapter = "06", chapterCoun
   const headingOpacity = useTransform(scrollYProgress, [0, 0.12, 0.28, 0.5], reducedMotion ? [1, 1, 0.7, 0.5] : [1, 0.9, 0.24, 0]);
   const beamX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["-12vw", "12vw"] : ["-80vw", "80vw"]);
   const beamOpacity = useTransform(scrollYProgress, [0, 0.12, 0.76, 1], reducedMotion ? [0, 0.12, 0.12, 0] : [0, 0.7, 0.28, 0]);
-
-  if (items.length === 0) return null;
 
   return (
     <section

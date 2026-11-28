@@ -79,6 +79,11 @@ function CinematicProjectShot({
 
 /** Projects play one at a time as full-screen, scroll-scrubbed film chapters. */
 export function CinematicProjectSequence({ projects, chapterNumber = "04" }: { projects: Project[]; chapterNumber?: string }) {
+  if (projects.length === 0) return null;
+  return <CinematicProjectReel projects={projects} chapterNumber={chapterNumber} />;
+}
+
+function CinematicProjectReel({ projects, chapterNumber }: { projects: Project[]; chapterNumber: string }) {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -86,8 +91,6 @@ export function CinematicProjectSequence({ projects, chapterNumber = "04" }: { p
     String(Math.min(projects.length, Math.floor(value * projects.length) + 1)).padStart(2, "0"),
   );
   const beamX = useTransform(scrollYProgress, [0, 1], reduceMotion ? ["-10vw", "10vw"] : ["-80vw", "100vw"]);
-  if (projects.length === 0) return null;
-
   return (
     <section ref={ref} id="work" data-chapter="work" className="cinematic-project-film" style={{ height: `${Math.max(1.6, projects.length + 0.25) * 100}svh` }} aria-label="Selected projects">
       <div className="cinematic-project-film-stage">

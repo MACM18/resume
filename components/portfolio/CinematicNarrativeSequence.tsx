@@ -87,6 +87,24 @@ export function CinematicNarrativeSequence({
   title?: string;
 }) {
   const items = paragraphs.filter((paragraph) => paragraph.trim());
+  if (items.length === 0) return null;
+  return <CinematicNarrativeScene paragraphs={items} id={id} chapter={chapter} eyebrow={eyebrow} title={title} />;
+}
+
+function CinematicNarrativeScene({
+  paragraphs,
+  id,
+  chapter,
+  eyebrow,
+  title,
+}: {
+  paragraphs: string[];
+  id: string;
+  chapter: string;
+  eyebrow: string;
+  title: string;
+}) {
+  const items = paragraphs;
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -100,8 +118,6 @@ export function CinematicNarrativeSequence({
   const headingOpacity = useTransform(scrollYProgress, [0, 0.12, 0.28, 0.48], reducedMotion ? [1, 1, 0.8, 0.7] : [1, 0.9, 0.2, 0]);
   const lightX = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["-10vw", "10vw"] : ["-70vw", "70vw"]);
   const lightOpacity = useTransform(scrollYProgress, [0, 0.15, 0.7, 1], reducedMotion ? [0, 0.1, 0.1, 0] : [0, 0.7, 0.24, 0]);
-
-  if (items.length === 0) return null;
 
   return (
     <section

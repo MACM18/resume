@@ -22,6 +22,19 @@ export function CinematicGallerySequence({
   chapterNumber: string;
   images: GalleryImage[];
 }) {
+  if (images.length === 0) return null;
+  return <CinematicGalleryReel albumName={albumName} chapterNumber={chapterNumber} images={images} />;
+}
+
+function CinematicGalleryReel({
+  albumName,
+  chapterNumber,
+  images,
+}: {
+  albumName: string;
+  chapterNumber: string;
+  images: GalleryImage[];
+}) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -34,8 +47,6 @@ export function CinematicGallerySequence({
   const current = useTransform(scrollYProgress, (progress) =>
     String(Math.min(images.length, Math.floor(progress * images.length) + 1)).padStart(2, "0"),
   );
-
-  if (images.length === 0) return null;
 
   return (
     <section
