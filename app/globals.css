@@ -2381,3 +2381,69 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-site-footer-rule span{animation:none}
   .cinematic-site-footer-brand,.cinematic-site-footer-top,.cinematic-site-footer-top svg{transition:none}
 }
+
+/* Give display type more breathing room throughout every public portfolio route. */
+.cinematic-opening-title,
+.cinematic-reel-title-link h3,
+.cinematic-interlude-grid h2,
+.cinematic-projects-title,
+.cinematic-projects-empty h2,
+.cinematic-project-title,
+.cinematic-story-card>div:first-child h2,
+.cinematic-case-opening-copy h1,
+.cinematic-about-opening-copy h1,
+.cinematic-about-story h2,
+.cinematic-about-skills h2,
+.cinematic-about-contact-card h2,
+.contact-story-copy h1,
+.story-contact-copy h2,
+.cinematic-resume-opening-copy h1,
+.cinematic-resume-content .mb-8.border-b h2,
+.cinematic-resume-content .relative.border-l>div:first-of-type h3,
+.cinematic-resume-profile-inner>.scroll-story-frame:first-child>h2,
+.cinematic-resume-cta h2,
+.cinematic-resume-interlude-copy>h2,
+.cinematic-career-copy h2,
+.cinematic-proof-beat-copy h2,
+.cinematic-achievements-heading h2,
+.cinematic-achievement-shot-copy h2,
+.cinematic-story-title,
+.cinematic-project-film-title-clip h2,
+.cinematic-capabilities-heading h2,
+.cinematic-capability-title h3,
+.cinematic-contact-copy h2,
+.cinematic-narrative-heading h2,
+.cinematic-studio-invite-copy h2,
+.cinematic-gallery-title,
+.cinematic-gallery-album-title h2,
+.cinematic-gallery-frame-caption h2,
+.cinematic-skills h2 {
+  letter-spacing: -.035em !important;
+}
+
+.cinematic-opening-tagline,
+.cinematic-about-deck,
+.cinematic-about-story-line p,
+.cinematic-narrative-beats article>p,
+.cinematic-case-shot-features li p,
+.cinematic-career-company,
+.cinematic-capability-words span {
+  letter-spacing: -.01em !important;
+}
+
+.cinematic-proof-beat-metric,
+.cinematic-achievement-metric,
+.cinematic-achievement-shot-metric {
+  letter-spacing: -.055em !important;
+}
+
+.cinematic-case-shot h2,
+.cinematic-case-shot-materials>span,
+.cinematic-skill-category-title h3,
+.cinematic-about-skill-title h3,
+.cinematic-resume-foundation-title h3,
+.cinematic-achievement-copy h3,
+.contact-form-intro h3,
+.cinematic-lightbox-header h2 {
+  letter-spacing: -.02em !important;
+}
