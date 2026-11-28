@@ -20,10 +20,12 @@ export function CinematicOpeningFrame({
     offset: ["start start", "end start"],
   });
   const timeline = progress ?? scrollYProgress;
-  const y = useTransform(timeline, [0, 1], reducedMotion ? ["0vh", "-4vh"] : ["0vh", "-34vh"]);
-  const opacity = useTransform(timeline, [0, 0.5, 1], reducedMotion ? [1, 0.94, 0.68] : [1, 0.74, 0]);
-  const scale = useTransform(timeline, [0, 1], reducedMotion ? [1, 0.98] : [1, 0.8]);
-  const rotateX = useTransform(timeline, [0, 1], reducedMotion ? [0, -1] : [0, -8]);
+  // Keep the opening legible through the pinned scene handoff. A full fade and
+  // large upward travel left an empty black frame just before the next chapter.
+  const y = useTransform(timeline, [0, 1], reducedMotion ? ["0vh", "-2vh"] : ["0vh", "-10vh"]);
+  const opacity = useTransform(timeline, [0, 0.78, 1], reducedMotion ? [1, 0.96, 0.82] : [1, 0.88, 0.58]);
+  const scale = useTransform(timeline, [0, 1], reducedMotion ? [1, 0.99] : [1, 0.95]);
+  const rotateX = useTransform(timeline, [0, 1], reducedMotion ? [0, 0] : [0, -2]);
 
   return (
     <motion.div

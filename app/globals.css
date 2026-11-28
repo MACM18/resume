@@ -2329,3 +2329,23 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-chapter-link::before{transition:none}
   .cinematic-project-film-art img{transition:none}
 }
+
+/* Keep the active proof scene fully in frame and clear of the chapter thread. */
+.cinematic-proof-beat{
+  inset:clamp(14rem,25vh,19rem) clamp(8rem,15vw,14rem) clamp(5rem,12vh,7rem) clamp(1.5rem,8vw,9rem);
+  grid-template-columns:minmax(0,1fr) minmax(18rem,.9fr);
+  gap:clamp(1.5rem,4vw,4rem);
+}
+.cinematic-proof-beat-metric{font-size:clamp(8rem,16vw,18rem);line-height:.82;letter-spacing:-.12em}
+.cinematic-proof-beat-copy h2{font-size:clamp(2.8rem,5vw,5.2rem);line-height:.9}
+.cinematic-proof-beat-copy .cinematic-proof-beat-description{max-width:25rem}
+.cinematic-chapter-rail{right:clamp(.8rem,1.5vw,1.5rem);width:min(9rem,12vw);height:min(58vh,40rem)}
+.cinematic-chapter-thread{right:-.08rem;width:.8rem}
+.cinematic-chapter-thread-track{stroke:rgba(197,220,250,.26);stroke-width:1.1}
+.cinematic-chapter-thread-draw{stroke-width:2;filter:drop-shadow(0 0 5px rgba(67,145,255,.68))}
+@media(max-width:767px){
+  .cinematic-proof-beat{inset:29% 1.35rem 20%;grid-template-columns:1fr;gap:1.35rem}
+  .cinematic-proof-beat-metric{font-size:clamp(7rem,28vw,10rem)}
+  .cinematic-proof-beat-copy h2{font-size:clamp(2.55rem,10vw,4rem)}
+  .cinematic-chapter-rail{right:auto;width:max-content;height:auto}
+}
