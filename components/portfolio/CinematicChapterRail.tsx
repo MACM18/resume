@@ -5,13 +5,13 @@ import { motion, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const homeChapters = [
-  ["intro", "Opening"],
-  ["proof", "Perspective"],
-  ["experience", "Practice"],
-  ["work", "Selected work"],
-  ["story", "Story"],
-  ["skills", "Craft"],
-  ["contact", "Next scene"],
+  ["intro", "Home"],
+  ["proof", "Achievements"],
+  ["experience", "Experience"],
+  ["work", "Projects"],
+  ["story", "About"],
+  ["skills", "Skills"],
+  ["contact", "Contact"],
 ] as const;
 
 type Chapter = readonly [string, string];
