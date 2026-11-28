@@ -44,6 +44,8 @@ export function CinematicStoryScene({ description }: { description: string }) {
   const copyY = useTransform(scrollYProgress, [0, 0.34, 0.8, 1], reducedMotion ? ["1rem", "0rem", "0rem", "-1rem"] : ["9vh", "0vh", "0vh", "-5vh"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.32, 0.78, 1], reducedMotion ? [0.35, 1, 1, 0.6] : [0, 1, 1, 0.05]);
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const roadTrace = useTransform(scrollYProgress, [0.04, 0.82], [0, 1]);
+  const roadTraceOpacity = useTransform(scrollYProgress, [0, 0.15, 0.82, 1], [0, 0.85, 0.62, 0]);
 
   return (
     <section
@@ -60,6 +62,10 @@ export function CinematicStoryScene({ description }: { description: string }) {
         </motion.div>
         <div className="cinematic-story-grade" aria-hidden="true" />
         <motion.div className="cinematic-story-sweep" aria-hidden="true" style={{ x: sweepX, opacity: sweepOpacity }} />
+        <motion.svg className="cinematic-story-road-trace" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" style={{ opacity: roadTraceOpacity }}>
+          <motion.path className="cinematic-story-road-glow" d="M1970 1120 C1710 1010 1775 890 1585 820 S1390 710 1480 625 S1705 570 1660 450 S1515 375 1580 250 S1735 184 1810 75" style={{ pathLength: roadTrace }} />
+          <motion.path className="cinematic-story-road-line" d="M1970 1120 C1710 1010 1775 890 1585 820 S1390 710 1480 625 S1705 570 1660 450 S1515 375 1580 250 S1735 184 1810 75" style={{ pathLength: roadTrace }} />
+        </motion.svg>
         <div className="cinematic-story-topline">
           <p><span>05</span> / The person behind the work</p>
           <span>Colombo <i>·</i> Worldwide</span>
