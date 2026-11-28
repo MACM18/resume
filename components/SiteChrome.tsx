@@ -23,8 +23,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <div className={isAdmin ? "admin-route" : undefined}>
       {!isAdmin && !isCinematicPortfolio && <Suspense fallback={null}><Navigation /></Suspense>}
       <PageTransition>{children}</PageTransition>
-      {!isAdmin && !isCinematicPortfolio && <ScrollToTopButton />}
-      {!isAdmin && !isCinematicPortfolio && <AuthButton />}
+      {!isAdmin && <ScrollToTopButton />}
+      {!isAdmin && <AuthButton />}
     </div>
   );
 }
