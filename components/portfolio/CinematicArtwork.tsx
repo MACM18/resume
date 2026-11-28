@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 
 type ArtworkVariant = "hero" | "opening" | "work" | "story" | "skills" | "contact" | "atmosphere";
 
 const artwork = {
-  hero: "/images/cinematic-opening-v5.webp",
+  hero: "/images/cinematic-opening-v6.webp",
   opening: "/images/cinematic-opening.webp",
   work: "/images/cinematic-work-v2.webp",
   story: "/images/cinematic-story-v2.webp",
@@ -20,9 +20,11 @@ const artwork = {
 export function CinematicArtwork({
   variant = "work",
   className = "",
+  progress,
 }: {
   variant?: ArtworkVariant;
   className?: string;
+  progress?: MotionValue<number>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -30,9 +32,10 @@ export function CinematicArtwork({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["1.5vw", "-1.5vw"] : ["9vw", "-9vw"]);
-  const x = useTransform(scrollYProgress, [0, 1], reducedMotion ? ["-1vw", "1vw"] : ["-4vw", "4vw"]);
-  const scale = useTransform(scrollYProgress, [0, 1], reducedMotion ? [1.02, 1.04] : [1.04, 1.18]);
+  const timeline = progress ?? scrollYProgress;
+  const y = useTransform(timeline, [0, 1], reducedMotion ? ["1.5vw", "-1.5vw"] : ["9vw", "-9vw"]);
+  const x = useTransform(timeline, [0, 1], reducedMotion ? ["-1vw", "1vw"] : ["-4vw", "4vw"]);
+  const scale = useTransform(timeline, [0, 1], reducedMotion ? [1.02, 1.04] : [1.04, 1.18]);
 
   return (
     <motion.div

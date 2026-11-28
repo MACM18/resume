@@ -1,99 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
+import { LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
-import { SaveContactButton } from "@/components/SaveContactButton";
-import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicAchievementSequence } from "@/components/portfolio/CinematicAchievementSequence";
 import { CinematicStoryScene } from "@/components/portfolio/CinematicStoryScene";
 import { CinematicSkillsSequence } from "@/components/portfolio/CinematicSkillsSequence";
 import { CinematicContactScene } from "@/components/portfolio/CinematicContactScene";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
-import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { CinematicProofSequence } from "@/components/portfolio/CinematicProofSequence";
+import { CinematicHomeHero } from "@/components/portfolio/CinematicHomeHero";
 import { generateStructuredData, serializeJsonLd } from "@/lib/seo";
-import { getDynamicIcon } from "@/lib/icons";
 import type { HomePageData, Profile, Project, WorkExperience } from "@/types/portfolio";
 
-type HomeData = HomePageData & {
+export type HomeData = HomePageData & {
   about_card_description?: string;
   about_subtitle?: string;
   projects_card_description?: string;
   experience_card_description?: string;
   availability_status?: { show: boolean; message: string };
 };
-
-function HomeHero({
-  profile,
-  data,
-  socialLinks,
-  hostname,
-}: {
-  profile: Profile;
-  data: HomeData;
-  socialLinks: HomeData["socialLinks"];
-  hostname: string;
-}) {
-  const intro =
-    data.about_card_description ||
-    "I help ambitious teams turn complex ideas into clear, useful digital experiences.";
-  const titleWords = data.name.split(/\s+/).filter(Boolean);
-
-  return (
-    <section id='intro' data-chapter='intro' className='cinematic-opening relative isolate overflow-hidden'>
-      <CinematicArtwork variant='hero' className='cinematic-opening-art' />
-      <div aria-hidden='true' className='cinematic-opening-shade' />
-      <div className='cinematic-opening-optics' aria-hidden='true'>
-        <svg viewBox='0 0 720 900' preserveAspectRatio='none'>
-          <circle className='cinematic-opening-orbit cinematic-opening-orbit--outer' cx='490' cy='450' r='258' />
-          <circle className='cinematic-opening-orbit cinematic-opening-orbit--inner' cx='490' cy='450' r='210' />
-          <path className='cinematic-opening-focus-line' d='M490 146V754M186 450H694' />
-          <path className='cinematic-opening-focus-corner' d='M330 192h-34v34M650 192h34v34M330 708h-34v-34M650 708h34v-34' />
-          <circle className='cinematic-opening-focus-dot' cx='490' cy='450' r='5' />
-        </svg>
-        <span>01 <i>/</i> FRAME</span>
-      </div>
-      <CinematicOpeningFrame className='cinematic-opening-frame'>
-        <div className='cinematic-opening-topline'>
-          <span>Colombo, Sri Lanka <i aria-hidden='true'>/</i> Independent digital builder</span>
-          {data.availability_status?.show && <span className='cinematic-availability'>{data.availability_status.message}</span>}
-        </div>
-        <div className='cinematic-opening-copy'>
-          <p className='cinematic-overline'><span>01</span> A story in digital craft</p>
-          <h1 className='cinematic-opening-title' aria-label={data.name}>
-            {titleWords.map((word, index) => (
-              <span className='cinematic-opening-word' aria-hidden='true' key={`${word}-${index}`}>
-                <span style={{ animationDelay: `${180 + index * 130}ms` }}>{word}</span>
-              </span>
-            ))}
-          </h1>
-          <p className='cinematic-opening-tagline'>{data.tagline}</p>
-          <p className='cinematic-opening-intro'>{intro}</p>
-          <div className='cinematic-opening-actions'>
-            <Link href='#work'>Explore the work <ArrowDownRight size={18} /></Link>
-            <Link href='#contact'>Begin a conversation <ArrowUpRight size={17} /></Link>
-            <SaveContactButton fullName={data.name} email={data.callToAction.email} phone={profile.contact_numbers?.[0]?.number} url={`https://${hostname}`} photo={profile.avatar_url || undefined} />
-          </div>
-          {socialLinks.length > 0 && (
-            <div className='cinematic-opening-socials'>
-              {socialLinks.slice(0, 4).map((social) => {
-                const Icon = getDynamicIcon(social.icon);
-                if (!Icon) return null;
-                return <a key={`${social.platform}-${social.href}`} href={social.href} target='_blank' rel='noopener noreferrer'><Icon aria-hidden='true' /><span>{social.display_label || social.platform}</span></a>;
-              })}
-            </div>
-          )}
-        </div>
-        <div className='cinematic-opening-foot'>
-          <span>Sri Lanka <i aria-hidden='true'>·</i> Available worldwide</span>
-          <span className='cinematic-scroll-cue'><span /> Scroll to enter</span>
-        </div>
-      </CinematicOpeningFrame>
-    </section>
-  );
-}
 
 function HomeProofScene({
   data,
@@ -178,7 +105,7 @@ export default function HomeClient({
 
       <main className='portfolio-page relative isolate'>
         <CinematicChapterRail />
-        <HomeHero
+        <CinematicHomeHero
           profile={profileData}
           data={homePageData}
           socialLinks={homePageData.socialLinks}
