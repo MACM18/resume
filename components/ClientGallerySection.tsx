@@ -19,7 +19,7 @@ export default function ClientGallerySection({
 }: ClientGallerySectionProps) {
   return (
     <div className='space-y-12'>
-      {Object.entries(grouped).map(([album, imgs]) => (
+      {Object.entries(grouped).map(([album, imgs], index) => (
         <section key={album} className='cinematic-gallery-album scroll-mt-20'>
           <ScrollStoryFrame className='cinematic-gallery-album-heading'>
             <div className='cinematic-gallery-album-title'>
@@ -28,7 +28,7 @@ export default function ClientGallerySection({
             </div>
             <span className='cinematic-gallery-album-mark' aria-hidden='true' />
           </ScrollStoryFrame>
-          <CinematicGallerySequence albumName={album} images={imgs} />
+          <CinematicGallerySequence albumName={album} chapterNumber={String(index + 2).padStart(2, '0')} images={imgs} />
         </section>
       ))}
     </div>
