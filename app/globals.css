@@ -1059,22 +1059,36 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-reel-scene--no-image::after{position:absolute;top:18%;right:12%;width:min(25vw,23rem);aspect-ratio:1;border:1px solid rgba(130,187,255,.24);border-radius:50%;box-shadow:0 0 0 2.5rem rgba(130,187,255,.035),0 0 0 5rem rgba(130,187,255,.025),inset 0 0 4rem rgba(68,137,225,.08);content:"";pointer-events:none}
 .cinematic-reel-scene--no-image .cinematic-reel-content{width:min(54rem,66vw)}
 .cinematic-reel-progress{transform:none}
+.cinematic-reel-scene--reverse .cinematic-reel-image{inset:8% 46% 8% 7%;border-radius:.3rem 1.6rem .3rem 1.6rem}
+.cinematic-reel-scene--reverse .cinematic-reel-image::after{border-radius:inherit;background:linear-gradient(225deg,rgba(10,17,28,.08),transparent 38%,rgba(4,7,12,.17))}
+.cinematic-reel-scene--reverse .cinematic-reel-shade{background:linear-gradient(270deg,#04060a 0%,rgba(4,6,10,.96) 33%,rgba(4,6,10,.52) 50%,rgba(4,6,10,.04) 75%),linear-gradient(0deg,rgba(3,5,10,.48),transparent 45%)}
+.cinematic-reel-scene--reverse .cinematic-reel-content{width:min(54rem,56vw);margin-left:auto;padding:clamp(6rem,14vh,10rem) clamp(1.5rem,8vw,9rem) clamp(3rem,9vh,8rem) 0}
+.cinematic-reel-scene--reverse .cinematic-reel-scene-index{right:auto;left:clamp(1.5rem,8vw,9rem)}
+.cinematic-reel-scene--reverse.cinematic-reel-scene--no-image::before{right:auto;left:10%}
+.cinematic-reel-scene--reverse.cinematic-reel-scene--no-image::after{right:auto;left:12%}
 
 @media(max-width:1279px){
   .cinematic-reel-image{inset:10% 4% 10% 44%}
   .cinematic-reel-content{width:58vw;padding-left:clamp(1.5rem,6vw,5rem)}
   .cinematic-reel-title-link h3{font-size:clamp(3.5rem,8vw,7rem)}
+  .cinematic-reel-scene--reverse .cinematic-reel-image{inset:10% 44% 10% 4%}
+  .cinematic-reel-scene--reverse .cinematic-reel-content{width:58vw;padding-right:clamp(1.5rem,6vw,5rem)}
 }
 @media(max-width:767px){
   .cinematic-reel-scene{align-items:flex-end}
   .cinematic-reel-image{inset:0;border:0;border-radius:0;box-shadow:none}
+  .cinematic-reel-scene--reverse .cinematic-reel-image{inset:0;border:0;border-radius:0;box-shadow:none}
   .cinematic-reel-image::after{border:0;border-radius:0;background:linear-gradient(0deg,rgba(3,5,10,.3),transparent 65%)}
+  .cinematic-reel-scene--reverse .cinematic-reel-image::after{border:0;border-radius:0;background:linear-gradient(0deg,rgba(3,5,10,.3),transparent 65%)}
   .cinematic-reel-shade{background:linear-gradient(0deg,rgba(3,5,10,.96),rgba(3,5,10,.55) 68%,rgba(3,5,10,.08))}
+  .cinematic-reel-scene--reverse .cinematic-reel-shade{background:linear-gradient(0deg,rgba(3,5,10,.96),rgba(3,5,10,.55) 68%,rgba(3,5,10,.08))}
   .cinematic-reel-content,.cinematic-reel-scene--no-image .cinematic-reel-content{width:100%;padding:6rem 1.4rem 4rem}
+  .cinematic-reel-scene--reverse .cinematic-reel-content{width:100%;margin-left:0;padding:6rem 1.4rem 4rem}
   .cinematic-reel-title-link h3{font-size:clamp(3.5rem,17vw,6rem)}
   .cinematic-reel-bottom{align-items:flex-start;flex-direction:column;gap:1.2rem;margin-top:1.7rem}
   .cinematic-reel-actions{align-items:flex-start;flex-direction:column;gap:.8rem}
   .cinematic-reel-scene-index{right:1.4rem;bottom:1.4rem;font-size:.8rem}
+  .cinematic-reel-scene--reverse .cinematic-reel-scene-index{right:auto;left:1.4rem}
   .cinematic-reel-scene--no-image::after{top:12%;right:-12%;width:75vw}
 }
 @media(prefers-reduced-motion:reduce){

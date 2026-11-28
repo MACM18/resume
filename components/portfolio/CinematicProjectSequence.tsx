@@ -28,6 +28,7 @@ function CinematicProjectScene({
   });
   const progress = reducedMotion ? verticalProgress : scrollYProgress;
   const image = projectImageUrl(project.image);
+  const reverse = index % 2 === 1;
   const sceneProgress = useTransform(progress, (value) => {
     if (count < 2 && !reducedMotion) return 1;
     if (reducedMotion) return Math.max(0, Math.min(1, value));
@@ -35,23 +36,27 @@ function CinematicProjectScene({
     return Math.max(0, Math.min(1, 1 - Math.abs(value - center) * Math.max(1, count - 1) * 1.8));
   });
   const contentY = useTransform(sceneProgress, [0, 0.62, 1], reducedMotion ? ["1rem", "0.35rem", "0px"] : ["12vh", "2vh", "0vh"]);
-  const contentX = useTransform(sceneProgress, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["5vw", "0vw"]);
+  const contentX = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? "-1rem" : "1rem", "0rem"] : [reverse ? "-5vw" : "5vw", "0vw"]);
   const contentOpacity = useTransform(sceneProgress, [0, 0.55, 1], reducedMotion ? [0.42, 0.82, 1] : [0.04, 0.62, 1]);
   const imageScale = useTransform(sceneProgress, [0, 1], reducedMotion ? [1.08, 1.015] : [1.32, 1.015]);
-  const imageX = useTransform(sceneProgress, [0, 1], reducedMotion ? ["2vw", "0vw"] : ["12vw", "0vw"]);
+  const imageX = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? "-2vw" : "2vw", "0vw"] : [reverse ? "-12vw" : "12vw", "0vw"]);
   const imageOpacity = useTransform(sceneProgress, [0, 0.58, 1], reducedMotion ? [0.5, 0.86, 1] : [0.06, 0.7, 1]);
   const imageReveal = useTransform(
     sceneProgress,
     [0, 0.72, 1],
     reducedMotion
-      ? ["inset(0 22% 0 0)", "inset(0 8% 0 0)", "inset(0 0 0 0)"]
-      : ["inset(0 76% 0 0)", "inset(0 22% 0 0)", "inset(0 0 0 0)"],
+      ? reverse
+        ? ["inset(0 0 0 22%)", "inset(0 0 0 8%)", "inset(0 0 0 0)"]
+        : ["inset(0 22% 0 0)", "inset(0 8% 0 0)", "inset(0 0 0 0)"]
+      : reverse
+        ? ["inset(0 0 0 76%)", "inset(0 0 0 22%)", "inset(0 0 0 0)"]
+        : ["inset(0 76% 0 0)", "inset(0 22% 0 0)", "inset(0 0 0 0)"],
   );
   const indexOpacity = useTransform(sceneProgress, [0, 0.45, 1], [0.12, 0.62, 1]);
   const indexY = useTransform(sceneProgress, [0, 1], reducedMotion ? ["0.4rem", "0rem"] : ["2rem", "0rem"]);
 
   return (
-    <article ref={sceneRef} className={`cinematic-reel-scene${image ? " cinematic-reel-scene--with-image" : " cinematic-reel-scene--no-image"}`}>
+    <article ref={sceneRef} className={`cinematic-reel-scene${image ? " cinematic-reel-scene--with-image" : " cinematic-reel-scene--no-image"}${reverse ? " cinematic-reel-scene--reverse" : ""}`}>
       {image && (
         <motion.div className="cinematic-reel-image" aria-hidden="true" style={{ scale: imageScale, x: imageX, opacity: imageOpacity, clipPath: imageReveal }}>
           <Image
