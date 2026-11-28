@@ -88,7 +88,7 @@ export function CinematicProofSequence({
     >
       <div className="cinematic-proof-stage">
         <motion.div className="cinematic-proof-art" aria-hidden="true" style={{ scale: artworkScale, x: artworkX, y: artworkY }}>
-          <Image src="/images/cinematic-story-v2.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
+          <Image src="/images/cinematic-proof-v1.webp" alt="" fill sizes="100vw" quality={72} draggable={false} />
         </motion.div>
         <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--one" />
         <div aria-hidden="true" className="cinematic-proof-orbit cinematic-proof-orbit--two" />
