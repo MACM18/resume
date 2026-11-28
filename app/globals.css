@@ -985,6 +985,7 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
    full-bleed background. */
 .cinematic-reel-scene{align-items:center}
 .cinematic-reel-image{inset:8% 7% 8% 46%;overflow:hidden;border:1px solid rgba(222,235,255,.22);border-radius:1.6rem .3rem 1.6rem .3rem;box-shadow:0 34px 120px rgba(0,0,0,.44),0 0 70px rgba(48,113,205,.1)}
+.cinematic-reel-sweep{position:absolute;z-index:1;top:-30%;bottom:-30%;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(66,143,244,.08) 34%,rgba(200,229,255,.35) 52%,rgba(75,150,246,.08) 72%,transparent);filter:blur(12px);mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity}
 .cinematic-reel-image img{animation:none}
 .cinematic-reel-image::after{position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);border-radius:inherit;background:linear-gradient(135deg,rgba(10,17,28,.08),transparent 38%,rgba(4,7,12,.17));content:"";pointer-events:none}
 .cinematic-reel-shade{background:linear-gradient(90deg,#04060a 0%,rgba(4,6,10,.96) 33%,rgba(4,6,10,.52) 50%,rgba(4,6,10,.04) 75%),linear-gradient(0deg,rgba(3,5,10,.48),transparent 45%)}

@@ -27,9 +27,9 @@ function CinematicProjectScene({
     target: sceneRef,
     offset: ["start 95%", "end 5%"],
   });
-  // A one-project reel has no horizontal travel; animate that sole scene as it
-  // crosses the viewport instead of tying it to a progress value that never moves.
-  const progress = reducedMotion || count === 1 ? verticalProgress : scrollYProgress;
+  // A one-project reel has no horizontal travel, so give the reel extra vertical
+  // runway and scrub that project with the parent section's scroll progress.
+  const progress = reducedMotion ? verticalProgress : scrollYProgress;
   const image = projectImageUrl(project.image);
   const reverse = index % 2 === 1;
   const sceneProgress = useTransform(progress, (value) => {
@@ -44,6 +44,8 @@ function CinematicProjectScene({
   const imageX = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? "-2vw" : "2vw", "0vw"] : [reverse ? "-16vw" : "16vw", "0vw"]);
   const imageRotate = useTransform(sceneProgress, [0, 1], reducedMotion ? [reverse ? -1 : 1, 0] : [reverse ? -5 : 5, 0]);
   const imageTone = useTransform(sceneProgress, [0, 1], reducedMotion ? ["brightness(.72)", "brightness(1)"] : ["brightness(.52)", "brightness(1)"]);
+  const sweepX = useTransform(sceneProgress, [0, 1], reducedMotion ? ["-12vw", "12vw"] : ["-72vw", "72vw"]);
+  const sweepOpacity = useTransform(sceneProgress, [0, 0.2, 0.8, 1], reducedMotion ? [0, 0.12, 0.12, 0] : [0, 0.7, 0.2, 0]);
   const imageOpacity = useTransform(sceneProgress, [0, 0.58, 1], reducedMotion ? [0.5, 0.86, 1] : [0.06, 0.7, 1]);
   const imageReveal = useTransform(
     sceneProgress,
@@ -72,6 +74,7 @@ function CinematicProjectScene({
 
   return (
     <article ref={sceneRef} className={`cinematic-reel-scene${image ? " cinematic-reel-scene--with-image" : " cinematic-reel-scene--no-image"}${reverse ? " cinematic-reel-scene--reverse" : ""}`}>
+      <motion.div className="cinematic-reel-sweep" aria-hidden="true" style={{ x: sweepX, opacity: sweepOpacity }} />
       {image && (
         <motion.div className="cinematic-reel-image" aria-hidden="true" style={{ scale: imageScale, x: imageX, rotate: imageRotate, opacity: imageOpacity, filter: imageTone, clipPath: imageReveal }}>
           <Image
@@ -154,7 +157,7 @@ export function CinematicProjectSequence({ projects, chapterNumber = "03" }: { p
       data-chapter="work"
       ref={ref}
       className={`cinematic-reel${reducedMotion ? " cinematic-reel--reduced" : ""}`}
-      style={{ height: `${Math.max(1, projects.length) * 100}svh` }}
+      style={{ height: `${projects.length === 1 ? 180 : projects.length * 100}svh` }}
       aria-label="Selected projects"
     >
       <div className="cinematic-reel-stage">
