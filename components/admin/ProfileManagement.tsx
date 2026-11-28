@@ -50,7 +50,7 @@ export function ProfileManagement() {
         <div className="min-w-0 p-4 sm:p-6">
           {active === "details" && <ProfileForm />}
           {active === "photos" && <ProfileImageManager />}
-          {active === "avatar" && <AdvancedAvatarEditor currentAvatarUrl={profile?.avatar_url || null} currentPosition={profile?.avatar_position} currentZoom={profile?.avatar_zoom} />}
+          {active === "avatar" && <AdvancedAvatarEditor key={JSON.stringify([profile?.avatar_url ?? null, profile?.avatar_position ?? null, profile?.avatar_zoom ?? 100])} currentAvatarUrl={profile?.avatar_url || null} currentPosition={profile?.avatar_position} currentZoom={profile?.avatar_zoom} />}
           {active === "background" && <BackgroundManager />}
           {active === "favicon" && <FaviconManager />}
         </div>

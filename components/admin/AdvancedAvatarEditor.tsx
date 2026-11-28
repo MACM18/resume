@@ -61,21 +61,6 @@ export function AdvancedAvatarEditor({
   const containerRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef({ clientX: 0, clientY: 0, posX: 0, posY: 0 });
 
-  // Props are synced by the effect below when `currentPosition` or `currentZoom` change.
-
-  // If parent changes the prop (e.g. after save), update local state
-  useEffect(() => {
-    const normalized = normalizePosition(currentPosition);
-    if (normalized.x !== position.x || normalized.y !== position.y) {
-      setPosition(normalized);
-    }
-    const z = normalizeZoom(currentZoom);
-    if (z !== zoom) {
-      setZoom(z);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPosition, currentZoom]);
-
   const updateMutation = useMutation({
     mutationFn: async () => {
       await updateCurrentUserProfile({
@@ -175,18 +160,6 @@ export function AdvancedAvatarEditor({
     const delta = e.deltaY > 0 ? -5 : 5;
     setZoom((prev) => Math.max(50, Math.min(200, prev + delta)));
   };
-
-  // Sync incoming prop changes (e.g., after save)
-  useEffect(() => {
-    const z = normalizeZoom(currentZoom);
-    if (z !== zoom) setZoom(z);
-
-    const normalized = normalizePosition(currentPosition);
-    if (normalized.x !== position.x || normalized.y !== position.y) {
-      setPosition(normalized);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPosition, currentZoom]);
 
   if (!currentAvatarUrl) {
     return (

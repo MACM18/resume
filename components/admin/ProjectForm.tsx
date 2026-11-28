@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -104,8 +104,8 @@ export function ProjectForm({ project, onSuccess }: ProjectFormProps) {
     },
   });
 
-  const imageUrl = form.watch("image");
-  const longDescription = form.watch("long_description");
+  const imageUrl = useWatch({ control: form.control, name: "image" });
+  const longDescription = useWatch({ control: form.control, name: "long_description" });
 
   const handleImageUpload = async (
     event: React.ChangeEvent<HTMLInputElement>,

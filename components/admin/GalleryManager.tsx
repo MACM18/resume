@@ -36,7 +36,6 @@ export function GalleryManager() {
   const { session } = useAuth();
   const [isUploading, setIsUploading] = useState(false);
   const [albumInput, setAlbumInput] = useState("");
-  const [albums, setAlbums] = useState<string[]>([]);
   const [selectedAlbum, setSelectedAlbum] = useState<string | "All">("All");
   const [isSelectMode, setIsSelectMode] = useState(false);
   const [selectedImages, setSelectedImages] = useState<string[]>([]);
@@ -68,12 +67,7 @@ export function GalleryManager() {
     enabled: !!session?.user.id,
   });
 
-  // keep albums state in sync when query completes
-  useEffect(() => {
-    if (albumsQuery.data) {
-      setAlbums(albumsQuery.data);
-    }
-  }, [albumsQuery.data]);
+  const albums = albumsQuery.data ?? [];
 
   const toggleSelectMode = () => {
     if (isSelectMode) {

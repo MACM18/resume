@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { generateCssVariables } from "@/lib/theme";
 import { getSiteMode } from "@/lib/site-palettes";
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [hostname, setHostname] = useState("");
+const subscribeToLocation = () => () => {};
+const getHostnameSnapshot = () => window.location.hostname;
+const getServerHostnameSnapshot = () => "";
 
-  useEffect(() => {
-    setHostname(window.location.hostname);
-  }, []);
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const hostname = useSyncExternalStore(
+    subscribeToLocation,
+    getHostnameSnapshot,
+    getServerHostnameSnapshot,
+  );
 
   // If server-side CSS variables are present (SSR injected), avoid fetching again on client
   const hasServerVars =

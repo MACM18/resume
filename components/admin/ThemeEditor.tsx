@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Moon, Sun } from "@/components/admin/AdminIcons";
@@ -11,30 +11,29 @@ import { toast } from "@/components/ui/sonner";
 import { createSiteTheme, getPaletteId, getSiteMode, paletteOptions, type PaletteId, type SiteMode } from "@/lib/site-palettes";
 import { contrastRatioFromHex, hexToHslString, hslStringToHex, readableTextHsl } from "@/lib/colors";
 
+type ThemeProfile = NonNullable<Awaited<ReturnType<typeof getCurrentUserProfile>>>;
+
 export function ThemeEditor() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
   const { data: profile, isLoading } = useQuery({
     queryKey: ["currentUserProfile"],
     queryFn: getCurrentUserProfile,
   });
-  const [mode, setMode] = useState<SiteMode>("dark");
-  const [palette, setPalette] = useState<PaletteId>("ocean");
-  const [customHex, setCustomHex] = useState({ primary: "#087e91", secondary: "#1b8493", background: "#0b111f", foreground: "#edf2f7" });
+  if (isLoading || !profile) return <Skeleton className="h-96 w-full" />;
+  return <ThemeEditorForm profile={profile} />;
+}
 
-  useEffect(() => {
-    if (profile) {
-      setMode(getSiteMode(profile.theme));
-      setPalette(getPaletteId(profile.theme));
-      const source = profile.theme || {};
-      setCustomHex({
-        primary: hslStringToHex(source["--primary"] || "187 90% 28%"),
-        secondary: hslStringToHex(source["--secondary"] || "192 78% 31%"),
-        background: hslStringToHex(source["--background"] || "222 38% 7%"),
-        foreground: hslStringToHex(source["--foreground"] || "210 30% 95%"),
-      });
-    }
-  }, [profile]);
+function ThemeEditorForm({ profile }: { profile: ThemeProfile }) {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const source = profile.theme || {};
+  const [mode, setMode] = useState<SiteMode>(() => getSiteMode(source));
+  const [palette, setPalette] = useState<PaletteId>(() => getPaletteId(source));
+  const [customHex, setCustomHex] = useState(() => ({
+    primary: hslStringToHex(source["--primary"] || "187 90% 28%"),
+    secondary: hslStringToHex(source["--secondary"] || "192 78% 31%"),
+    background: hslStringToHex(source["--background"] || "222 38% 7%"),
+    foreground: hslStringToHex(source["--foreground"] || "210 30% 95%"),
+  }));
 
   const preset = createSiteTheme(palette, mode);
   const safeHex = (value: string, fallback: string) => /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
@@ -90,8 +89,6 @@ export function ThemeEditor() {
       toast.error(error instanceof Error ? error.message : "Could not save site appearance");
     },
   });
-
-  if (isLoading) return <Skeleton className="h-96 w-full" />;
 
   return (
     <div className="space-y-6">

@@ -29,7 +29,7 @@ export function IconPicker({ value, onChange }: IconPickerProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button type="button" variant="outline" className="h-10 max-w-full gap-2 px-3" aria-label={value ? `Change icon: ${value}` : "Choose icon"}>
-          {CurrentIcon ? <CurrentIcon className="h-4 w-4 shrink-0" aria-hidden="true" /> : <span className="h-4 w-4 rounded border border-current opacity-40" />}
+          {CurrentIcon ? React.createElement(CurrentIcon, { className: "h-4 w-4 shrink-0", "aria-hidden": true }) : <span className="h-4 w-4 rounded border border-current opacity-40" />}
           <span className="max-w-28 truncate text-xs">{value ? portfolioIconOptions.find((option) => option.name === value)?.label || value.split(".").at(-1) : "Choose icon"}</span>
         </Button>
       </DialogTrigger>

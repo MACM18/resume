@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -63,6 +63,7 @@ export function WorkExperienceForm({
       description: (experience?.description || []).join("\n"),
     },
   });
+  const isCurrent = useWatch({ control: form.control, name: "is_current" });
 
   const mutation = useMutation({
     mutationFn: async (data: WorkFormValues) => {
@@ -198,7 +199,7 @@ export function WorkExperienceForm({
                   <MonthPicker
                     value={field.value}
                     onChange={(v) => field.onChange(v ?? "")}
-                    disabled={form.watch("is_current")}
+                    disabled={isCurrent}
                     allowClear
                   />
                 </FormControl>

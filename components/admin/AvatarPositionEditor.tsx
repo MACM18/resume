@@ -16,53 +16,46 @@ interface AvatarPositionEditorProps {
   currentZoom?: number;
 }
 
-export function AvatarPositionEditor({
+function normalizePosition(p: unknown): { x: number; y: number } {
+  if (!p) return { x: 50, y: 50 };
+  if (Array.isArray(p) && p.length >= 2) {
+    const x = Number(p[0]) || 50;
+    const y = Number(p[1]) || 50;
+    return { x: Math.max(0, Math.min(100, Math.round(x))), y: Math.max(0, Math.min(100, Math.round(y))) };
+  }
+  if (typeof p === "string") {
+    try {
+      return normalizePosition(JSON.parse(p));
+    } catch {
+      const [rawX, rawY] = p.split(",").map((part) => part.trim());
+      const x = Number(rawX);
+      const y = Number(rawY);
+      if (Number.isFinite(x) && Number.isFinite(y)) {
+        return { x: Math.max(0, Math.min(100, Math.round(x))), y: Math.max(0, Math.min(100, Math.round(y))) };
+      }
+    }
+  }
+  if (typeof p === "object" && p !== null) {
+    const maybe = p as { x?: unknown; y?: unknown };
+    const x = Number(maybe.x);
+    const y = Number(maybe.y);
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      return { x: Math.max(0, Math.min(100, Math.round(x))), y: Math.max(0, Math.min(100, Math.round(y))) };
+    }
+  }
+  return { x: 50, y: 50 };
+}
+
+export function AvatarPositionEditor(props: AvatarPositionEditorProps) {
+  return <AvatarPositionEditorForm key={JSON.stringify([props.currentAvatarUrl, props.currentPosition, props.currentZoom])} {...props} />;
+}
+
+function AvatarPositionEditorForm({
   currentAvatarUrl,
   currentPosition = { x: 50, y: 50 },
   currentZoom = 100,
 }: AvatarPositionEditorProps) {
   const queryClient = useQueryClient();
-
-  // Normalize incoming position shapes (object, array, or JSON string)
-  const normalizePosition = useCallback((p: unknown) => {
-    if (!p) return { x: 50, y: 50 };
-    if (Array.isArray(p) && p.length >= 2) {
-      const x = Number(p[0]) || 50;
-      const y = Number(p[1]) || 50;
-      return {
-        x: Math.max(0, Math.min(100, Math.round(x))),
-        y: Math.max(0, Math.min(100, Math.round(y))),
-      };
-    }
-    if (typeof p === "string") {
-      try {
-        const parsed = JSON.parse(p);
-        return normalizePosition(parsed);
-      } catch {
-        const parts = p.split(",").map((s: string) => s.trim());
-        if (parts.length >= 2) {
-          const x = Number(parts[0]) || 50;
-          const y = Number(parts[1]) || 50;
-          return {
-            x: Math.max(0, Math.min(100, Math.round(x))),
-            y: Math.max(0, Math.min(100, Math.round(y))),
-          };
-        }
-      }
-    }
-    if (typeof p === "object" && p !== null) {
-      const maybe = p as { x?: unknown; y?: unknown };
-      const x = Number(maybe.x as number | string);
-      const y = Number(maybe.y as number | string);
-      if (Number.isFinite(x) && Number.isFinite(y)) {
-        return {
-          x: Math.max(0, Math.min(100, Math.round(x))),
-          y: Math.max(0, Math.min(100, Math.round(y))),
-        };
-      }
-    }
-    return { x: 50, y: 50 };
-  }, []);
 
   const [position, setPosition] = useState(() =>
     normalizePosition(currentPosition)
@@ -76,42 +69,6 @@ export function AvatarPositionEditor({
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef({ x: 0, y: 0, posX: 0, posY: 0 });
-
-  // Sync state when props change
-  useEffect(() => {
-    setPosition(normalizePosition(currentPosition));
-
-    const z = Number(currentZoom);
-    setZoom(
-      Number.isFinite(z) ? Math.max(50, Math.min(200, Math.round(z))) : 100
-    );
-
-    // Log unexpected shapes (helps diagnose malformed DB values)
-    const isValid = (() => {
-      if (!currentPosition || typeof currentPosition !== "object") return false;
-      const maybe = currentPosition as { x?: unknown; y?: unknown };
-      return (
-        Number.isFinite(Number(maybe.x as number | string)) &&
-        Number.isFinite(Number(maybe.y as number | string))
-      );
-    })();
-
-    if (!isValid && currentPosition) {
-      console.warn(
-        "AvatarPositionEditor: normalized unexpected currentPosition",
-        currentPosition
-      );
-    }
-
-    // Dev-time mount log to help reproduce ephemeral rendering errors
-    if (process.env.NODE_ENV !== "production") {
-      console.debug("AvatarPositionEditor mount", {
-        currentAvatarUrl,
-        currentPosition,
-        currentZoom,
-      });
-    }
-  }, [currentPosition, currentZoom, normalizePosition, currentAvatarUrl]);
 
   const updateMutation = useMutation({
     mutationFn: async () => {

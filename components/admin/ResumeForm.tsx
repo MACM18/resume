@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -116,6 +116,8 @@ export function ResumeForm({ resume, onSuccess }: ResumeFormProps) {
       location: resume?.location || "", // Initialize location
     },
   });
+  const selectedUploadedResumeId = useWatch({ control: form.control, name: "uploaded_resume_id" });
+  const selectedResumeUrl = useWatch({ control: form.control, name: "resume_url" });
 
   const {
     fields: eduFields,
@@ -295,7 +297,7 @@ export function ResumeForm({ resume, onSuccess }: ResumeFormProps) {
               <div className='grid grid-cols-1 md:grid-cols-2 gap-4 max-h-96 overflow-y-auto'>
                 {uploadedResumes.map((uploadedResume: UploadedResume) => {
                   const isSelected =
-                    form.watch("uploaded_resume_id") === uploadedResume.id;
+                    selectedUploadedResumeId === uploadedResume.id;
                   return (
                     <div
                       key={uploadedResume.id}
@@ -398,14 +400,14 @@ export function ResumeForm({ resume, onSuccess }: ResumeFormProps) {
             )}
 
             {/* Small Inline Preview */}
-            {form.watch("resume_url") && (
+            {selectedResumeUrl && (
               <div className='mt-4'>
                 <h4 className='text-sm font-medium mb-2'>
                   Selected Resume Preview:
                 </h4>
                 <div className='border rounded overflow-hidden bg-gray-50'>
                   <iframe
-                    src={String(form.watch("resume_url"))}
+                    src={String(selectedResumeUrl)}
                     className='w-full h-48'
                     title='Selected resume preview'
                   />
@@ -438,7 +440,7 @@ export function ResumeForm({ resume, onSuccess }: ResumeFormProps) {
               className='hidden'
               onChange={handleFileUpload}
             />
-            {form.watch("resume_url") && (
+            {selectedResumeUrl && (
               <div className='flex items-center gap-2 text-sm text-green-400'>
                 <CheckCircle size={16} />
                 <span>PDF Linked</span>

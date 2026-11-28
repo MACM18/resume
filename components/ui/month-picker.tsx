@@ -70,11 +70,12 @@ export function MonthPicker({
   const [open, setOpen] = React.useState(false);
   const [year, setYear] = React.useState(parsed.year);
 
-  // Keep internal year in sync if the external value changes
-  React.useEffect(() => {
-    const p = parseValue(value ?? null);
-    if (p) setYear(p.year);
-  }, [value]);
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (nextOpen) {
+      setYear(parseValue(value ?? null)?.year ?? new Date().getFullYear());
+    }
+    setOpen(nextOpen);
+  };
 
   const displayText = value ? formatMonthYear(`${value}-01`) : undefined;
 
@@ -90,7 +91,7 @@ export function MonthPicker({
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <Button
           type='button'

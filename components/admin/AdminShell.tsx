@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Image from "next/image";
 import Link from "next/link";
@@ -63,11 +63,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/admin";
   const [mobileOpen, setMobileOpen] = useState(false);
   const current = adminItems.find((item) => item.path === pathname) || adminItems[0];
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
 
   return (
     <div className="relative min-h-screen bg-background text-foreground">
