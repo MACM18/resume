@@ -5,6 +5,7 @@ import {
   GetObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { getUploadAclOptions } from "@/lib/storage-upload-options";
 
 // S3-compatible storage client (works with MinIO, AWS S3, Cloudflare R2, etc.)
 const s3Client = new S3Client({
@@ -120,7 +121,7 @@ export async function uploadFile(
       Key: key,
       Body: buffer,
       ContentType: contentType,
-      ACL: "public-read", // Make files publicly readable
+      ...getUploadAclOptions(process.env.STORAGE_UPLOAD_ACL),
     })
   );
 
