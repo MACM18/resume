@@ -240,10 +240,10 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   projectHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 2,
+    flexDirection: "column",
+    alignItems: "flex-start",
+    width: "100%",
+    marginBottom: 4,
   },
   projectTitle: {
     fontSize: 11,
@@ -251,6 +251,8 @@ const styles = StyleSheet.create({
     color: "#1e293b",
   },
   projectTech: {
+    width: "100%",
+    marginTop: 3,
     fontSize: 8.5,
     color: "#2563eb",
     fontStyle: "italic",

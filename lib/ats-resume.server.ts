@@ -62,7 +62,7 @@ export async function regenerateAtsResume(
       },
       workExperiences,
       projects: selectedProjects,
-      generator: 2,
+      generator: 3,
     };
     const sourceHash = createHash("sha256").update(JSON.stringify(source)).digest("hex");
 

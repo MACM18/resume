@@ -43,9 +43,6 @@ export function CinematicRouteIndex() {
         transition={{ duration: reducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
         style={{ pointerEvents: open ? "auto" : "none" }}
       >
-        <svg className="cinematic-route-index-thread" viewBox="0 0 36 360" preserveAspectRatio="none" aria-hidden="true">
-          <motion.path d="M18 0 C18 38 30 38 30 74 S6 110 6 145 S29 181 29 217 S8 252 8 287 S18 320 18 360" initial={false} animate={{ pathLength: open ? 1 : 0 }} transition={{ duration: reducedMotion ? 0 : 0.72, ease: [0.22, 1, 0.36, 1] }} />
-        </svg>
         <ol>
           {routes.map(([href, label], index) => {
             const active = isActive(href);

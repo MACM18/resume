@@ -51,7 +51,10 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
     let frame = 0;
     const updatePosition = () => {
       frame = 0;
-      const marker = window.innerHeight * 0.46;
+      // A chapter changes after its next scene has largely replaced it.
+      // The project reel stays sticky while it leaves the viewport, so a
+      // halfway marker can mark About before the last project has gone.
+      const marker = window.innerHeight * 0.18;
       let index = 0;
       for (let candidate = 1; candidate < sections.length; candidate += 1) {
         if (sections[candidate].getBoundingClientRect().top <= marker) index = candidate;
@@ -60,11 +63,9 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
       const section = sections[index];
       const bounds = section.getBoundingClientRect();
       let localProgress = Math.max(0, Math.min(1, (marker - bounds.top) / Math.max(bounds.height, 1)));
-      // The work chapter can be many screens tall. Let its thread advance a
-      // little, then hold it until the next chapter begins instead of drawing
-      // nearly the entire rail while someone browses the projects.
+      // Keep the thread at Projects throughout the sticky project reel.
       if (section.id === "work" && bounds.height > window.innerHeight * 2) {
-        localProgress = Math.min(localProgress, 0.25);
+        localProgress = 0;
       }
       setActive(section.id);
       // Advance one chapter segment at a time. Tall pinned scenes therefore
