@@ -35,7 +35,6 @@ export function CinematicHomeHero({
   const opticsOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [0.62, 0.38, 0]);
   const threadReveal = useTransform(scrollYProgress, [0.02, 0.82], [0, 1]);
   const threadGlow = useTransform(scrollYProgress, [0, 0.25, 0.78, 1], [0.15, 0.9, 0.65, 0]);
-  const horizonLine = useTransform(scrollYProgress, [0, 0.72, 1], [0, 1, 1]);
   const intro = data.about_card_description || "I help ambitious teams turn complex ideas into clear, useful digital experiences.";
   const titleWords = data.name.split(/\s+/).filter(Boolean);
 
@@ -68,7 +67,6 @@ export function CinematicHomeHero({
           </svg>
           <span>FOLLOW THE LINE <i>—</i> 01</span>
         </motion.div>
-        <motion.div className="cinematic-opening-horizon" aria-hidden="true" style={{ scaleX: horizonLine }} />
         <CinematicOpeningFrame progress={scrollYProgress} className="cinematic-opening-frame">
           <div className="cinematic-opening-topline">
             <span><b>MACM</b> <i aria-hidden="true">/</i> <span className="cinematic-opening-context">Independent digital practice <i aria-hidden="true">/</i> Sri Lanka</span></span>

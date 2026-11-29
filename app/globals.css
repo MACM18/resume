@@ -723,7 +723,6 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-opening-focus-line{fill:none;stroke:rgba(157,204,255,.16);stroke-width:1;vector-effect:non-scaling-stroke}
 .cinematic-opening-focus-corner{fill:none;stroke:rgba(157,204,255,.52);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .cinematic-opening-focus-dot{fill:#a9d4ff;filter:drop-shadow(0 0 8px #258cff);transform-box:fill-box;transform-origin:center;animation:opening-focus-pulse 3s ease-in-out infinite}
-.cinematic-opening-horizon{position:absolute;z-index:1;right:clamp(1.5rem,8vw,9rem);bottom:22%;left:clamp(1.5rem,8vw,9rem);height:1px;background:linear-gradient(90deg,rgba(80,160,255,.8),rgba(219,239,255,.5),transparent);box-shadow:0 0 24px rgba(58,135,224,.3);transform-origin:left;pointer-events:none}
 @keyframes opening-orbit-drift{to{stroke-dashoffset:-220}}
 @keyframes opening-focus-pulse{0%,100%{opacity:.42;transform:scale(.65)}50%{opacity:1;transform:scale(1.35)}}
 .cinematic-opening-frame{width:min(100%,1800px);height:100%;min-height:0;margin:auto;padding:clamp(6.5rem,12vh,9rem) clamp(1.5rem,8vw,9rem) clamp(1.5rem,4vh,3rem);display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch}
@@ -1758,7 +1757,6 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 .cinematic-opening-topline>span:first-child i{color:rgba(218,234,255,.36);font-style:normal}
 .cinematic-opening-topline b{font-size:1rem;letter-spacing:.28em}
 .cinematic-opening-frame-edge{right:2.4rem;top:auto;bottom:25%;gap:.8rem;font-size:.48rem;opacity:.78}
-.cinematic-opening-horizon{bottom:17%;box-shadow:0 0 35px rgba(74,142,255,.4)}
 .cinematic-opening-socials{margin-top:1.5rem}
 .cinematic-opening-socials a{border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:.3rem}
 @media(max-width:767px){
@@ -1775,7 +1773,6 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-opening-topline>span:first-child{gap:.4rem;max-width:11rem}
   .cinematic-opening-topline>span:first-child i:nth-of-type(2){display:none}
   .cinematic-opening-frame-edge{display:none}
-  .cinematic-opening-horizon{bottom:13%}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-opening-thread-light{animation:none}}
 
