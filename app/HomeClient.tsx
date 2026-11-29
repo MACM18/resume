@@ -110,7 +110,6 @@ export default function HomeClient({
           data={homePageData}
           socialLinks={homePageData.socialLinks}
           hostname={hostname}
-          featuredProject={selectedProjects[0]}
         />
         <div id='main-content' className='relative z-10'>
           <HomeProofScene

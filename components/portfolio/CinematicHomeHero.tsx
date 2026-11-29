@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuDownload as Download } from "react-icons/lu";
@@ -12,9 +11,7 @@ import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFr
 import { getDynamicIcon } from "@/lib/icons";
 import { scrollToChapter } from "@/lib/scroll-to-chapter";
 import type { Profile } from "@/types/portfolio";
-import type { Project } from "@/types/portfolio";
 import type { HomeData } from "@/app/HomeClient";
-import { projectImageUrl } from "@/lib/project-images";
 
 /** The first pinned scene of the portfolio film. */
 export function CinematicHomeHero({
@@ -22,13 +19,11 @@ export function CinematicHomeHero({
   data,
   socialLinks,
   hostname,
-  featuredProject,
 }: {
   profile: Profile;
   data: HomeData;
   socialLinks: HomeData["socialLinks"];
   hostname: string;
-  featuredProject?: Project;
 }) {
   const sceneRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -44,7 +39,7 @@ export function CinematicHomeHero({
   const intro = data.about_card_description || "I help ambitious teams turn complex ideas into clear, useful digital experiences.";
   const titleWords = data.name.split(/\s+/).filter(Boolean);
   const mobileRole = data.tagline.split(/[|·•]/, 1)[0].trim() || data.tagline;
-  const featuredImage = projectImageUrl(featuredProject?.image);
+  const mobileSkills = data.technicalExpertise.flatMap((area) => area.skills).slice(0, 4);
 
   return (
     <section
@@ -80,28 +75,24 @@ export function CinematicHomeHero({
             <span><b>MACM</b> <i aria-hidden="true">/</i> <span className="cinematic-opening-context">Independent digital practice <i aria-hidden="true">/</i> Sri Lanka</span></span>
             {data.availability_status?.show && <span className="cinematic-availability">{data.availability_status.message}</span>}
           </div>
-          {featuredProject && (
-            <Link
-              className="cinematic-opening-mobile-feature"
-              href="#work"
-              onClick={(event) => scrollToChapter(event, "work")}
-              aria-label={`Explore featured project: ${featuredProject.title}`}
-            >
-              {featuredImage ? (
-                <Image src={featuredImage} alt="" fill sizes="(max-width: 767px) 42vw, 1px" priority={false} />
-              ) : (
-                <span className="cinematic-opening-mobile-feature-fallback" aria-hidden="true">
-                  <b>{featuredProject.title.slice(0, 1)}</b>
-                </span>
-              )}
-              <span className="cinematic-opening-mobile-feature-shade" aria-hidden="true" />
-              <span className="cinematic-opening-mobile-feature-copy">
-                <small>Selected work <i aria-hidden="true">·</i> 01</small>
-                <strong>{featuredProject.title}</strong>
-                <span>Explore project <ArrowDownRight size={14} aria-hidden="true" /></span>
-              </span>
-            </Link>
-          )}
+          <div className="cinematic-opening-mobile-data" aria-label="Professional highlights">
+            {data.availability_status?.show && (
+              <p className="cinematic-opening-mobile-availability"><span aria-hidden="true" />{data.availability_status.message}</p>
+            )}
+            {data.experienceHighlights.length > 0 && (
+              <div className="cinematic-opening-mobile-highlights">
+                {data.experienceHighlights.slice(0, 2).map((highlight) => (
+                  <div key={`${highlight.metric}-${highlight.title}`}>
+                    <strong>{highlight.metric}</strong>
+                    <span>{highlight.title}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {mobileSkills.length > 0 && (
+              <p className="cinematic-opening-mobile-skills">{mobileSkills.join(" · ")}</p>
+            )}
+          </div>
           <div className="cinematic-opening-copy">
             <p className="cinematic-overline"><span>01</span> First light <i aria-hidden="true">·</i> Design, systems, software</p>
             <h1 className="cinematic-opening-title" aria-label={data.name}>
@@ -115,9 +106,9 @@ export function CinematicHomeHero({
             <p className="cinematic-opening-mobile-role">{mobileRole}</p>
             <p className="cinematic-opening-intro">{intro}</p>
             <div className="cinematic-opening-actions">
-              <Link href="#work" onClick={(event) => scrollToChapter(event, "work")}><span className="cinematic-opening-desktop-label">Enter the work</span><span className="cinematic-opening-mobile-label">View projects</span><ArrowDownRight size={18} /></Link>
-              <Link href="#contact" onClick={(event) => scrollToChapter(event, "contact")}>Start a conversation <ArrowUpRight size={17} /></Link>
-              <Link className="cinematic-opening-resume" href="/resume/download"><Download size={17} /> Download résumé</Link>
+              <Link className="cinematic-opening-action-projects" href="#work" onClick={(event) => scrollToChapter(event, "work")}><span className="cinematic-opening-desktop-label">Enter the work</span><span className="cinematic-opening-mobile-label">View projects</span><ArrowDownRight size={18} /></Link>
+              <Link className="cinematic-opening-action-contact" href="#contact" onClick={(event) => scrollToChapter(event, "contact")}>Start a conversation <ArrowUpRight size={17} /></Link>
+              <Link className="cinematic-opening-resume" href="/resume/download"><Download size={17} /> Résumé</Link>
               <SaveContactButton
                 fullName={data.name}
                 email={data.callToAction.email}
