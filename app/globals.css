@@ -2772,12 +2772,23 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
 .cinematic-narrative-beats{inset:18% clamp(1.5rem,9vw,9rem) 15% 47%;perspective:900px}
 .cinematic-narrative-beats article{max-width:100%;padding-left:clamp(1rem,2vw,2rem)}
 .cinematic-narrative-beats article>p{font-size:clamp(1.12rem,1.65vw,1.8rem);font-weight:400;line-height:1.52;letter-spacing:-.01em!important;text-wrap:pretty}
-.contact-number-confirm-dialog{width:min(calc(100vw - 2rem),29rem);max-height:min(84svh,42rem);overflow-y:auto;gap:0;padding:1.25rem;border:1px solid hsl(var(--primary)/.32);border-radius:1.1rem;background:linear-gradient(145deg,hsl(var(--background)/.98),hsl(var(--card)/.96));color:hsl(var(--foreground));box-shadow:0 28px 90px hsl(var(--background)/.72),0 0 48px hsl(var(--primary)/.14);backdrop-filter:blur(22px)}
-.contact-number-confirm-dialog>button{top:1rem;right:1rem;color:hsl(var(--foreground)/.72);opacity:1}
+.cinematic-opening-phone .contact-number-reveal-button,.cinematic-opening-phone .contact-number-reveal-link{border-radius:.25rem}
+.contact-number-confirm-dialog{width:min(calc(100vw - 2rem),31rem);max-height:min(84svh,42rem);overflow-y:auto;gap:0;padding:1.35rem;border:1px solid hsl(var(--foreground)/.2);border-left:2px solid hsl(var(--primary));border-radius:.3rem;background:linear-gradient(145deg,hsl(var(--background)/.99),hsl(var(--card)/.97));color:hsl(var(--foreground));box-shadow:0 28px 90px hsl(var(--background)/.72),0 0 48px hsl(var(--primary)/.12);backdrop-filter:blur(22px)}
+.contact-number-confirm-dialog>button{top:.8rem;right:.8rem;width:2rem;height:2rem;border:1px solid hsl(var(--foreground)/.16);border-radius:.2rem;color:hsl(var(--foreground)/.72);opacity:1}
 .contact-number-confirm-dialog>button:hover{color:hsl(var(--foreground));background:hsl(var(--primary)/.12)}
-.contact-number-confirm-card{padding:.4rem .25rem .15rem}
-.contact-number-confirm-dialog [data-slot="dialog-description"]{color:hsl(var(--muted-foreground))}
-.contact-number-confirm-dialog [data-slot="dialog-title"]{padding-right:1.5rem}
+.contact-number-confirm-card{padding:.2rem .1rem}
+.contact-number-confirm-heading{gap:.8rem}
+.contact-number-confirm-kicker{display:flex;align-items:center;gap:.55rem;margin:0;color:hsl(var(--muted-foreground));font-size:.62rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.contact-number-confirm-kicker span{color:hsl(var(--primary));font-variant-numeric:tabular-nums}
+.contact-number-confirm-kicker i{color:hsl(var(--primary)/.72);font-style:normal}
+.contact-number-confirm-dialog [data-slot="dialog-title"]{padding-right:1.7rem;color:hsl(var(--foreground));font-size:clamp(1.65rem,5vw,2.1rem);font-weight:600;letter-spacing:-.045em;line-height:1.06}
+.contact-number-confirm-dialog [data-slot="dialog-description"]{max-width:27rem;color:hsl(var(--muted-foreground));font-size:.92rem;line-height:1.65}
+.contact-number-confirm-actions{display:flex;flex-direction:row;gap:.65rem;margin-top:1.35rem}
+.contact-number-confirm-actions button{min-height:2.8rem;border-radius:.25rem;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.contact-number-confirm-primary{flex:1;border:1px solid hsl(var(--primary));background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.contact-number-confirm-primary:hover{background:hsl(var(--primary)/.88)}
+.contact-number-confirm-cancel{border:1px solid hsl(var(--foreground)/.16);color:hsl(var(--foreground)/.8)}
+.contact-number-confirm-cancel:hover{background:hsl(var(--foreground)/.06);color:hsl(var(--foreground))}
 
 @media(max-width:767px){
   .cinematic-narrative-heading{top:15%;left:1.35rem;width:auto;max-width:84vw}
@@ -2785,6 +2796,8 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
   .cinematic-narrative-beats{inset:46% 1.35rem 15%}
   .cinematic-narrative-beats article{padding-left:.9rem}
   .cinematic-narrative-beats article>p{font-size:clamp(1.02rem,4.5vw,1.2rem);line-height:1.5}
-  .contact-number-confirm-dialog{padding:1rem;border-radius:1rem}
-  .contact-number-confirm-card{padding:.45rem .15rem .1rem}
+  .contact-number-confirm-dialog{padding:1rem;border-radius:.25rem}
+  .contact-number-confirm-card{padding:.15rem 0}
+  .contact-number-confirm-actions{flex-direction:column-reverse}
+  .contact-number-confirm-actions button{width:100%}
 }

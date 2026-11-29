@@ -83,13 +83,14 @@ export function ContactNumbersDisplay({
         <Dialog open={showDialog} onOpenChange={setShowDialog}>
           <DialogContent className="contact-number-confirm-dialog max-w-md">
             <div className="contact-number-confirm-card">
-              <DialogHeader>
-                <DialogTitle className="flex items-center gap-2 text-xl"><Shield className="w-5 h-5 text-primary" />Privacy Notice</DialogTitle>
-                <DialogDescription>Show the primary contact number for legitimate professional enquiries.</DialogDescription>
+              <DialogHeader className="contact-number-confirm-heading">
+                <p className="contact-number-confirm-kicker"><span>01</span> Private line <i aria-hidden="true">—</i> Direct contact</p>
+                <DialogTitle>Share this number?</DialogTitle>
+                <DialogDescription>Reveal the primary number for a professional enquiry. Please keep it private and use it only to contact me directly.</DialogDescription>
               </DialogHeader>
-              <DialogFooter className="flex-col gap-2 mt-6">
-                <Button onClick={handleConfirmReveal} className="w-full">I Understand — Show Number</Button>
-                <Button variant="ghost" onClick={() => setShowDialog(false)} className="w-full">Cancel</Button>
+              <DialogFooter className="contact-number-confirm-actions">
+                <Button onClick={handleConfirmReveal} className="contact-number-confirm-primary">Reveal number</Button>
+                <Button variant="ghost" onClick={() => setShowDialog(false)} className="contact-number-confirm-cancel">Keep it private</Button>
               </DialogFooter>
             </div>
           </DialogContent>
@@ -225,32 +226,23 @@ export function ContactNumbersDisplay({
       <Dialog open={showDialog} onOpenChange={setShowDialog}>
         <DialogContent className='contact-number-confirm-dialog max-w-md'>
           <div className='contact-number-confirm-card'>
-            <DialogHeader>
-              <DialogTitle className='flex items-center gap-2 text-xl'>
-                <Shield className='w-5 h-5 text-primary' />
-                Privacy Notice
-              </DialogTitle>
-              <DialogDescription className='text-foreground/70 space-y-2'>
-                <p>You are about to view contact numbers. Please ensure you:</p>
-                <ul className='list-disc list-inside space-y-1 text-sm'>
-                  <li>
-                    Use these numbers for legitimate business inquiries only
-                  </li>
-                  <li>Respect privacy and call during appropriate hours</li>
-                  <li>Do not share these numbers with others</li>
-                </ul>
+            <DialogHeader className='contact-number-confirm-heading'>
+              <p className='contact-number-confirm-kicker'><span>01</span> Private line <i aria-hidden="true">—</i> Direct contact</p>
+              <DialogTitle>Share this number?</DialogTitle>
+              <DialogDescription>
+                Reveal the primary number for a professional enquiry. Please keep it private and use it only to contact me directly.
               </DialogDescription>
             </DialogHeader>
-            <DialogFooter className='flex-col gap-2 mt-6'>
-              <Button onClick={handleConfirmReveal} className='w-full'>
-                I Understand - Show Numbers
+            <DialogFooter className='contact-number-confirm-actions'>
+              <Button onClick={handleConfirmReveal} className='contact-number-confirm-primary'>
+                Reveal number
               </Button>
               <Button
                 variant='ghost'
                 onClick={() => setShowDialog(false)}
-                className='w-full'
+                className='contact-number-confirm-cancel'
               >
-                Cancel
+                Keep it private
               </Button>
             </DialogFooter>
           </div>
