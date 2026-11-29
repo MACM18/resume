@@ -37,6 +37,7 @@ export function CinematicHomeHero({
   const threadGlow = useTransform(scrollYProgress, [0, 0.25, 0.78, 1], [0.15, 0.9, 0.65, 0]);
   const intro = data.about_card_description || "I help ambitious teams turn complex ideas into clear, useful digital experiences.";
   const titleWords = data.name.split(/\s+/).filter(Boolean);
+  const mobileRole = data.tagline.split(/[|·•]/, 1)[0].trim() || data.tagline;
 
   return (
     <section
@@ -82,9 +83,10 @@ export function CinematicHomeHero({
               ))}
             </h1>
             <p className="cinematic-opening-tagline">{data.tagline}</p>
+            <p className="cinematic-opening-mobile-role">{mobileRole}</p>
             <p className="cinematic-opening-intro">{intro}</p>
             <div className="cinematic-opening-actions">
-              <Link href="#work">Enter the work <ArrowDownRight size={18} /></Link>
+              <Link href="#work"><span className="cinematic-opening-desktop-label">Enter the work</span><span className="cinematic-opening-mobile-label">View projects</span><ArrowDownRight size={18} /></Link>
               <Link href="#contact">Start a conversation <ArrowUpRight size={17} /></Link>
               <Link className="cinematic-opening-resume" href="/resume/download"><Download size={17} /> Download résumé</Link>
               <SaveContactButton

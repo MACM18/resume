@@ -2730,6 +2730,48 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
 .cinematic-narrative-beats article{max-width:100%;padding-left:clamp(1rem,2vw,2rem)}
 .cinematic-narrative-beats article>p{max-width:58ch;font-size:clamp(1rem,1.15vw,1.25rem);font-weight:400;line-height:1.62;letter-spacing:0!important;text-wrap:pretty}
 .cinematic-opening-phone .contact-number-reveal-button,.cinematic-opening-phone .contact-number-reveal-link{border-radius:.25rem}
+
+/* Mobile keeps the opening to the essentials and uses native project cards. */
+.cinematic-opening-mobile-role,.cinematic-opening-mobile-label{display:none}
+.cinematic-mobile-projects{display:none}
+.cinematic-project-desktop-loading{display:grid;width:100%;height:100%;place-items:center;color:rgba(222,235,251,.7);font-size:.7rem;font-weight:650;letter-spacing:.2em;text-transform:uppercase}
+.cinematic-mobile-projects-heading{max-width:44rem;margin:0 auto 1.5rem}
+.cinematic-mobile-projects-kicker,.cinematic-mobile-project-kicker{display:flex;align-items:center;gap:.65rem;color:rgba(201,220,245,.62);font-size:.63rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.cinematic-mobile-projects-kicker span,.cinematic-mobile-project-kicker span{color:#80baff;font-variant-numeric:tabular-nums}
+.cinematic-mobile-projects-heading h2{margin-top:.7rem;color:#f4f7fc;font-size:clamp(2rem,8vw,3rem);font-weight:550;line-height:1;letter-spacing:-.04em}
+.cinematic-mobile-project-list{display:grid;gap:1rem;max-width:44rem;margin:auto}
+.cinematic-mobile-project-card{overflow:hidden;border:1px solid rgba(186,212,245,.19);border-radius:.3rem .85rem .3rem .85rem;background:linear-gradient(145deg,rgba(14,22,34,.96),rgba(5,8,14,.96));box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.cinematic-mobile-project-art{position:relative;min-height:0;aspect-ratio:1.72;background:radial-gradient(ellipse at 72% 20%,rgba(75,145,229,.24),transparent 45%),linear-gradient(135deg,#11223a,#060a12)}
+.cinematic-mobile-project-art img{object-fit:cover}
+.cinematic-mobile-project-art-placeholder{display:flex;height:100%;align-items:flex-end;justify-content:space-between;padding:1rem;color:rgba(211,231,255,.72);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(181,215,253,.06) 25%)}
+.cinematic-mobile-project-art-placeholder span{font-size:.62rem;font-weight:700;letter-spacing:.16em}
+.cinematic-mobile-project-art-placeholder b{color:rgba(219,237,255,.85);font-size:clamp(3rem,18vw,6rem);font-weight:500;line-height:.8}
+.cinematic-mobile-project-copy{padding:1rem 1.05rem 1.1rem}
+.cinematic-mobile-project-kicker{font-size:.55rem;letter-spacing:.13em}
+.cinematic-mobile-project-copy h3{margin-top:.55rem;color:#f5f7fb;font-size:clamp(1.35rem,6vw,1.9rem);font-weight:570;line-height:1.08;letter-spacing:-.025em}
+.cinematic-mobile-project-description{display:-webkit-box;margin-top:.55rem;overflow:hidden;color:rgba(230,236,246,.7);font-size:.82rem;line-height:1.48;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.cinematic-mobile-project-tech{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem;padding:0;list-style:none}
+.cinematic-mobile-project-tech li{padding:.24rem .42rem;border:1px solid rgba(193,216,245,.16);border-radius:999px;color:rgba(219,231,247,.68);font-size:.55rem;letter-spacing:.02em}
+.cinematic-mobile-project-links{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;margin-top:.85rem}
+.cinematic-mobile-project-links a{display:inline-flex;align-items:center;gap:.35rem;color:rgba(223,235,250,.72);font-size:.61rem;font-weight:650;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
+.cinematic-mobile-project-links a:first-child{padding:.56rem .7rem;border:1px solid rgba(128,186,255,.45);border-radius:.18rem;background:rgba(52,111,183,.18);color:#d7eaff}
+.cinematic-mobile-project-links a:hover{color:#fff}
+
+@media(max-width:767px){
+  .cinematic-opening-topline,.cinematic-opening-copy>.cinematic-overline,.cinematic-opening-tagline,
+  .cinematic-opening-phone,.cinematic-opening-socials,.cinematic-opening-foot{display:none!important}
+  .cinematic-opening-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:clamp(2rem,8svh,4rem)}
+  .cinematic-opening-title{max-width:100%;font-size:clamp(2.55rem,11vw,4rem);line-height:.98!important;letter-spacing:-.045em}
+  .cinematic-opening-mobile-role{display:block;margin-top:.8rem;color:rgba(224,235,250,.84);font-size:clamp(.95rem,4.4vw,1.15rem);font-weight:550;line-height:1.3;letter-spacing:.005em}
+  .cinematic-opening-intro{display:-webkit-box;max-width:34ch;margin-top:.55rem;overflow:hidden;color:rgba(232,238,247,.68);font-size:.82rem;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+  .cinematic-opening-actions{gap:0;margin-top:1rem}
+  .cinematic-opening-actions>a.cinematic-opening-resume,.cinematic-opening-actions>a:nth-child(2),.cinematic-opening-actions>button{display:none!important}
+  .cinematic-opening-actions>a:first-child{display:inline-flex;gap:.55rem;padding:.72rem .85rem;border:1px solid rgba(151,199,255,.62);border-radius:.18rem;background:rgba(21,50,82,.42);font-size:.65rem;letter-spacing:.12em}
+  .cinematic-opening-mobile-label{display:inline}
+  .cinematic-opening-desktop-label{display:none}
+  .cinematic-mobile-projects{display:block;padding:5.5rem 1rem 4rem;background:radial-gradient(ellipse at 75% 0%,rgba(34,86,148,.17),transparent 40%),#030509;color:#f5f7fa}
+  .cinematic-project-desktop-pending{display:none}
+}
 .contact-number-confirm-dialog{width:min(calc(100vw - 2rem),31rem);max-height:min(84svh,42rem);overflow-y:auto;gap:0;padding:1.35rem;border:1px solid hsl(var(--foreground)/.2);border-left:2px solid hsl(var(--primary));border-radius:.3rem;background:linear-gradient(145deg,hsl(var(--background)/.99),hsl(var(--card)/.97));color:hsl(var(--foreground));box-shadow:0 28px 90px hsl(var(--background)/.72),0 0 48px hsl(var(--primary)/.12);backdrop-filter:blur(22px)}
 .contact-number-confirm-dialog>button{top:.8rem;right:.8rem;width:2rem;height:2rem;border:1px solid hsl(var(--foreground)/.16);border-radius:.2rem;color:hsl(var(--foreground)/.72);opacity:1}
 .contact-number-confirm-dialog>button:hover{color:hsl(var(--foreground));background:hsl(var(--primary)/.12)}
