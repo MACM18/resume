@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * GET /api/profile/theme?domain=example.com
- * Get the site owner's theme and background image
+ * Get the site owner's theme
  */
 export async function GET(request: NextRequest) {
   try {
@@ -17,20 +17,17 @@ export async function GET(request: NextRequest) {
       where: { userId: ownerId ?? "" },
       select: {
         theme: true,
-        backgroundImageUrl: true,
       },
     });
 
     if (!profile) {
       return NextResponse.json({
         theme: null,
-        background_image_url: null,
       });
     }
 
     return NextResponse.json({
       theme: profile.theme,
-      background_image_url: profile.backgroundImageUrl,
     });
   } catch (error) {
     console.error("Error fetching theme:", error);

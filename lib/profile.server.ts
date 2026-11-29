@@ -101,7 +101,6 @@ function transformProfile(prismaProfile: {
   aboutPageData: unknown;
   activeResumeRole: string | null;
   theme: unknown;
-  backgroundImageUrl: string | null;
   faviconUrl: string | null;
   contactNumbers: unknown;
   createdAt: Date;
@@ -125,7 +124,6 @@ function transformProfile(prismaProfile: {
     about_page_data: normalizedAboutPageData(prismaProfile.aboutPageData),
     active_resume_role: prismaProfile.activeResumeRole,
     theme: normalizedTheme(prismaProfile.theme),
-    background_image_url: safeAssetUrl(prismaProfile.backgroundImageUrl) || null,
     favicon_url: safeAssetUrl(prismaProfile.faviconUrl) || null,
     contact_numbers: prismaProfile.contactNumbers as Profile["contact_numbers"],
     updated_at: prismaProfile.updatedAt.toISOString(),
@@ -182,7 +180,6 @@ export const getThemeDataServer = cache(async function getThemeDataServer(domain
       where: { userId: ownerId },
       select: {
         theme: true,
-        backgroundImageUrl: true,
       },
     });
 
@@ -192,7 +189,6 @@ export const getThemeDataServer = cache(async function getThemeDataServer(domain
 
     return {
       theme: profile.theme as Theme | null,
-      background_image_url: profile.backgroundImageUrl,
     };
   } catch (error) {
     console.error("Error fetching theme data (server):", error);

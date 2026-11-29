@@ -21,22 +21,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const hasServerVars =
     typeof window !== "undefined" &&
     getComputedStyle(document.documentElement).getPropertyValue(
-      "--has-background-image"
+      "--theme-config-ready"
     ) !== "";
 
   const { data: profileData } = useQuery({
     queryKey: ["theme", hostname],
     queryFn: async () => {
-      if (!hostname) return { theme: {}, background_image_url: null };
+      if (!hostname) return { theme: {} };
       const response = await fetch("/api/profile/theme");
       if (!response.ok) {
-        return { theme: {}, background_image_url: null };
+        return { theme: {} };
       }
 
       const data = await response.json();
       return {
         theme: data?.theme || {},
-        background_image_url: data?.background_image_url || null,
       };
     },
     // Only enable the client fetch if hostname is present AND server-side CSS variables are not already set
@@ -56,10 +55,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       {profileData && !hasServerVars && (
         <style
           dangerouslySetInnerHTML={{
-            __html: generateCssVariables(
-              profileData.theme,
-              profileData.background_image_url
-            ),
+            __html: generateCssVariables(profileData.theme),
           }}
         />
       )}

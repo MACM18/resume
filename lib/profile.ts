@@ -12,7 +12,6 @@ interface ProfileData {
   avatar_position?: { x: number; y: number };
   avatar_zoom?: number;
   avatar_size?: number;
-  background_image_url: string | null;
   favicon_url?: string | null;
   contact_numbers?: {
     id: string;
@@ -209,23 +208,6 @@ export async function getProfileImages(): Promise<string[]> {
 }
 
 /**
- * Get all background images for a user
- */
-export async function getBackgroundImages(): Promise<string[]> {
-  try {
-    const res = await fetch(`/api/profile/images?bucket=background-images`);
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || "Failed to fetch background images");
-    }
-    return res.json();
-  } catch (error) {
-    console.error("Error listing background images:", error);
-    throw error;
-  }
-}
-
-/**
  * Delete a profile image
  */
 export async function deleteProfileImage(imageUrl: string): Promise<boolean> {
@@ -384,52 +366,6 @@ export async function getGalleryAlbums(domain?: string): Promise<string[]> {
     throw new Error(err.error || "Failed to fetch gallery albums");
   }
   return res.json();
-}
-
-/**
- * Upload a background image
- */
-export async function uploadBackgroundImage(file: File): Promise<string> {
-  // Upload via server endpoint
-  const form = new FormData();
-  form.append("file", file);
-  form.append("bucket", "background-images");
-
-  const res = await fetch("/api/profile/images", {
-    method: "POST",
-    body: form,
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || "Failed to upload background image");
-  }
-  const data = await res.json();
-  return data.publicUrl;
-}
-
-/**
- * Delete a background image
- */
-export async function deleteBackgroundImage(
-  imageUrl: string,
-): Promise<boolean> {
-  try {
-    const res = await fetch(`/api/profile/images`, {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ imageUrl, bucket: "background-images" }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || "Failed to delete background image");
-    }
-
-    return true;
-  } catch (error) {
-    console.error("Error deleting background image:", error);
-    throw error;
-  }
 }
 
 /**

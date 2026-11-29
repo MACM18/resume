@@ -15,13 +15,13 @@ type Section = "all" | "profile" | "home" | "about" | "projects" | "work" | "res
 type Mode = "fill" | "recommended";
 const descriptions: Record<Section, string> = {
   all: "Profile, home, about, projects, work history, resume, theme and gallery.",
-  profile: "Name, headline and missing avatar, background or favicon links.",
+  profile: "Name, headline and missing avatar or favicon links.",
   home: "Hero copy, capabilities, highlights and contact invitation. Existing social links and contact email remain.",
   about: "Story, skills and contact invitation. Phone numbers remain untouched.",
   projects: "Selected application and infrastructure case studies, including their descriptions and approved demo and source links. The CSE Asset Management project is excluded.",
   work: "Missing roles from the public production timeline. Existing roles and dates remain untouched.",
   resumes: "The active resume summary, title and skills. Existing PDF links and uploaded files remain.",
-  theme: "Colors from the public production palette and a missing background image link.",
+  theme: "Colors from the public production palette.",
   gallery: "Missing references to eight public production photos. Existing images and albums remain.",
 };
 
@@ -91,7 +91,7 @@ export function PresetControls({ section }: { section: string }) {
                       : presetSection === "all"
                         ? "This applies the prepared MACM copy and production colors across the dashboard and adds missing work and gallery records. Existing nonempty media, source/demo links and contact details remain in place."
                         : presetSection === "theme"
-                          ? "This restores the captured production colors. An existing background image remains in place."
+                          ? "This restores the captured production colors."
                           : "This replaces the selected section's text with the prepared MACM copy. Existing nonempty media, source/demo links, contact details and unrelated records remain in place."}
                     {" "}Changes save immediately to production. Review the page after applying.
                   </AlertDialogDescription>

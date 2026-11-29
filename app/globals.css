@@ -256,8 +256,6 @@
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-spring: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
-    /* Background image - default to none */
-    --background-image-url: none;
   }
 }
 
@@ -2866,6 +2864,84 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
 .resume-sample-bottomline{margin-top:auto;padding-top:1.8rem;color:rgba(238,245,255,.42)}
 .resume-download-copy{max-width:39rem}
 .resume-download-copy .cinematic-overline{color:#8ebff8}
+
+/* Case study opening owns its layout; the generic portfolio first-section flex
+   rule otherwise right-aligns the title and lets it cover the project brief. */
+.portfolio-page.cinematic-case-page>section.cinematic-case-opening:first-of-type{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(13rem,22rem);
+  column-gap:clamp(2rem,5vw,6rem);
+  align-items:center;
+  justify-content:normal;
+  min-height:100svh;
+  padding:clamp(9rem,17svh,12rem) clamp(1.5rem,7vw,8rem) clamp(4rem,8svh,6rem);
+}
+.portfolio-page.cinematic-case-page>section.cinematic-case-opening:first-of-type::after{display:none}
+.cinematic-case-opening-copy,
+.cinematic-case-opening.no-project-image .cinematic-case-opening-copy{
+  grid-column:1;
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+.cinematic-case-opening-copy h1{
+  max-width:11ch;
+  margin-top:1rem;
+  font-size:clamp(3.5rem,5.5vw,7rem);
+  line-height:.96;
+  overflow-wrap:break-word;
+}
+.cinematic-case-deck{max-width:34rem;margin-top:1.3rem;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.55}
+.cinematic-case-links{gap:.85rem 1.5rem;margin-top:1.6rem;line-height:1.4}
+.cinematic-case-opening-copy .cinematic-opening-timeline{display:none}
+.cinematic-case-nav{top:clamp(6.3rem,11svh,8rem);left:clamp(1.5rem,7vw,8rem);right:clamp(1.5rem,7vw,8rem)}
+.cinematic-case-brief{
+  position:relative;
+  top:auto;
+  right:auto;
+  grid-column:2;
+  width:100%;
+  min-width:0;
+  padding-left:1.25rem;
+  background:linear-gradient(90deg,rgba(4,8,14,.58),transparent);
+}
+.cinematic-case-brief li{overflow-wrap:anywhere}
+.cinematic-case-number{right:clamp(1.5rem,7vw,8rem);bottom:2rem}
+
+.cinematic-case-skeleton{color:#f7f8fb}
+.cinematic-case-skeleton .ui-skeleton{border-color:rgba(169,205,246,.06);border-radius:.15rem;background:rgba(165,196,234,.14)}
+.cinematic-case-loading-opening{background:radial-gradient(ellipse at 76% 40%,rgba(34,94,164,.16),transparent 46%),#03050a}
+.cinematic-case-loading-copy{align-self:center}
+.cinematic-case-loading-title{display:grid;gap:.7rem;max-width:43rem;margin-top:1.5rem}
+.cinematic-case-loading-title .ui-skeleton{height:clamp(3rem,6vw,6rem)}
+.cinematic-case-loading-title .ui-skeleton:nth-child(2){width:87%}
+.cinematic-case-loading-title .ui-skeleton:nth-child(3){width:62%}
+.cinematic-case-loading-description{display:grid;gap:.6rem;max-width:32rem;margin-top:1.6rem}
+.cinematic-case-loading-description .ui-skeleton{height:1rem}
+.cinematic-case-loading-description .ui-skeleton:last-child{width:79%}
+.cinematic-case-loading-actions{display:flex;gap:1rem;margin-top:2rem}
+.cinematic-case-loading-actions .ui-skeleton{width:9rem;height:1.4rem}
+.cinematic-case-loading-actions .ui-skeleton:nth-child(n+2){width:6rem}
+.cinematic-case-loading-brief{display:grid;gap:.75rem}
+.cinematic-case-loading-brief .ui-skeleton:first-child{margin-bottom:.4rem}
+.cinematic-case-loading-story{min-height:60svh;padding:clamp(5rem,10svh,9rem) clamp(1.5rem,7vw,8rem);background:#05070b}
+
+@media(max-width:950px){
+  .portfolio-page.cinematic-case-page>section.cinematic-case-opening:first-of-type{grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:clamp(9rem,15svh,11rem)}
+  .cinematic-case-brief{grid-column:1;max-width:30rem}
+  .cinematic-case-opening-copy h1{font-size:clamp(3rem,7.5vw,5rem)}
+}
+@media(max-width:767px){
+  .portfolio-page.cinematic-case-page>section.cinematic-case-opening:first-of-type{display:block;padding:6.8rem 1.25rem 3rem}
+  .cinematic-case-nav{position:relative;top:auto;right:auto;left:auto}
+  .cinematic-case-opening-copy,.cinematic-case-opening.no-project-image .cinematic-case-opening-copy{margin-top:clamp(2.2rem,6svh,3.5rem)}
+  .cinematic-case-opening-copy h1{max-width:15ch;font-size:clamp(2.4rem,10vw,3.7rem);line-height:1.02}
+  .cinematic-case-deck{max-width:34ch;font-size:.94rem;line-height:1.5}
+  .cinematic-case-brief{width:100%;max-width:none;margin-top:2rem}
+  .cinematic-case-loading-title .ui-skeleton{height:clamp(2.4rem,10vw,3.7rem)}
+  .cinematic-case-loading-brief{max-width:100%;margin-top:2rem}
+  .cinematic-case-loading-story{padding:4rem 1.25rem}
+}
 .resume-download-copy h1{max-width:11ch;margin:1.5rem 0 0;color:#f7f9fc;font-size:clamp(3.4rem,6.6vw,7rem);font-weight:520;letter-spacing:-.075em;line-height:.96}
 .resume-download-description{max-width:32rem;margin:1.7rem 0 0;color:rgba(238,245,255,.67);font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.6}
 .resume-download-options{display:grid;gap:.7rem;margin-top:clamp(2rem,5vh,3.5rem)}

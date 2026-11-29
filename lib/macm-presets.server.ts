@@ -12,7 +12,6 @@ export type PresetMode = "fill" | "recommended";
 const cdn = "https://cdn.macm.dev/portfolio-macm/";
 const media = {
   avatar: `${cdn}profile-images/cmj8uwynb0000nj0jnkb3tk15/1766146396375.jpeg`,
-  background: `${cdn}background-images/cmj8uwynb0000nj0jnkb3tk15/1767339300781.webp`,
   favicon: `${cdn}favicons/cmj8uwynb0000nj0jnkb3tk15/1786703371734.webp`,
   portfolio: `${cdn}project-images/cmj8uwynb0000nj0jnkb3tk15/1785893582791.webp`,
   nns: `${cdn}project-images/cmj8uwynb0000nj0jnkb3tk15/1768669234474.webp`,
@@ -122,7 +121,6 @@ async function applySection(tx: Prisma.TransactionClient, ownerId: string, profi
       fullName: choose(mode, profile.fullName, "Chathura Madhushanka"),
       tagline: choose(mode, profile.tagline, recommendedHome.tagline),
       avatarUrl: choose("fill", profile.avatarUrl, media.avatar),
-      backgroundImageUrl: choose("fill", profile.backgroundImageUrl, media.background),
       faviconUrl: choose("fill", profile.faviconUrl, media.favicon),
     } });
     return 1;
@@ -173,7 +171,7 @@ async function applySection(tx: Prisma.TransactionClient, ownerId: string, profi
     const theme = { ...data.theme };
     for (const [key, value] of Object.entries(productionTheme)) theme[key] = choose(mode, theme[key], value);
     await tx.profile.update({ where: { userId: ownerId }, data: {
-      theme: json(theme), backgroundImageUrl: choose("fill", profile.backgroundImageUrl, media.background),
+      theme: json(theme),
     } });
     return 1;
   }

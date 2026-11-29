@@ -127,7 +127,29 @@ export function ProjectsPageSkeleton() {
 
 export function ProjectDetailPageSkeleton() {
   return (
-    <div className='min-h-screen pb-24 pt-28'><div className='border-b border-foreground/10 px-6 pb-20'><div className='mx-auto max-w-7xl space-y-8'><Skeleton className='h-5 w-32' /><div className='grid gap-8 lg:grid-cols-2'><Skeleton className='h-20 w-full' /><Skeleton className='h-24 w-full' /></div><Skeleton className='h-10 w-44 rounded-full' /></div></div><div className='mx-auto max-w-7xl space-y-16 px-6 pt-12'><Skeleton className='aspect-video w-full rounded-[1.5rem]' /><div className='grid gap-12 lg:grid-cols-[1fr_280px]'><div className='space-y-5'><Skeleton className='h-5 w-32' /><Skeleton className='h-10 w-3/4' /><Skeleton className='h-32 w-full' /></div><Skeleton className='h-28 w-full' /></div></div></div>
+    <main className='portfolio-page cinematic-case-page cinematic-case-skeleton' role='status' aria-label='Loading case study'>
+      <section className='cinematic-case-opening cinematic-case-loading-opening'>
+        <div className='cinematic-case-nav'><Skeleton className='h-4 w-28' /><Skeleton className='h-4 w-36' /></div>
+        <div className='cinematic-case-opening-copy cinematic-case-loading-copy'>
+          <Skeleton className='h-3 w-36' />
+          <div className='cinematic-case-loading-title'><Skeleton /><Skeleton /><Skeleton /></div>
+          <div className='cinematic-case-loading-description'><Skeleton /><Skeleton /></div>
+          <div className='cinematic-case-loading-actions'><Skeleton /><Skeleton /><Skeleton /></div>
+        </div>
+        <aside className='cinematic-case-brief cinematic-case-loading-brief' aria-hidden='true'>
+          <Skeleton className='h-3 w-32' />
+          <Skeleton className='h-4 w-4/5' />
+          <Skeleton className='h-4 w-3/4' />
+          <Skeleton className='h-4 w-2/3' />
+        </aside>
+      </section>
+      <section className='cinematic-case-loading-story' aria-hidden='true'>
+        <Skeleton className='h-3 w-32' />
+        <Skeleton className='mt-5 h-12 w-3/4 max-w-xl' />
+        <Skeleton className='mt-8 h-5 w-full max-w-2xl' />
+        <Skeleton className='mt-3 h-5 w-5/6 max-w-xl' />
+      </section>
+    </main>
   );
 }
 

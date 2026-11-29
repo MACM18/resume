@@ -2,22 +2,20 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { AppWindow, ImageIcon, Move, UserRound, Wallpaper } from "@/components/admin/AdminIcons";
+import { AppWindow, ImageIcon, Move, UserRound } from "@/components/admin/AdminIcons";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { getCurrentUserProfile } from "@/lib/profile";
 import { ProfileForm } from "./ProfileForm";
 import { ProfileImageManager } from "./ProfileImageManager";
 import { AdvancedAvatarEditor } from "./AdvancedAvatarEditor";
-import { BackgroundManager } from "./BackgroundManager";
 import { FaviconManager } from "./FaviconManager";
 
-type ProfileSection = "details" | "photos" | "avatar" | "background" | "favicon";
+type ProfileSection = "details" | "photos" | "avatar" | "favicon";
 
 const sections = [
   { id: "details", label: "Identity", description: "Name and professional headline", icon: UserRound },
   { id: "photos", label: "Profile photos", description: "Upload and choose an image", icon: ImageIcon },
   { id: "avatar", label: "Avatar crop", description: "Position and zoom", icon: Move },
-  { id: "background", label: "Background", description: "Site background image", icon: Wallpaper },
   { id: "favicon", label: "Site icon", description: "Browser tab favicon", icon: AppWindow },
 ] as const;
 
@@ -51,7 +49,6 @@ export function ProfileManagement() {
           {active === "details" && <ProfileForm />}
           {active === "photos" && <ProfileImageManager />}
           {active === "avatar" && <AdvancedAvatarEditor key={JSON.stringify([profile?.avatar_url ?? null, profile?.avatar_position ?? null, profile?.avatar_zoom ?? 100])} currentAvatarUrl={profile?.avatar_url || null} currentPosition={profile?.avatar_position} currentZoom={profile?.avatar_zoom} />}
-          {active === "background" && <BackgroundManager />}
           {active === "favicon" && <FaviconManager />}
         </div>
       </section>

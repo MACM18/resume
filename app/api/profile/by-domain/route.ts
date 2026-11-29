@@ -30,7 +30,6 @@ export async function GET(request: NextRequest) {
         avatar_position: { x: 50, y: 50 },
         avatar_zoom: 100,
         avatar_size: 320,
-        background_image_url: null,
         favicon_url: null,
         contact_numbers: [],
       };
@@ -65,7 +64,6 @@ export async function GET(request: NextRequest) {
       avatar_position: p["avatarPosition"],
       avatar_zoom: (p["avatarZoom"] as number) || undefined,
       avatar_size: (p["avatarSize"] as number) || undefined,
-      background_image_url: p["backgroundImageUrl"] as string | null,
       favicon_url: p["faviconUrl"] as string | null,
       contact_numbers: p["contactNumbers"],
     });

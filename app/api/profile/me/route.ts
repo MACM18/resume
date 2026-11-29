@@ -45,7 +45,6 @@ export async function GET() {
       about_page_data: p["aboutPageData"],
       active_resume_role: (p["activeResumeRole"] as string | null),
       theme: p["theme"],
-      background_image_url: resolveStorageUrl(p["backgroundImageUrl"] as string | null),
       favicon_url: resolveStorageUrl(p["faviconUrl"] as string | null),
       contact_numbers: p["contactNumbers"],
       updated_at: (p["updatedAt"] as Date).toISOString(),
@@ -112,7 +111,9 @@ export async function PATCH(request: NextRequest) {
     if (body.theme !== undefined) updateData.theme = body.theme;
     if (body.selected_gradient_id !== undefined) updateData.selectedGradientId = body.selected_gradient_id;
     if (body.selected_gradient_use_theme !== undefined) updateData.selectedGradientUseTheme = body.selected_gradient_use_theme;
-    if (body.background_image_url !== undefined) updateData.backgroundImageUrl = extractStoragePath(body.background_image_url);
+    if (body.background_image_url !== undefined) {
+      return NextResponse.json({ error: "Background images are no longer supported" }, { status: 410 });
+    }
     if (body.favicon_url !== undefined) updateData.faviconUrl = extractStoragePath(body.favicon_url);
     if (body.contact_numbers !== undefined) updateData.contactNumbers = body.contact_numbers;
 
@@ -146,7 +147,6 @@ export async function PATCH(request: NextRequest) {
       about_page_data: profile.aboutPageData,
       active_resume_role: profile.activeResumeRole,
       theme: profile.theme,
-      background_image_url: resolveStorageUrl(profile.backgroundImageUrl),
       favicon_url: resolveStorageUrl(profile.faviconUrl),
       contact_numbers: profile.contactNumbers,
       updated_at: profile.updatedAt.toISOString(),
