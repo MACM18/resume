@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { scrollSceneActivity } from "@/components/portfolio/scrollSceneActivity";
 
 function NarrativeBeat({
@@ -45,8 +45,32 @@ export function CinematicNarrativeSequence({
   title?: string;
 }) {
   const items = paragraphs.filter((paragraph) => paragraph.trim());
+  const isMobile = useSyncExternalStore(subscribeToMobile, getIsMobile, () => true);
   if (items.length === 0) return null;
+  if (isMobile) {
+    return (
+      <section id={id} data-chapter={id} className="cinematic-narrative-mobile" aria-label={title}>
+        <div className="cinematic-narrative-mobile-inner">
+          <p className="cinematic-narrative-mobile-eyebrow"><span>{chapter}</span> / {eyebrow}</p>
+          <h2>{title}</h2>
+          <div className="cinematic-narrative-mobile-copy">
+            {items.map((paragraph, index) => <p key={`${paragraph.slice(0, 28)}-${index}`}>{paragraph}</p>)}
+          </div>
+        </div>
+      </section>
+    );
+  }
   return <CinematicNarrativeScene paragraphs={items} id={id} chapter={chapter} eyebrow={eyebrow} title={title} />;
+}
+
+const MOBILE_QUERY = "(max-width: 767px)";
+function subscribeToMobile(onChange: () => void) {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function getIsMobile() {
+  return window.matchMedia(MOBILE_QUERY).matches;
 }
 
 function CinematicNarrativeScene({

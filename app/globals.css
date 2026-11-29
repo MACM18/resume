@@ -2756,8 +2756,50 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
 .cinematic-mobile-project-links a{display:inline-flex;align-items:center;gap:.35rem;color:rgba(223,235,250,.72);font-size:.61rem;font-weight:650;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
 .cinematic-mobile-project-links a:first-child{padding:.56rem .7rem;border:1px solid rgba(128,186,255,.45);border-radius:.18rem;background:rgba(52,111,183,.18);color:#d7eaff}
 .cinematic-mobile-project-links a:hover{color:#fff}
+.cinematic-mobile-project-card{position:relative}
+.cinematic-mobile-project-primary-link::after{position:absolute;inset:0;content:""}
+.cinematic-mobile-project-links a:not(.cinematic-mobile-project-primary-link){position:relative;z-index:1}
+.cinematic-mobile-project-card:focus-within{outline:2px solid #8bc3ff;outline-offset:3px}
+
+/* Keep the phone story in document flow so long profile copy cannot collide
+   with a fixed heading or disappear behind the sticky scene viewport. */
+.cinematic-narrative-mobile{position:relative;isolation:isolate;overflow:hidden;padding:6rem 1.25rem 5rem;background:radial-gradient(ellipse at 95% 10%,rgba(44,101,162,.18),transparent 48%),#05070b;color:#f7f9fc;scroll-margin-top:4rem}
+.cinematic-narrative-mobile-inner{max-width:42rem;margin:auto}
+.cinematic-narrative-mobile-eyebrow,.cinematic-case-mobile-eyebrow{color:rgba(220,234,251,.65);font-size:.65rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.cinematic-narrative-mobile-eyebrow span,.cinematic-case-mobile-eyebrow span{color:#8bc3ff}
+.cinematic-narrative-mobile h2{max-width:15ch;margin:1rem 0 1.8rem;color:#f8faff;font-size:clamp(2.2rem,9vw,3.4rem);font-weight:520;line-height:1.03;letter-spacing:-.04em}
+.cinematic-narrative-mobile-copy{padding-left:1rem;border-left:1px solid rgba(139,195,255,.56)}
+.cinematic-narrative-mobile-copy p{margin:0 0 1.15rem;color:rgba(238,244,252,.82);font-size:clamp(.96rem,3.8vw,1.08rem);font-weight:400;line-height:1.65;letter-spacing:0;white-space:pre-line;overflow-wrap:break-word}
+
+/* The phone case study reads as a vertical editorial page. */
+.cinematic-case-mobile-story{padding:5rem 1.25rem 5.5rem;background:radial-gradient(ellipse at 85% 10%,rgba(38,98,165,.2),transparent 45%),#05070b;color:#f7f9fc;scroll-margin-top:4rem}
+.cinematic-case-mobile-inner{max-width:42rem;margin:auto}
+.cinematic-case-mobile-story h2{max-width:15ch;margin:1rem 0 1.1rem;font-size:clamp(2rem,8vw,3.2rem);font-weight:530;line-height:1.05;letter-spacing:-.04em}
+.cinematic-case-mobile-description{margin:0;color:rgba(238,244,252,.8);font-size:1rem;line-height:1.65;white-space:pre-line;overflow-wrap:break-word}
+.cinematic-case-mobile-details,.cinematic-case-mobile-materials{margin-top:3rem;padding-top:1.35rem;border-top:1px solid rgba(192,218,249,.22)}
+.cinematic-case-mobile-story h3{margin:0 0 1rem;font-size:1.45rem;font-weight:540;line-height:1.15;letter-spacing:-.03em}
+.cinematic-case-mobile-details ol{display:grid;gap:.8rem;margin:0;padding:0;list-style:none}
+.cinematic-case-mobile-details li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:.65rem;color:rgba(238,244,252,.8);font-size:.94rem;line-height:1.5}
+.cinematic-case-mobile-details li span{padding-top:.12rem;color:#8bc3ff;font-size:.65rem}
+.cinematic-case-mobile-materials ul{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cinematic-case-mobile-materials li{padding:.42rem .6rem;border:1px solid rgba(192,218,249,.25);border-radius:.2rem;color:rgba(238,244,252,.76);font-size:.73rem}
 
 @media(max-width:767px){
+  .cinematic-case-opening{display:block;min-height:100svh;padding:6.8rem 1.25rem 2rem;overflow:hidden}
+  .cinematic-case-nav{position:relative;top:auto;right:auto;left:auto;gap:1rem;font-size:.58rem;letter-spacing:.11em}
+  .cinematic-case-nav span{text-align:right}
+  .cinematic-case-opening-copy,.cinematic-case-opening.no-project-image .cinematic-case-opening-copy{width:100%;margin:clamp(2.2rem,6svh,3.5rem) 0 0}
+  .cinematic-case-opening-copy h1{max-width:15ch;margin:.8rem 0 0;font-size:clamp(2.4rem,10vw,3.7rem);line-height:1.02;letter-spacing:-.045em!important;overflow-wrap:break-word}
+  .cinematic-case-deck{max-width:34ch;margin:1rem 0 0;font-size:.94rem;line-height:1.5}
+  .cinematic-case-links{align-items:flex-start;gap:.8rem 1.2rem;margin-top:1.5rem;font-size:.62rem;line-height:1.3;letter-spacing:.08em}
+  .cinematic-case-links a:first-child{padding:.7rem .85rem;border:1px solid rgba(143,195,255,.48);border-radius:.2rem;background:rgba(18,47,83,.45);color:#d8eaff}
+  .cinematic-case-brief{position:relative;top:auto;right:auto;width:100%;margin:2rem 0 0;padding:.9rem 0 .2rem .85rem;border-left-color:rgba(139,195,255,.4);background:none}
+  .cinematic-case-brief ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .8rem}
+  .cinematic-case-brief li{grid-template-columns:1.2rem minmax(0,1fr);gap:.3rem;font-size:.68rem;overflow-wrap:anywhere}
+  .cinematic-case-number{display:none}
+  .cinematic-case-opening-copy .cinematic-opening-timeline{display:none}
+  .cinematic-case-footer{flex-wrap:wrap;gap:1rem;padding:1.5rem 1.25rem}
+  .cinematic-case-footer a{font-size:.6rem;letter-spacing:.08em}
   .cinematic-opening-topline,.cinematic-opening-copy>.cinematic-overline,.cinematic-opening-tagline,
   .cinematic-opening-phone,.cinematic-opening-socials,.cinematic-opening-foot{display:none!important}
   .cinematic-opening-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:clamp(2rem,8svh,4rem)}

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { scrollSceneActivity } from "@/components/portfolio/scrollSceneActivity";
 
 type CaseScene =
@@ -116,7 +116,50 @@ function CaseStudyShot({
 }
 
 /** Scroll-pinned project story: brief, feature beats, then the tools behind them. */
-export function CinematicCaseStudySequence({
+const MOBILE_QUERY = "(max-width: 767px)";
+function subscribeToMobile(onChange: () => void) {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function getIsMobile() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+export function CinematicCaseStudySequence(props: {
+  image: string | null;
+  description: string;
+  features: string[];
+  technologies: string[];
+}) {
+  const isMobile = useSyncExternalStore(subscribeToMobile, getIsMobile, () => true);
+  if (isMobile) {
+    return (
+      <section id="overview" className="cinematic-case-mobile-story" aria-label="Project case study">
+        <div className="cinematic-case-mobile-inner">
+          <p className="cinematic-case-mobile-eyebrow"><span>02</span> / Inside the build</p>
+          <h2>The work behind the outcome.</h2>
+          <p className="cinematic-case-mobile-description">{props.description}</p>
+          {props.features.length > 0 && (
+            <div className="cinematic-case-mobile-details">
+              <h3>Craft, in the details.</h3>
+              <ol>{props.features.map((feature, index) => <li key={`${feature}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span>{feature}</li>)}</ol>
+            </div>
+          )}
+          {props.technologies.length > 0 && (
+            <div className="cinematic-case-mobile-materials">
+              <h3>Tools chosen for the job.</h3>
+              <ul>{props.technologies.map((technology, index) => <li key={`${technology}-${index}`}>{technology}</li>)}</ul>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+  return <CinematicCaseStudyScene {...props} />;
+}
+
+function CinematicCaseStudyScene({
   image,
   description,
   features,

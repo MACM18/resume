@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LuArrowDownRight as ArrowDownRight, LuArrowLeft as ArrowLeft, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
+import { LuArrowDown as ArrowDown, LuArrowLeft as ArrowLeft, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
 import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { projectImageUrl } from "@/lib/project-images";
@@ -32,7 +32,7 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
           <h1>{project.title}</h1>
           <p className='cinematic-case-deck'>{project.description || 'A considered digital experience built around a clear purpose.'}</p>
           <div className='cinematic-case-links'>
-            <Link href='#overview'>Read the story <ArrowDownRight size={17} /></Link>
+            <Link href='#overview'>Read the story <ArrowDown size={17} aria-hidden='true' /></Link>
             {project.demo_url && <a href={project.demo_url} target='_blank' rel='noopener noreferrer'>Open live <ExternalLink size={15} /></a>}
             {project.github_url && <a href={project.github_url} target='_blank' rel='noopener noreferrer'>Source <Github size={15} /></a>}
           </div>

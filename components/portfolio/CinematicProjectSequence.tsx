@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { LuArrowDownRight as ArrowDownRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
+import { LuArrowUpRight as ArrowUpRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
 import type { Project } from "@/types/portfolio";
 import { projectImageUrl } from "@/lib/project-images";
 
@@ -71,7 +71,7 @@ function MobileProjectList({ projects, chapterNumber }: { projects: Project[]; c
                   </ul>
                 )}
                 <div className="cinematic-mobile-project-links">
-                  <Link href={`/projects/${project.id}`}>Case study <ArrowDownRight size={16} aria-hidden="true" /></Link>
+                  <Link className="cinematic-mobile-project-primary-link" href={`/projects/${project.id}`} aria-label={`View case study: ${project.title}`}>Case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
                   {project.demo_url && <a href={project.demo_url} target="_blank" rel="noopener noreferrer">Live site <ExternalLink size={14} aria-hidden="true" /></a>}
                   {project.github_url && <a href={project.github_url} target="_blank" rel="noopener noreferrer"><Github size={14} aria-hidden="true" /> Source</a>}
                 </div>

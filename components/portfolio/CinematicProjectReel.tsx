@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
-import { LuArrowDownRight as ArrowDownRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
+import { LuArrowUpRight as ArrowUpRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
 import type { Project } from "@/types/portfolio";
 import { projectImageUrl } from "@/lib/project-images";
 import { scrollSceneActivity } from "@/components/portfolio/scrollSceneActivity";
@@ -41,6 +41,9 @@ function CinematicProjectShot({
   const image = projectImageUrl(project.image);
   const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
   const opacity = useTransform(active, [0, 1], [0, 1]);
+  // Invisible shots remain stacked over visible shots. Only the current shot
+  // may receive pointer input, so its case study, live, and source links work.
+  const pointerEvents = useTransform(active, (value) => value >= 0.5 ? "auto" : "none");
   const scale = useTransform(active, [0, 0.45, 1], reduceMotion ? [0.99, 1, 0.99] : [0.94, 1, 1.035]);
   const y = useTransform(active, [0, 0.42, 1], reduceMotion ? ["1rem", "0rem", "-0.5rem"] : ["7vh", "0vh", "-5vh"]);
   const artX = useTransform(active, [0, 0.62, 1], reduceMotion ? ["2vw", "0vw", "-1vw"] : image ? [index % 2 ? "10vw" : "-10vw", "0vw", index % 2 ? "-4vw" : "4vw"] : ["2vw", "0vw", "-1vw"]);
@@ -57,7 +60,7 @@ function CinematicProjectShot({
   const traceOpacity = useTransform(active, [0, 0.18, 1], [0, 0.88, 0.58]);
 
   return (
-    <motion.article className={`cinematic-project-film-shot${!image ? " cinematic-project-film-shot--no-image" : ""}`} style={{ opacity, scale, y }} aria-label={`${String(index + 1).padStart(2, "0")} ${project.title}`}>
+    <motion.article className={`cinematic-project-film-shot${!image ? " cinematic-project-film-shot--no-image" : ""}`} style={{ opacity, scale, y, pointerEvents }} aria-label={`${String(index + 1).padStart(2, "0")} ${project.title}`}>
       <motion.div className="cinematic-project-film-art" aria-hidden="true" style={{ x: artX, y: artY, scale: artScale, clipPath: image ? artClip : undefined }}>
         {image ? <Image src={image} alt="" fill priority={index === 0} sizes="(max-width: 767px) 100vw, 72vw" className="object-cover" /> : <ProjectGeometry project={project} index={index} trace={artworkTrace} />}
       </motion.div>
@@ -72,7 +75,7 @@ function CinematicProjectShot({
         {project.key_features?.length ? <ul className="cinematic-project-film-features">{project.key_features.slice(0, 3).map((feature, featureIndex) => <li key={`${feature}-${featureIndex}`}><span>{String(featureIndex + 1).padStart(2, "0")}</span>{feature}</li>)}</ul> : null}
         <div className="cinematic-project-film-tech" aria-label="Technologies used">{project.tech.slice(0, 5).map((tech) => <span key={tech}>{tech}</span>)}</div>
         <div className="cinematic-project-film-links">
-          <Link href={`/projects/${project.id}`}>Enter case study <ArrowDownRight size={18} aria-hidden="true" /></Link>
+          <Link href={`/projects/${project.id}`}>Enter case study <ArrowUpRight size={18} aria-hidden="true" /></Link>
           {project.demo_url && <a href={project.demo_url} target="_blank" rel="noopener noreferrer">Live site <ExternalLink size={15} aria-hidden="true" /></a>}
           {project.github_url && <a href={project.github_url} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true" /> Source</a>}
         </div>
