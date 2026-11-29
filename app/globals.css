@@ -2738,6 +2738,10 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
 .cinematic-mobile-projects-kicker,.cinematic-mobile-project-kicker{display:flex;align-items:center;gap:.65rem;color:rgba(201,220,245,.62);font-size:.63rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
 .cinematic-mobile-projects-kicker span,.cinematic-mobile-project-kicker span{color:#80baff;font-variant-numeric:tabular-nums}
 .cinematic-mobile-projects-heading h2{margin-top:.7rem;color:#f4f7fc;font-size:clamp(2rem,8vw,3rem);font-weight:550;line-height:1;letter-spacing:-.04em}
+
+@media(min-width:1024px){
+  .cinematic-opening-art{top:calc(-6% - 3.5vh)}
+}
 .cinematic-mobile-project-list{display:grid;gap:1rem;max-width:44rem;margin:auto}
 .cinematic-mobile-project-card{overflow:hidden;border:1px solid rgba(186,212,245,.19);border-radius:.3rem .85rem .3rem .85rem;background:linear-gradient(145deg,rgba(14,22,34,.96),rgba(5,8,14,.96));box-shadow:0 14px 34px rgba(0,0,0,.2)}
 .cinematic-mobile-project-art{position:relative;min-height:0;aspect-ratio:1.72;background:radial-gradient(ellipse at 72% 20%,rgba(75,145,229,.24),transparent 45%),linear-gradient(135deg,#11223a,#060a12)}
