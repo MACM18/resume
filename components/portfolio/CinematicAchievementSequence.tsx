@@ -25,9 +25,7 @@ function AchievementShot({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   reducedMotion: boolean;
 }) {
-  const active = useTransform(progress, (value) =>
-    count === 1 ? Math.max(0, Math.min(1, value)) : scrollSceneActivity(value, index, count),
-  );
+  const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
   const metricParts = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(achievement.metric.trim());
   const metricTarget = metricParts ? Number(metricParts[1]) : null;
   const metricSuffix = metricParts?.[2] ?? "";

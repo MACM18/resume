@@ -44,7 +44,6 @@ export function CinematicHomeHero({
       id="intro"
       data-chapter="intro"
       className="cinematic-opening relative isolate"
-      style={{ height: "170svh" }}
     >
       <div className="cinematic-opening-stage">
         <CinematicArtwork variant="hero" progress={scrollYProgress} className="cinematic-opening-art" />

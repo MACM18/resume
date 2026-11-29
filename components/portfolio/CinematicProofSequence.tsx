@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import type { WorkExperience } from "@/types/portfolio";
 import { scrollSceneActivity } from "@/components/portfolio/scrollSceneActivity";
@@ -26,19 +26,18 @@ function ProofBeat({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   reducedMotion: boolean;
 }) {
-  const active = useTransform(progress, (value) =>
-    count === 1 ? Math.max(0, Math.min(1, value)) : scrollSceneActivity(value, index, count),
-  );
-  const opacity = useTransform(active, [0, 0.35, 1], reducedMotion ? [0.16, 0.8, 1] : [0, 0.65, 1]);
+  const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
+  const opacity = useTransform(active, [0, 1], [0, 1]);
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["14vh", "0vh"]);
   const scale = useTransform(active, [0, 1], reducedMotion ? [0.98, 1] : [0.84, 1]);
   const rotateX = useTransform(active, [0, 1], reducedMotion ? [0, 0] : [8, 0]);
   const x = useTransform(active, [0, 1], reducedMotion ? ["0.5rem", "0rem"] : [index % 2 === 0 ? "-12vw" : "12vw", "0vw"]);
+  const drift = useTransform(progress, [index / count, (index + 1) / count], reducedMotion ? ["0vh", "0vh"] : ["1.5vh", "-1.5vh"]);
 
   return (
     <motion.article
       className="cinematic-proof-beat"
-      style={{ opacity, y, x, scale, rotateX, transformPerspective: 1200 }}
+      style={{ opacity, y, x, scale, rotateX, translateY: drift, transformPerspective: 1200 }}
       aria-label={`${item.metric} ${item.title}`}
     >
       <span className="cinematic-proof-beat-index">{String(index + 1).padStart(2, "0")} <i>/</i> {String(count).padStart(2, "0")}</span>
@@ -71,6 +70,7 @@ export function CinematicProofSequence({
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 150, damping: 32, mass: 0.24 });
   const current = useTransform(scrollYProgress, (value) =>
     String(Math.min(items.length, Math.floor(value * items.length) + 1)).padStart(2, "0"),
   );
@@ -88,7 +88,7 @@ export function CinematicProofSequence({
       data-chapter="proof"
       ref={ref}
       className="cinematic-proof-sequence scroll-mt-0"
-      style={{ height: `${Math.max(190, items.length * 82)}svh` }}
+      style={{ height: `${Math.max(160, items.length * 66)}svh` }}
       aria-label="Experience highlights"
     >
       <div className="cinematic-proof-stage">
@@ -116,7 +116,7 @@ export function CinematicProofSequence({
               item={item}
               index={index}
               count={items.length}
-              progress={scrollYProgress}
+              progress={smoothProgress}
               reducedMotion={Boolean(reducedMotion)}
             />
           ))}

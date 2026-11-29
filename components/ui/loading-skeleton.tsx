@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { GlassCard } from "@/components/GlassCard";
 
@@ -58,26 +59,26 @@ export function FeatureCardSkeleton() {
 
 export function HomePageSkeleton() {
   return (
-    <div className='min-h-screen pt-28 pb-20'>
-      <div className='mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2'>
-        <div className='space-y-6'>
-          <Skeleton className='h-5 w-48' />
-          <Skeleton className='h-24 w-full max-w-2xl' />
-          <Skeleton className='h-8 w-3/4 max-w-xl' />
-          <Skeleton className='h-20 w-full max-w-xl' />
-          <div className='flex gap-3 pt-4'>
-            <Skeleton className='h-12 w-40 rounded-full' />
-            <Skeleton className='h-12 w-44 rounded-full' />
-          </div>
-        </div>
-        <Skeleton className='mx-auto aspect-[4/5] w-full max-w-[460px] rounded-[2rem]' />
+    <div className='portfolio-loading' role='status' aria-busy='true'>
+      <span className='sr-only'>Loading portfolio</span>
+      <div className='portfolio-loading-art' aria-hidden='true'>
+        <Image src='/images/cinematic-opening-v7.webp' alt='' fill priority sizes='100vw' quality={75} />
       </div>
-      <div className='mx-auto mt-20 grid max-w-7xl gap-6 px-6 md:grid-cols-2'>
-        <Skeleton className='aspect-video w-full rounded-[2rem]' />
-        <div className='space-y-4 rounded-[2rem] border border-foreground/10 p-8'>
-          <Skeleton className='h-10 w-3/4' />
-          <Skeleton className='h-24 w-full' />
-          <Skeleton className='h-10 w-40 rounded-full' />
+      <div className='portfolio-loading-frame' aria-hidden='true'>
+        <div className='portfolio-loading-topline'>
+          <Skeleton className='portfolio-loading-label' />
+          <Skeleton className='portfolio-loading-availability' />
+        </div>
+        <div className='portfolio-loading-copy'>
+          <Skeleton className='portfolio-loading-overline' />
+          <Skeleton className='portfolio-loading-name portfolio-loading-name--first' />
+          <Skeleton className='portfolio-loading-name portfolio-loading-name--second' />
+          <div className='portfolio-loading-tagline'><Skeleton /><Skeleton /><Skeleton /><Skeleton /></div>
+          <div className='portfolio-loading-intro'><Skeleton /><Skeleton /><Skeleton /></div>
+          <div className='portfolio-loading-actions'><Skeleton /><Skeleton /><Skeleton className='portfolio-loading-save' /></div>
+        </div>
+        <div className='portfolio-loading-foot'>
+          <Skeleton /><Skeleton />
         </div>
       </div>
     </div>

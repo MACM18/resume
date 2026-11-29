@@ -18,9 +18,7 @@ function NarrativeBeat({
   progress: ReturnType<typeof useScroll>["scrollYProgress"];
   reducedMotion: boolean;
 }) {
-  const active = useTransform(progress, (value) =>
-    count === 1 ? Math.max(0, Math.min(1, value)) : scrollSceneActivity(value, index, count),
-  );
+  const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
   const opacity = useTransform(active, [0, 0.4, 1], reducedMotion ? [0.22, 0.82, 1] : [0, 0.68, 1]);
   const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["12vh", "0vh"]);
   const scale = useTransform(active, [0, 1], reducedMotion ? [0.99, 1] : [0.88, 1]);
