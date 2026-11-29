@@ -81,7 +81,7 @@ export function CinematicHomeHero({
             )}
             {data.experienceHighlights.length > 0 && (
               <div className="cinematic-opening-mobile-highlights">
-                {data.experienceHighlights.slice(0, 2).map((highlight) => (
+                {data.experienceHighlights.map((highlight) => (
                   <div key={`${highlight.metric}-${highlight.title}`}>
                     <strong>{highlight.metric}</strong>
                     <span>{highlight.title}</span>
@@ -120,7 +120,7 @@ export function CinematicHomeHero({
             <ContactNumbersDisplay contactNumbers={profile.contact_numbers || []} variant="compact" className="cinematic-opening-phone" />
             {socialLinks.length > 0 && (
               <div className="cinematic-opening-socials">
-                {socialLinks.slice(0, 4).map((social) => {
+                {socialLinks.map((social) => {
                   const Icon = getDynamicIcon(social.icon);
                   if (!Icon) return null;
                   return (

@@ -53,11 +53,13 @@ function ProofBeat({
 
 export function CinematicProofSequence({
   highlights,
+  experienceDescription,
   currentWork,
   projectCount,
   capabilityCount,
 }: {
   highlights: ProofItem[];
+  experienceDescription?: string;
   currentWork: WorkExperience | null;
   projectCount: number;
   capabilityCount: number;
@@ -66,7 +68,7 @@ export function CinematicProofSequence({
     { metric: projectCount > 0 ? `${projectCount}+` : "—", title: "Published projects", subtitle: "Selected work" },
     { metric: capabilityCount > 0 ? `${capabilityCount}+` : "—", title: "Capability areas", subtitle: "Technical breadth" },
   ];
-  const items = (highlights.length > 0 ? highlights : fallback).slice(0, 3);
+  const items = highlights.length > 0 ? highlights : fallback;
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -108,6 +110,7 @@ export function CinematicProofSequence({
           <p className="cinematic-overline">The work, in perspective</p>
           <p>{currentWork?.position || "Building what matters next"}</p>
           {currentWork?.company && <span>{currentWork.company}</span>}
+          {experienceDescription?.trim() && <p className="cinematic-proof-focus-description">{experienceDescription}</p>}
         </div>
         <div className="cinematic-proof-beats">
           {items.map((item, index) => (

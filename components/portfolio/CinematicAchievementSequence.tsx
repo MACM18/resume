@@ -65,7 +65,7 @@ function AchievementShot({
 }
 
 export function CinematicAchievementSequence({ achievements }: { achievements: Achievement[] }) {
-  const items = achievements.slice(0, 3);
+  const items = achievements;
   if (items.length === 0) return null;
   return <AchievementSequenceScene items={items} />;
 }

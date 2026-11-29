@@ -85,7 +85,7 @@ function CinematicProjectShot({
   );
 }
 
-export function CinematicProjectReel({ projects, chapterNumber }: { projects: Project[]; chapterNumber: string }) {
+export function CinematicProjectReel({ projects, chapterNumber, description }: { projects: Project[]; chapterNumber: string; description?: string }) {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -98,6 +98,7 @@ export function CinematicProjectReel({ projects, chapterNumber }: { projects: Pr
       <div className="cinematic-project-film-stage">
         <motion.div className="cinematic-project-film-beam" aria-hidden="true" style={{ x: beamX }} />
         <div className="cinematic-project-film-topline"><p><span>{chapterNumber}</span> / Selected work</p><p><motion.span>{current}</motion.span> / {String(projects.length).padStart(2, "0")}</p></div>
+        {description?.trim() && <p className="cinematic-project-film-section-note">{description}</p>}
         {projects.map((project, index) => <CinematicProjectShot key={project.id} project={project} index={index} count={projects.length} progress={smoothProgress} />)}
         <div className="cinematic-project-film-progress" aria-hidden="true"><motion.span style={{ scaleX: scrollYProgress }} /></div>
         <div className="cinematic-project-film-footer"><span>Scroll to move through the work <b aria-hidden="true">↓</b></span><span>{chapterNumber} / 07 <i>—</i> Project exhibition</span></div>

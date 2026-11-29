@@ -35,12 +35,13 @@ const CinematicProjectReel = dynamic(
   },
 );
 
-function MobileProjectList({ projects, chapterNumber }: { projects: Project[]; chapterNumber: string }) {
+function MobileProjectList({ projects, chapterNumber, description }: { projects: Project[]; chapterNumber: string; description?: string }) {
   return (
     <section id="work" data-chapter="work" className="cinematic-mobile-projects" aria-label="Selected projects">
       <header className="cinematic-mobile-projects-heading">
         <p className="cinematic-mobile-projects-kicker"><span>{chapterNumber}</span> / Selected work</p>
         <h2>Projects, in practice.</h2>
+        {description?.trim() && <p className="cinematic-mobile-projects-description">{description}</p>}
       </header>
       <div className="cinematic-mobile-project-list">
         {projects.map((project, index) => {
@@ -85,16 +86,16 @@ function MobileProjectList({ projects, chapterNumber }: { projects: Project[]; c
 }
 
 /** Use native document scrolling and compact cards on phones; keep the scroll reel on desktop. */
-export function CinematicProjectSequence({ projects, chapterNumber = "04" }: { projects: Project[]; chapterNumber?: string }) {
+export function CinematicProjectSequence({ projects, chapterNumber = "04", description }: { projects: Project[]; chapterNumber?: string; description?: string }) {
   const isMobile = useSyncExternalStore(subscribeToViewport, getIsMobileViewport, getServerViewport);
 
   if (projects.length === 0) return null;
-  if (isMobile) return <MobileProjectList projects={projects} chapterNumber={chapterNumber} />;
+  if (isMobile) return <MobileProjectList projects={projects} chapterNumber={chapterNumber} description={description} />;
 
   const desktopHeight = `${Math.max(1.6, projects.length + 0.25) * 100}svh`;
   return (
     <div id="work" data-chapter="work" className="cinematic-project-desktop-pending" style={{ height: desktopHeight }} aria-busy="true" aria-label="Loading project reel">
-      <CinematicProjectReel projects={projects} chapterNumber={chapterNumber} />
+      <CinematicProjectReel projects={projects} chapterNumber={chapterNumber} description={description} />
     </div>
   );
 }

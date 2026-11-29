@@ -12,7 +12,7 @@ export function scrollToChapter(event: MouseEvent<HTMLAnchorElement>, id: string
   window.history.pushState(null, "", `#${id}`);
   window.scrollTo({
     top,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(top - window.scrollY) > window.innerHeight * 1.5 ? "instant" : "smooth",
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
   });
   return true;
 }

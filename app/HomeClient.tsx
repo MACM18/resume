@@ -32,24 +32,25 @@ function HomeProofScene({
 }) {
   return <CinematicProofSequence
     highlights={data.experienceHighlights}
+    experienceDescription={data.experience_card_description}
     currentWork={currentWork}
     projectCount={projectCount}
     capabilityCount={data.technicalExpertise.length}
   />;
 }
 
-function SelectedWork({ projects }: { projects: Project[] }) {
+function SelectedWork({ projects, description }: { projects: Project[]; description?: string }) {
   if (projects.length === 0) {
     return (
       <section id='work' data-chapter='work' className='cinematic-projects-empty'>
         <p className='cinematic-overline'><span>04</span> Selected work</p>
         <h2>The next chapter starts here.</h2>
-        <p>New projects are taking shape. In the meantime, get in touch and tell me what you want to make possible.</p>
+        <p>{description || "New projects are taking shape. In the meantime, get in touch and tell me what you want to make possible."}</p>
           <Link href='/#contact'>Start a conversation</Link>
       </section>
     );
   }
-  return <CinematicProjectSequence projects={projects} chapterNumber="04" />;
+  return <CinematicProjectSequence projects={projects} chapterNumber="04" description={description} />;
 }
 
 export default function HomeClient({
@@ -66,12 +67,28 @@ export default function HomeClient({
   const profileData = initialProfile;
   const structuredData = generateStructuredData(profileData, hostname);
   const raw = profileData.home_page_data;
+  const homeExpertise = raw?.technicalExpertise || [];
+  const aboutExpertise = profileData.about_page_data?.skills?.map((group) => ({
+    name: group.category,
+    skills: group.items,
+  })) || [];
+  const expertiseByName = new Map<string, { name: string; skills: string[] }>();
+  for (const group of [...homeExpertise, ...aboutExpertise]) {
+    const key = group.name.trim().toLocaleLowerCase();
+    if (!key) continue;
+    const existing = expertiseByName.get(key);
+    if (existing) {
+      existing.skills = Array.from(new Set([...existing.skills, ...group.skills].filter(Boolean)));
+    } else {
+      expertiseByName.set(key, { name: group.name, skills: [...group.skills] });
+    }
+  }
   const homePageData: HomeData = {
     name: profileData.full_name || "Welcome",
     tagline: profileData.tagline || "My Portfolio",
     socialLinks: raw?.socialLinks || [],
     experienceHighlights: raw?.experienceHighlights || [],
-    technicalExpertise: raw?.technicalExpertise || [],
+    technicalExpertise: Array.from(expertiseByName.values()),
     achievements: raw?.achievements || [],
     about_card_description: raw?.about_card_description,
     about_subtitle: profileData.about_page_data?.subtitle,
@@ -118,7 +135,7 @@ export default function HomeClient({
             projectCount={initialProjects.length}
           />
           <CinematicAchievementSequence achievements={homePageData.achievements} />
-          <SelectedWork projects={selectedProjects} />
+          <SelectedWork projects={selectedProjects} description={homePageData.projects_card_description} />
           <CinematicNarrativeSequence
             id="story"
             chapter="05"
@@ -127,7 +144,7 @@ export default function HomeClient({
             paragraphs={aboutData?.story || []}
           />
           <CinematicSkillsSequence expertise={homePageData.technicalExpertise} />
-          <CinematicContactScene data={homePageData.callToAction} />
+          <CinematicContactScene data={homePageData.callToAction} contactNumbers={profileData.contact_numbers} />
         </div>
         <footer className='cinematic-site-footer'>
           <div className='cinematic-site-footer-rule' aria-hidden='true'><span /></div>

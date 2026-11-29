@@ -51,7 +51,7 @@ export function CinematicContactScene({
             <h2>{data.title || "Have a project in mind?"}</h2>
             <p className="cinematic-contact-description">{data.description || "Tell me what you are working on and where you want to take it."}</p>
             {data.email && <a className="cinematic-contact-email" href={`mailto:${data.email}`}><Mail size={16} />{data.email}</a>}
-            {contactNumbers && contactNumbers.length > 0 && <div className="cinematic-contact-numbers"><ContactNumbersDisplay contactNumbers={contactNumbers} /></div>}
+            {contactNumbers && contactNumbers.length > 0 && <div className="cinematic-contact-numbers"><ContactNumbersDisplay contactNumbers={contactNumbers} variant="compact" /></div>}
           </motion.div>
           <motion.div className="cinematic-contact-form-wrap" {...reveal} transition={reduceMotion ? undefined : { ...reveal.transition, delay: 0.12 }}>
             <ContactForm compact />

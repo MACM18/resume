@@ -64,19 +64,24 @@ export function ContactNumbersDisplay({
   };
 
   if (variant === "compact") {
-    const primary = activeNumbers.find((contact) => contact.isPrimary) || activeNumbers[0];
+    const orderedNumbers = [...activeNumbers].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+    const primary = orderedNumbers[0];
     return (
       <div className={`contact-number-reveal${className ? ` ${className}` : ""}`}>
         {showNumbers ? (
-          <a className="contact-number-reveal-link" href={`tel:${primary.number}`}>
-            <Phone className="h-4 w-4" />
-            <span>{primary.number}</span>
-            <span className="contact-number-reveal-hint">Call</span>
-          </a>
+          <div className="contact-number-reveal-list">
+            {orderedNumbers.map((contact) => (
+              <a className="contact-number-reveal-link" href={`tel:${contact.number}`} key={contact.id}>
+                <Phone className="h-4 w-4" />
+                <span><small>{contact.label}{contact.isPrimary ? " · Primary" : ""}</small><b>{contact.number}</b></span>
+                <span className="contact-number-reveal-hint">Call</span>
+              </a>
+            ))}
+          </div>
         ) : (
           <button type="button" className="contact-number-reveal-button" onClick={handleRevealNumbers}>
             <Phone className="h-4 w-4" />
-            <span><small>Direct line</small><b>{maskNumber(primary.number)}</b></span>
+            <span><small>{orderedNumbers.length > 1 ? `${orderedNumbers.length} direct lines` : primary.label}</small><b>{maskNumber(primary.number)}</b></span>
             <span className="contact-number-reveal-hint">Reveal</span>
           </button>
         )}
@@ -84,9 +89,9 @@ export function ContactNumbersDisplay({
           <DialogContent className="contact-number-confirm-dialog max-w-md">
             <div className="contact-number-confirm-card">
               <DialogHeader className="contact-number-confirm-heading">
-                <p className="contact-number-confirm-kicker"><span>01</span> Private line <i aria-hidden="true">—</i> Direct contact</p>
-                <DialogTitle>Share this number?</DialogTitle>
-                <DialogDescription>Reveal the primary number for a professional enquiry. Please keep it private and use it only to contact me directly.</DialogDescription>
+              <p className="contact-number-confirm-kicker"><span>01</span> Private {orderedNumbers.length > 1 ? "lines" : "line"} <i aria-hidden="true">—</i> Direct contact</p>
+              <DialogTitle>Reveal contact details?</DialogTitle>
+              <DialogDescription>Reveal {orderedNumbers.length > 1 ? "these contact numbers" : "this contact number"} for a professional enquiry. Please keep them private and use them only to contact me directly.</DialogDescription>
               </DialogHeader>
               <DialogFooter className="contact-number-confirm-actions">
                 <Button onClick={handleConfirmReveal} className="contact-number-confirm-primary">Reveal number</Button>
