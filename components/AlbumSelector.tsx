@@ -23,18 +23,18 @@ export default function AlbumSelector({ albums, selected }: Props) {
   };
 
   return (
-    <nav className='cinematic-album-selector' aria-label='Choose a photo collection'>
-      <p>Browse the archive</p>
-      <div className='cinematic-album-selector-list'>
+    <nav className='personal-gallery-selector' aria-label='Choose a photo collection'>
+      <p>Choose a collection</p>
+      <div className='personal-gallery-selector-list'>
         {["All", ...albums].map((album, index) => (
           <button
             key={album}
             type='button'
             className={selected === album ? 'is-active' : ''}
-            aria-current={selected === album ? 'page' : undefined}
+            aria-pressed={selected === album}
             onClick={() => handleChange(album)}
           >
-            <span>{String(index + 1).padStart(2, '0')}</span>{album === 'All' ? 'All frames' : album}
+            <span>{String(index + 1).padStart(2, '0')}</span>{album === 'All' ? 'Everything' : album}
           </button>
         ))}
       </div>

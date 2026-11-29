@@ -1,7 +1,6 @@
 "use client";
 
-import { ScrollStoryFrame } from "@/components/portfolio/ScrollStoryFrame";
-import { CinematicGallerySequence } from "@/components/portfolio/CinematicGallerySequence";
+import { GalleryLightbox } from "@/components/GalleryLightbox";
 
 interface ImageRecord {
   id: string;
@@ -12,23 +11,40 @@ interface ImageRecord {
 
 interface ClientGallerySectionProps {
   grouped: Record<string, ImageRecord[]>;
+  ownerName: string;
 }
 
 export default function ClientGallerySection({
   grouped,
+  ownerName,
 }: ClientGallerySectionProps) {
   return (
-    <div className='space-y-12'>
-      {Object.entries(grouped).map(([album, imgs], index) => (
-        <section key={album} className='cinematic-gallery-album scroll-mt-20'>
-          <ScrollStoryFrame className='cinematic-gallery-album-heading'>
-            <div className='cinematic-gallery-album-title'>
-              <p className='cinematic-overline'>Exhibition / {String(imgs.length).padStart(2, '0')} frames</p>
-              <h2>{album}</h2>
+    <div className="personal-gallery-collections">
+      {Object.entries(grouped).map(([album, images], albumIndex) => (
+        <section key={album} className="personal-gallery-collection" aria-labelledby={`gallery-album-${albumIndex}`}>
+          <div className="personal-gallery-collection-heading">
+            <div>
+              <p className="personal-gallery-collection-index">Collection {String(albumIndex + 1).padStart(2, "0")}</p>
+              <h3 id={`gallery-album-${albumIndex}`}>{album}</h3>
             </div>
-            <span className='cinematic-gallery-album-mark' aria-hidden='true' />
-          </ScrollStoryFrame>
-          <CinematicGallerySequence albumName={album} chapterNumber={String(index + 2).padStart(2, '0')} images={imgs} />
+            <span>{String(images.length).padStart(2, "0")} frames</span>
+          </div>
+          <div className="personal-gallery-grid">
+            {images.map((image, imageIndex) => (
+              <figure key={image.id} className="personal-gallery-photo">
+                <GalleryLightbox
+                  images={images}
+                  initialIndex={imageIndex}
+                  albumName={album}
+                  ownerName={ownerName}
+                />
+                <figcaption>
+                  <span>{String(imageIndex + 1).padStart(2, "0")}</span>
+                  <span>{ownerName}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
       ))}
     </div>
