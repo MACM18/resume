@@ -927,7 +927,7 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
   .cinematic-opening-actions{gap:1rem}
   .cinematic-opening-actions>a{font-size:.65rem}
   .cinematic-opening-socials{gap:1rem}
-  .cinematic-opening-socials a span{font-size:0}
+  .cinematic-opening-socials .cinematic-social-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
   .cinematic-opening-socials svg{width:1.15rem;height:1.15rem}
   .cinematic-opening-foot>span:first-child{max-width:13rem}
   .cinematic-interlude{min-height:80svh;padding-inline:1.35rem}

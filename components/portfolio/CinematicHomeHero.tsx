@@ -110,7 +110,7 @@ export function CinematicHomeHero({
                       aria-label={`${social.display_label || social.platform} (opens in a new tab)`}
                     >
                       <Icon aria-hidden="true" />
-                      <span>{social.display_label || social.platform}</span>
+                      <span className="cinematic-social-label">{social.display_label || social.platform}</span>
                     </a>
                   );
                 })}
