@@ -60,14 +60,16 @@ export function PresetControls({ section }: { section: string }) {
   const presetSection = key as Section;
   const modes: Mode[] = presetSection === "work" || presetSection === "gallery" ? ["fill"] : ["fill", "recommended"];
   return (
-    <div className="mb-8 border border-amber-500/30 bg-amber-500/5 p-4 md:p-5">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">MACM content presets</p>
-          <p className="mt-1 text-sm text-foreground/70">{descriptions[presetSection]}</p>
-          <p className="mt-1 text-xs text-foreground/50">Owner approved content presets. Review each section before applying.</p>
+    <div className="admin-preset-card mb-8 border border-amber-500/30 bg-amber-500/5 p-4 md:p-5">
+      <div className="admin-preset-row flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="admin-preset-copy">
+          <p className="admin-preset-title text-xs font-semibold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">Owner content tools</p>
+          <details className="admin-preset-details">
+            <summary>View what can be applied</summary>
+            <p>{descriptions[presetSection]} Changes save immediately to production. Review the section after applying.</p>
+          </details>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="admin-preset-actions flex flex-wrap gap-2">
           {modes.map((mode) => (
             <AlertDialog key={mode}>
               <AlertDialogTrigger asChild>

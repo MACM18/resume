@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getProjectsForCurrentUser,
@@ -34,6 +35,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { AdminEmptyState, AdminSectionHeader } from "@/components/admin/AdminUI";
+import { projectImageUrl } from "@/lib/project-images";
 
 export function ProjectManagement() {
   const queryClient = useQueryClient();
@@ -104,18 +106,19 @@ export function ProjectManagement() {
           <Loader2 className='h-8 w-8 animate-spin text-primary' />
         </div>
       ) : projects && projects.length > 0 ? (
-        <div className='grid gap-3 lg:grid-cols-2'>
+        <div className='admin-project-grid grid gap-4 xl:grid-cols-2'>
           {projects?.map((project) => (
             <div
               key={project.id}
-              className='group rounded-xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/20'
+              className='admin-project-card group rounded-xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/20'
             >
-              <div className='flex flex-col md:flex-row md:items-start md:justify-between gap-4'>
-                <div className='flex-1'>
-                  <div className='flex items-start justify-between mb-2'>
-                    <h3 className='font-bold text-lg md:text-xl'>
-                      {project.title}
-                    </h3>
+              <div className='admin-project-card-layout'>
+                <div className='admin-project-preview'>
+                  {projectImageUrl(project.image) ? <Image src={projectImageUrl(project.image)!} alt="" width={720} height={405} sizes="(max-width: 767px) 92vw, (max-width: 1279px) 42vw, 28vw" /> : <span>No image</span>}
+                </div>
+                <div className='admin-project-details'>
+                  <div className='admin-project-heading'>
+                    <div><p className='admin-project-kicker'>{project.featured ? "Featured project" : "Project"}</p><h3>{project.title}</h3></div>
                     <div className='flex items-center gap-2 ml-4'>
                       <Switch
                         id={`published-${project.id}`}
@@ -127,18 +130,13 @@ export function ProjectManagement() {
                           });
                         }}
                       />
-                      <Label
-                        htmlFor={`published-${project.id}`}
-                        className='text-xs'
-                      >
-                        {project.published ? "Published" : "Draft"}
-                      </Label>
+                      <Label htmlFor={`published-${project.id}`} className='admin-project-publish-label'>{project.published ? "Live" : "Draft"}</Label>
                     </div>
                   </div>
-                  <p className='text-sm text-foreground/70 mb-3 line-clamp-2'>
+                  <p className='admin-project-description line-clamp-2'>
                     {project.description}
                   </p>
-                  <div className='flex flex-wrap gap-2'>
+                  <div className='admin-project-tech flex flex-wrap gap-2'>
                     {project.tech.slice(0, 5).map((tech) => (
                       <span
                         key={tech}
@@ -153,45 +151,37 @@ export function ProjectManagement() {
                       </span>
                     )}
                   </div>
-                </div>
-                <div className='flex md:flex-col gap-2'>
-                  <Button
-                    size='sm'
-                    variant='outline'
-                    onClick={() => handleEdit(project)}
-                    className='flex-1 md:flex-none'
-                  >
-                    <Edit className='mr-2' size={16} /> Edit
-                  </Button>
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button
-                        size='sm'
-                        variant='destructive'
-                        className='flex-1 md:flex-none'
-                      >
-                        <Trash className='mr-2' size={16} /> Delete
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent className='bg-background border-foreground/10'>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Delete Project?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          This action cannot be undone. This will permanently
-                          delete <strong>{project.title}</strong>.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction
-                          onClick={() => deleteMutation.mutate(project.id)}
-                          className='bg-destructive text-destructive-foreground'
-                        >
-                          Delete Project
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  <div className='admin-project-card-actions flex gap-2'>
+                    <Button
+                      size='sm'
+                      variant='outline'
+                      onClick={() => handleEdit(project)}
+                      className='flex-1 md:flex-none'
+                    >
+                      <Edit className='mr-2' size={16} /> Edit
+                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button size='sm' variant='destructive' className='flex-1 md:flex-none'>
+                          <Trash className='mr-2' size={16} /> Delete
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent className='bg-background border-foreground/10'>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete Project?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This action cannot be undone. This will permanently delete <strong>{project.title}</strong>.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => deleteMutation.mutate(project.id)} className='bg-destructive text-destructive-foreground'>
+                            Delete Project
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
                 </div>
               </div>
             </div>

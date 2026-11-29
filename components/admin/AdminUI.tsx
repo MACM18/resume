@@ -16,13 +16,13 @@ export function AdminSectionHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className='flex flex-col gap-5 border-b border-foreground/10 pb-6 md:flex-row md:items-end md:justify-between'>
+    <div className='admin-section-heading flex flex-col gap-5 border-b border-foreground/10 pb-6 md:flex-row md:items-end md:justify-between'>
       <div>
-        {eyebrow && <p className='mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-primary'>{eyebrow}</p>}
-        <h2 className='text-2xl font-semibold tracking-tight md:text-3xl'>{title}</h2>
-        {description && <p className='mt-2 max-w-2xl text-sm leading-6 text-foreground/55'>{description}</p>}
+        {eyebrow && <p className='admin-section-eyebrow mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-primary'>{eyebrow}</p>}
+        <h2 className='admin-section-title text-2xl font-semibold tracking-tight md:text-3xl'>{title}</h2>
+        {description && <p className='admin-section-description mt-2 max-w-2xl text-sm leading-6 text-foreground/55'>{description}</p>}
       </div>
-      {action && <div className='shrink-0'>{action}</div>}
+      {action && <div className='admin-section-action shrink-0'>{action}</div>}
     </div>
   );
 }
