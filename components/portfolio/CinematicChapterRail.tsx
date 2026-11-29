@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { scrollToChapter } from "@/lib/scroll-to-chapter";
 
 const homeChapters = [
   ["intro", "Home"],
@@ -46,11 +47,13 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
   const railStyle = { "--chapter-count": chapters.length } as CSSProperties;
 
   useEffect(() => {
-    const sections = chapters.map(([id]) => document.getElementById(id)).filter((section): section is HTMLElement => Boolean(section));
-    if (!sections.length) return;
     let frame = 0;
     const updatePosition = () => {
       frame = 0;
+      // The project chapter switches from a server-rendered phone list to a
+      // desktop reel after hydration. Resolve live elements, not stale nodes.
+      const sections = chapters.map(([id]) => document.getElementById(id)).filter((section): section is HTMLElement => Boolean(section));
+      if (!sections.length) return;
       // A chapter changes after its next scene has largely replaced it.
       // The project reel stays sticky while it leaves the viewport, so a
       // halfway marker can mark About before the last project has gone.
@@ -112,7 +115,7 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
           aria-label={`Chapter ${index + 1}: ${label}`}
           aria-current={active === id ? "location" : undefined}
           className="cinematic-chapter-link"
-          onClick={() => setActive(id)}
+          onClick={(event) => { scrollToChapter(event, id); }}
         >
           <span className="cinematic-chapter-number">{String(index + 1).padStart(2, "0")}</span>
           <span className="cinematic-chapter-label">{label}</span>

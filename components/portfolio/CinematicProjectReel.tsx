@@ -94,7 +94,7 @@ export function CinematicProjectReel({ projects, chapterNumber }: { projects: Pr
   const beamX = useTransform(scrollYProgress, [0, 1], reduceMotion ? ["-10vw", "10vw"] : ["-80vw", "100vw"]);
 
   return (
-    <section ref={ref} id="work" data-chapter="work" className="cinematic-project-film" style={{ height: `${Math.max(1.6, projects.length + 0.25) * 100}svh` }} aria-label="Selected projects">
+    <section ref={ref} className="cinematic-project-film" style={{ height: `${Math.max(1.6, projects.length + 0.25) * 100}svh` }} aria-label="Selected projects">
       <div className="cinematic-project-film-stage">
         <motion.div className="cinematic-project-film-beam" aria-hidden="true" style={{ x: beamX }} />
         <div className="cinematic-project-film-topline"><p><span>{chapterNumber}</span> / Selected work</p><p><motion.span>{current}</motion.span> / {String(projects.length).padStart(2, "0")}</p></div>

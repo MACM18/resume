@@ -9,6 +9,7 @@ import { ContactNumbersDisplay } from "@/components/ContactNumbersDisplay";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { getDynamicIcon } from "@/lib/icons";
+import { scrollToChapter } from "@/lib/scroll-to-chapter";
 import type { Profile } from "@/types/portfolio";
 import type { HomeData } from "@/app/HomeClient";
 
@@ -73,6 +74,15 @@ export function CinematicHomeHero({
             <span><b>MACM</b> <i aria-hidden="true">/</i> <span className="cinematic-opening-context">Independent digital practice <i aria-hidden="true">/</i> Sri Lanka</span></span>
             {data.availability_status?.show && <span className="cinematic-availability">{data.availability_status.message}</span>}
           </div>
+          <div className="cinematic-opening-mobile-emblem" aria-hidden="true">
+            <svg viewBox="0 0 180 180" fill="none">
+              <circle cx="90" cy="90" r="72" />
+              <circle cx="90" cy="90" r="51" />
+              <path d="M12 104 C45 100 51 51 91 57 S130 117 169 70" />
+              <circle className="cinematic-opening-mobile-emblem-dot" cx="91" cy="57" r="4" />
+            </svg>
+            <span>01 <i>—</i> FIRST LIGHT</span>
+          </div>
           <div className="cinematic-opening-copy">
             <p className="cinematic-overline"><span>01</span> First light <i aria-hidden="true">·</i> Design, systems, software</p>
             <h1 className="cinematic-opening-title" aria-label={data.name}>
@@ -86,8 +96,8 @@ export function CinematicHomeHero({
             <p className="cinematic-opening-mobile-role">{mobileRole}</p>
             <p className="cinematic-opening-intro">{intro}</p>
             <div className="cinematic-opening-actions">
-              <Link href="#work"><span className="cinematic-opening-desktop-label">Enter the work</span><span className="cinematic-opening-mobile-label">View projects</span><ArrowDownRight size={18} /></Link>
-              <Link href="#contact">Start a conversation <ArrowUpRight size={17} /></Link>
+              <Link href="#work" onClick={(event) => scrollToChapter(event, "work")}><span className="cinematic-opening-desktop-label">Enter the work</span><span className="cinematic-opening-mobile-label">View projects</span><ArrowDownRight size={18} /></Link>
+              <Link href="#contact" onClick={(event) => scrollToChapter(event, "contact")}>Start a conversation <ArrowUpRight size={17} /></Link>
               <Link className="cinematic-opening-resume" href="/resume/download"><Download size={17} /> Download résumé</Link>
               <SaveContactButton
                 fullName={data.name}

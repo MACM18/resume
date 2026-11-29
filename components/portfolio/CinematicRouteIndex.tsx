@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { scrollToChapter } from "@/lib/scroll-to-chapter";
 
 const routes = [
   ["/#intro", "First light"],
@@ -46,7 +47,7 @@ export function CinematicRouteIndex() {
         <ol>
           {routes.map(([href, label], index) => {
             const active = isActive(href);
-            return <li key={href}><Link href={href} tabIndex={open ? 0 : -1} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}><span>{String(index + 1).padStart(2, "0")}</span><span>{label}</span><i aria-hidden="true">{active ? "NOW PLAYING" : "OPEN SCENE"}</i></Link></li>;
+            return <li key={href}><Link href={href} tabIndex={open ? 0 : -1} aria-current={active ? "page" : undefined} onClick={(event) => { if (pathname === "/" && href.startsWith("/#")) scrollToChapter(event, href.slice(2)); setOpen(false); }}><span>{String(index + 1).padStart(2, "0")}</span><span>{label}</span><i aria-hidden="true">{active ? "NOW PLAYING" : "OPEN SCENE"}</i></Link></li>;
           })}
         </ol>
       </motion.nav>

@@ -93,7 +93,7 @@ export function CinematicProjectSequence({ projects, chapterNumber = "04" }: { p
 
   const desktopHeight = `${Math.max(1.6, projects.length + 0.25) * 100}svh`;
   return (
-    <div className="cinematic-project-desktop-pending" style={{ height: desktopHeight }} aria-busy="true" aria-label="Loading project reel">
+    <div id="work" data-chapter="work" className="cinematic-project-desktop-pending" style={{ height: desktopHeight }} aria-busy="true" aria-label="Loading project reel">
       <CinematicProjectReel projects={projects} chapterNumber={chapterNumber} />
     </div>
   );
