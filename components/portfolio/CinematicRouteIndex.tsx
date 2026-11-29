@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
 const routes = [
-  ["/", "Home"],
-  ["/projects", "Projects"],
-  ["/about", "About"],
-  ["/resume", "Resume"],
-  ["/contact", "Contact"],
+  ["/#intro", "First light"],
+  ["/#work", "Selected work"],
+  ["/#story", "About"],
+  ["/resume/download", "Résumé"],
+  ["/#contact", "Contact"],
 ] as const;
 
 /** Text-only route index, styled like a film cue sheet rather than a standard navbar. */
@@ -19,7 +19,12 @@ export function CinematicRouteIndex() {
   const [open, setOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const current = routes.find(([href]) => href === pathname || (href === "/projects" && pathname.startsWith("/projects/")));
+  const isActive = (href: string) => href === "/resume/download"
+    ? pathname === "/resume/download" || pathname === "/resume"
+    : href === "/#work"
+      ? pathname.startsWith("/projects")
+      : href === "/#intro" && pathname === "/";
+  const current = routes.find(([href]) => isActive(href));
 
   return (
     <div className="cinematic-route-index" onKeyDown={(event) => { if (event.key === "Escape" && open) { setOpen(false); triggerRef.current?.focus(); } }}>
@@ -43,7 +48,7 @@ export function CinematicRouteIndex() {
         </svg>
         <ol>
           {routes.map(([href, label], index) => {
-            const active = href === pathname || (href === "/projects" && pathname.startsWith("/projects/"));
+            const active = isActive(href);
             return <li key={href}><Link href={href} tabIndex={open ? 0 : -1} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}><span>{String(index + 1).padStart(2, "0")}</span><span>{label}</span><i aria-hidden="true">{active ? "NOW PLAYING" : "OPEN SCENE"}</i></Link></li>;
           })}
         </ol>

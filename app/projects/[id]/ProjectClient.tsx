@@ -26,7 +26,7 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
       <section id='intro' data-chapter='intro' className={`cinematic-case-opening relative isolate flex min-h-[100svh] items-end overflow-hidden ${image ? "has-project-image" : "no-project-image"}`}>
         {image ? <ProjectParallaxImage src={image} alt={`${project.title} project`} priority sizes='100vw' /> : <div className='cinematic-case-no-image-art' aria-hidden='true'><svg viewBox='0 0 800 800'><circle cx='400' cy='400' r='300' /><circle cx='400' cy='400' r='230' /><path d='M100 400h600M400 100v600M188 188l424 424M612 188 188 612' /></svg></div>}
         <div aria-hidden='true' className='cinematic-case-shade' />
-        <div className='cinematic-case-nav'><Link href='/projects'><ArrowLeft size={16} /> All projects</Link><span>{project.featured ? 'Featured case study' : 'Project case study'}</span></div>
+        <div className='cinematic-case-nav'><Link href='/#work'><ArrowLeft size={16} /> All projects</Link><span>{project.featured ? 'Featured case study' : 'Project case study'}</span></div>
         <CinematicOpeningFrame className='cinematic-case-opening-copy'>
           <p className='cinematic-overline'><span>01</span> The brief <span>/ {project.tech[0] || 'Digital product'}</span></p>
           <h1>{project.title}</h1>
@@ -56,7 +56,7 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
         technologies={project.tech || []}
       />
 
-      <footer id='ending' data-chapter='ending' className='cinematic-case-footer'><Link href='/projects'><ArrowLeft size={16} /> Back to all work</Link><Link href='/contact'>Start a project <ArrowUpRight size={16} /></Link></footer>
+      <footer id='ending' data-chapter='ending' className='cinematic-case-footer'><Link href='/#work'><ArrowLeft size={16} /> Back to all work</Link><Link href='/#contact'>Start a project <ArrowUpRight size={16} /></Link></footer>
     </main>
   );
 }

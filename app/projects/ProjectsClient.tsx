@@ -45,7 +45,7 @@ export default function ProjectsClient({ initialProfile, initialProjects, hostna
 
       <footer id="ending" data-chapter="ending" className="cinematic-projects-footer">
         <span>End of selected work</span>
-        <Link href="/contact">Have a project in mind? <ArrowUpRight size={16} /></Link>
+        <Link href="/#contact">Have a project in mind? <ArrowUpRight size={16} /></Link>
       </footer>
     </main>
   );

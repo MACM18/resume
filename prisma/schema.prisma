@@ -171,6 +171,10 @@ model Resume {
   uploadedResumeId String?  @map("uploaded_resume_id")
   certifications   Json?    // Array of certification objects
   location         String?
+  atsPdfPath       String?   @map("ats_pdf_path")
+  atsPdfSourceHash String?   @map("ats_pdf_source_hash")
+  atsPdfGeneratedAt DateTime? @map("ats_pdf_generated_at")
+  atsPdfError      String?   @map("ats_pdf_error") @db.Text
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @updatedAt @map("updated_at")
 

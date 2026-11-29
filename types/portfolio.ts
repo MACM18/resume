@@ -47,6 +47,10 @@ export interface Resume {
   uploaded_resume_id?: string | null; // Foreign key to uploaded_resumes
   user_id: string;
   created_at: string;
+  ats_pdf_url?: string | null;
+  ats_pdf_generated_at?: string | null;
+  ats_pdf_source_hash?: string | null;
+  ats_pdf_error?: string | null;
   certifications?: {
     name: string;
     issuer: string;

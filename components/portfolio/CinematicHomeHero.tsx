@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
+import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight, LuDownload as Download } from "react-icons/lu";
 import { SaveContactButton } from "@/components/SaveContactButton";
+import { ContactNumbersDisplay } from "@/components/ContactNumbersDisplay";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
 import { CinematicOpeningFrame } from "@/components/portfolio/CinematicOpeningFrame";
 import { getDynamicIcon } from "@/lib/icons";
@@ -87,6 +88,7 @@ export function CinematicHomeHero({
             <div className="cinematic-opening-actions">
               <Link href="#work">Enter the work <ArrowDownRight size={18} /></Link>
               <Link href="#contact">Start a conversation <ArrowUpRight size={17} /></Link>
+              <Link className="cinematic-opening-resume" href="/resume/download"><Download size={17} /> Download résumé <ArrowUpRight size={15} /></Link>
               <SaveContactButton
                 fullName={data.name}
                 email={data.callToAction.email}
@@ -95,6 +97,7 @@ export function CinematicHomeHero({
                 photo={profile.avatar_url || undefined}
               />
             </div>
+            <ContactNumbersDisplay contactNumbers={profile.contact_numbers || []} variant="compact" className="cinematic-opening-phone" />
             {socialLinks.length > 0 && (
               <div className="cinematic-opening-socials">
                 {socialLinks.slice(0, 4).map((social) => {

@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { getSiteOwnerId } from "@/lib/site-owner";
 import { extractStoragePath, resolveStorageUrl } from "@/lib/storage-urls";
 import { projectImageUrl } from "@/lib/project-images";
+import { regenerateAtsResume } from "@/lib/ats-resume.server";
 
 export const dynamic = "force-dynamic";
 
@@ -130,7 +131,9 @@ export async function PATCH(
       data: updateData,
     });
 
-    return NextResponse.json(transformProject(project));
+    const atsGeneration = await regenerateAtsResume(session.user.id);
+
+    return NextResponse.json({ ...transformProject(project), ats_generation: atsGeneration });
   } catch (error) {
     console.error("Error updating project:", error);
     return NextResponse.json(
@@ -169,7 +172,9 @@ export async function DELETE(
       where: { id },
     });
 
-    return NextResponse.json({ success: true });
+    const atsGeneration = await regenerateAtsResume(session.user.id);
+
+    return NextResponse.json({ success: true, ats_generation: atsGeneration });
   } catch (error) {
     console.error("Error deleting project:", error);
     return NextResponse.json(

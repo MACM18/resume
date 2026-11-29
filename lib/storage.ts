@@ -168,6 +168,14 @@ export async function getSignedDownloadUrl(
   return getSignedUrl(s3Client, command, { expiresIn: 3600 });
 }
 
+/** Read a stored file for authenticated/controlled download route handlers. */
+export async function downloadFile(bucket: string, filePath: string): Promise<Buffer> {
+  const key = getFullKey(bucket, filePath);
+  const response = await s3Client.send(new GetObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+  if (!response.Body) throw new Error("Stored file has no body");
+  return Buffer.from(await response.Body.transformToByteArray());
+}
+
 /**
  * Construct a public URL for a file
  * @param bucket - Logical bucket name

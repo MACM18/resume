@@ -63,6 +63,20 @@ export function ResumeManagement() {
     onError: () => toast.error("Failed to delete resume."),
   });
 
+  const regenerateAtsMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch("/api/resumes/ats/regenerate", { method: "POST" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || result.message || "ATS résumé generation failed");
+      return result as { status: string; generatedAt?: string };
+    },
+    onSuccess: (result) => {
+      toast.success(result.status === "unchanged" ? "ATS résumé is already current." : "ATS résumé rebuilt and saved.");
+      queryClient.invalidateQueries({ queryKey: ["user-resumes"] });
+    },
+    onError: (error) => toast.error(error instanceof Error ? error.message : "ATS résumé generation failed."),
+  });
+
   const handleEdit = (resume: Resume) => {
     setSelectedResume(resume);
     setIsFormOpen(true);
@@ -139,6 +153,22 @@ export function ResumeManagement() {
                           ? "Both (Uploaded & Generated)"
                           : "Uploaded PDF"}
                       </p>
+                    )}
+                    {isActive && (
+                      <div className="mt-3 rounded-lg border border-border/70 bg-background/50 p-3">
+                        <p className="text-sm font-semibold">ATS-friendly PDF</p>
+                        {resume.ats_pdf_error ? (
+                          <p className="mt-1 text-xs text-destructive">Latest refresh failed. The previous saved PDF remains available.</p>
+                        ) : resume.ats_pdf_generated_at ? (
+                          <p className="mt-1 text-xs text-foreground/60">Saved {new Date(resume.ats_pdf_generated_at).toLocaleString()}</p>
+                        ) : (
+                          <p className="mt-1 text-xs text-foreground/60">Not generated yet</p>
+                        )}
+                        <Button size="sm" variant="outline" className="mt-2" onClick={() => regenerateAtsMutation.mutate()} disabled={regenerateAtsMutation.isPending}>
+                          {regenerateAtsMutation.isPending ? <Loader2 size={15} className="mr-2 animate-spin" /> : null}
+                          Rebuild ATS PDF
+                        </Button>
+                      </div>
                     )}
                   </div>
                   <div className='flex flex-wrap gap-2'>

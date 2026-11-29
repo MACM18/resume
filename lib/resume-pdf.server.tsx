@@ -1,5 +1,3 @@
-import { getSiteOwnerId } from "@/lib/site-owner";
-import { NextResponse } from "next/server";
 import {
   Document,
   Page,
@@ -14,10 +12,6 @@ import {
   renderToBuffer,
 } from "@react-pdf/renderer";
 import { Resume, Profile, WorkExperience, Project } from "@/types/portfolio";
-import sharp from "sharp";
-import { db } from "@/lib/db";
-import { fetchWithTimeout, readResponseBuffer } from "@/lib/server-fetch";
-import { safeAssetUrl } from "@/lib/remote-assets";
 
 // Icon components for the PDF
 const IconGithub = () => (
@@ -98,8 +92,6 @@ const SocialIcon = ({ platform }: { platform: string }) => {
   if (p.includes('map') || p.includes('location')) return <IconMapPin />;
   return <IconGlobe />; // Fallback
 };
-
-export const dynamic = "force-dynamic";
 
 // Styles for the PDF
 const styles = StyleSheet.create({
@@ -551,96 +543,34 @@ const ResumeDocument = ({
   );
 };
 
-export async function POST(request: Request) {
+export async function renderResumePdf({
+  resume,
+  profile,
+  workExperiences,
+  projects,
+}: {
+  resume: Resume;
+  profile: Profile;
+  workExperiences?: WorkExperience[];
+  projects?: Project[];
+}): Promise<Buffer> {
+  let portfolioWebsite: { href: string; label: string } | null = null;
   try {
-    const body = await request.json();
-    const {
-      resume,
-      profile,
-      workExperiences,
-      projects,
-    }: {
-      resume: Resume;
-      profile: Profile;
-      workExperiences?: WorkExperience[];
-      projects?: Project[];
-    } = body;
-
-    if (!resume || !profile) {
-      return NextResponse.json(
-        { error: "Missing required data: resume and profile are required" },
-        { status: 400 }
-      );
-    }
-
-    let portfolioWebsite: { href: string; label: string } | null = null;
-    try {
-      const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://macm.dev");
-      portfolioWebsite = { href: siteUrl.origin, label: siteUrl.hostname };
-    } catch {
-      // Invalid optional configuration: omit the website from the generated resume.
-    }
-
-    // Fix avatar rotation issues for PDF
-    let processedAvatar: string | null = null;
-    const persistedProfile = profile.id
-      ? await db.profile.findUnique({
-        where: { id: profile.id, userId: await getSiteOwnerId() ?? "" },
-        select: {
-          avatarUrl: true,
-          avatarPosition: true,
-          avatarZoom: true,
-        },
-      })
-      : null;
-
-    const avatarUrl = safeAssetUrl(persistedProfile?.avatarUrl || null);
-
-    if (avatarUrl) {
-      try {
-        const response = await fetchWithTimeout(avatarUrl, { redirect: "error" }, 8_000);
-        if (response.ok) {
-          const buffer = await readResponseBuffer(response, 8 * 1024 * 1024);
-          // Use sharp to auto-rotate based on EXIF and strip metadata
-          const rotatedBuffer = await sharp(buffer)
-            .rotate()
-            .png()
-            .toBuffer();
-          processedAvatar = `data:image/png;base64,${rotatedBuffer.toString("base64")}`;
-        }
-      } catch (e) {
-        console.error("Error processing avatar for PDF:", e);
-      }
-    }
-
-    // Generate PDF
-    const pdfDoc = (
-      <ResumeDocument
-        resume={resume}
-        profile={profile}
-        portfolioWebsite={portfolioWebsite}
-        workExperiences={workExperiences}
-        projects={projects}
-        processedAvatar={processedAvatar}
-      />
-    );
-
-    const pdfBuffer = await renderToBuffer(pdfDoc);
-
-    // Return PDF as response
-    return new NextResponse(new Uint8Array(pdfBuffer), {
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${(
-          profile.full_name || "Resume"
-        ).replace(/[^a-zA-Z0-9]/g, "_")}_Resume.pdf"`,
-      },
-    });
-  } catch (error) {
-    console.error("Error generating PDF:", error);
-    return NextResponse.json(
-      { error: "Failed to generate PDF" },
-      { status: 500 }
-    );
+    const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://macm.dev");
+    portfolioWebsite = { href: siteUrl.origin, label: siteUrl.hostname };
+  } catch {
+    // Invalid optional configuration: omit the website from the generated resume.
   }
+
+  const pdfDoc = (
+    <ResumeDocument
+      resume={resume}
+      profile={profile}
+      portfolioWebsite={portfolioWebsite}
+      workExperiences={workExperiences}
+      projects={projects}
+      processedAvatar={null}
+    />
+  );
+  return renderToBuffer(pdfDoc);
 }

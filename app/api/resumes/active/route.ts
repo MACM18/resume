@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getSiteOwnerId } from "@/lib/site-owner";
+import { resolveStorageUrl } from "@/lib/storage-urls";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,10 @@ function transformResume(resume: {
   uploadedResumeId: string | null;
   certifications: unknown;
   location: string | null;
+  atsPdfPath?: string | null;
+  atsPdfGeneratedAt?: Date | null;
+  atsPdfSourceHash?: string | null;
+  atsPdfError?: string | null;
   createdAt: Date;
 }) {
   return {
@@ -37,6 +42,10 @@ function transformResume(resume: {
     uploaded_resume_id: resume.uploadedResumeId,
     certifications: resume.certifications,
     location: resume.location,
+    ats_pdf_url: resolveStorageUrl(resume.atsPdfPath || null),
+    ats_pdf_generated_at: resume.atsPdfGeneratedAt?.toISOString() || null,
+    ats_pdf_source_hash: resume.atsPdfSourceHash || null,
+    ats_pdf_error: resume.atsPdfError || null,
     created_at: resume.createdAt.toISOString(),
   };
 }

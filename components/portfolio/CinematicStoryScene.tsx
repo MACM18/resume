@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { useRef } from "react";
 
-export function CinematicStoryScene({ description }: { description: string }) {
+export function CinematicStoryScene({ title, description }: { title: string; description: string }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -71,13 +71,13 @@ export function CinematicStoryScene({ description }: { description: string }) {
           <span>Colombo <i>·</i> Worldwide</span>
         </div>
         <motion.h2 className="cinematic-story-title" style={{ x: headlineX, y: headlineY, opacity: headlineOpacity, scale: headlineScale }}>
-          <motion.span style={{ clipPath: firstTitleReveal }}>First, understand</motion.span>
-          <motion.span style={{ clipPath: secondTitleReveal }}>what matters.</motion.span>
+          <motion.span style={{ clipPath: firstTitleReveal }}>{title}</motion.span>
+          <motion.span style={{ clipPath: secondTitleReveal }}>through useful work.</motion.span>
         </motion.h2>
         <motion.div className="cinematic-story-copy" style={{ x: copyX, y: copyY, opacity: copyOpacity }}>
           <span>How I got here</span>
           <p>{description || "I care about the details that make a digital experience feel simple, confident, and genuinely useful."}</p>
-          <Link href="/about">Continue the story <ArrowUpRight size={18} /></Link>
+          <Link href="/#contact">Start a conversation <ArrowUpRight size={18} /></Link>
         </motion.div>
         <div className="cinematic-story-footer">
           <span>05 / 07 <i>—</i> Story</span>

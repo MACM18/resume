@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { extractStoragePath, resolveStorageUrl } from "@/lib/storage-urls";
 import { projectImageUrl } from "@/lib/project-images";
+import { regenerateAtsResume } from "@/lib/ats-resume.server";
 
 export const dynamic = "force-dynamic";
 
@@ -94,7 +95,9 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return NextResponse.json(transformProject(project));
+    const atsGeneration = await regenerateAtsResume(session.user.id);
+
+    return NextResponse.json({ ...transformProject(project), ats_generation: atsGeneration });
   } catch (error) {
     console.error("Error creating project:", error);
     return NextResponse.json(

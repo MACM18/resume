@@ -569,7 +569,7 @@ export function generateProjectStructuredData(
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/", hostname, origin) },
-        { "@type": "ListItem", position: 2, name: "Projects", item: canonicalUrl("/projects", hostname, origin) },
+        { "@type": "ListItem", position: 2, name: "Projects", item: canonicalUrl("/#work", hostname, origin) },
         { "@type": "ListItem", position: 3, name: project.title, item: url },
       ],
     },

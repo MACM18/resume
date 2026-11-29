@@ -16,8 +16,8 @@ export default async function ResumeDownloadPage() {
     return <DomainNotClaimed />;
   }
 
-  // Fetch the complete public bundle in parallel on the server. This avoids
-  // waiting for four dependent browser API requests before PDF generation.
+  // Render the saved résumé bundle directly; PDF generation happens after
+  // owner data changes and never during a public page view.
   const [profileData, resume, projects, workHistory] = await Promise.all([
     getProfileDataServer(domain),
     getActiveResumeServer(domain),

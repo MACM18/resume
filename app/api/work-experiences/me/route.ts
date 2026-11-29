@@ -1,6 +1,7 @@
 import { getOwnerSession } from "@/lib/site-owner";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { regenerateAtsResume } from "@/lib/ats-resume.server";
 
 export const dynamic = "force-dynamic";
 
@@ -94,7 +95,9 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return NextResponse.json(transformWorkExperience(workExperience));
+    const atsGeneration = await regenerateAtsResume(session.user.id);
+
+    return NextResponse.json({ ...transformWorkExperience(workExperience), ats_generation: atsGeneration });
   } catch (error) {
     console.error("Error creating work experience:", error);
     return NextResponse.json(

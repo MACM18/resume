@@ -1,6 +1,7 @@
 import { getOwnerSession } from "@/lib/site-owner";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { regenerateAtsResume } from "@/lib/ats-resume.server";
 
 export const dynamic = "force-dynamic";
 
@@ -84,7 +85,9 @@ export async function PATCH(
       data: updateData,
     });
 
-    return NextResponse.json(transformWorkExperience(workExperience));
+    const atsGeneration = await regenerateAtsResume(session.user.id);
+
+    return NextResponse.json({ ...transformWorkExperience(workExperience), ats_generation: atsGeneration });
   } catch (error) {
     console.error("Error updating work experience:", error);
     return NextResponse.json(
@@ -126,7 +129,9 @@ export async function DELETE(
       where: { id },
     });
 
-    return NextResponse.json({ success: true });
+    const atsGeneration = await regenerateAtsResume(session.user.id);
+
+    return NextResponse.json({ success: true, ats_generation: atsGeneration });
   } catch (error) {
     console.error("Error deleting work experience:", error);
     return NextResponse.json(

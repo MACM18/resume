@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 
 const siteLinks = [
   { path: "/", label: "Home" },
-  { path: "/projects", label: "Work" },
-  { path: "/about", label: "About" },
+  { path: "/#work", label: "Work" },
+  { path: "/#story", label: "About" },
   { path: "/resume", label: "Resume" },
-  { path: "/contact", label: "Contact" },
+  { path: "/#contact", label: "Contact" },
 ];
 
 export function Navigation() {

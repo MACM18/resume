@@ -2,6 +2,7 @@ import { getOwnerSession } from "@/lib/site-owner";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { extractStoragePath, resolveStorageUrl } from "@/lib/storage-urls";
+import { regenerateAtsResume } from "@/lib/ats-resume.server";
 
 export const dynamic = "force-dynamic";
 
@@ -120,6 +121,15 @@ export async function PATCH(request: NextRequest) {
       data: updateData,
     });
 
+    const aboutAtsChanges = body.home_page_data_patch && typeof body.home_page_data_patch === "object"
+      ? Object.keys(body.home_page_data_patch).some((key) => key === "callToAction" || key === "socialLinks")
+      : false;
+    const needsAtsRefresh = ["fullName", "tagline", "homePageData", "contactNumbers", "activeResumeRole"]
+      .some((field) => field in updateData) || aboutAtsChanges;
+    const atsGeneration = needsAtsRefresh
+      ? await regenerateAtsResume(session.user.id)
+      : undefined;
+
     console.log("Profile updated successfully");
 
     // Transform to frontend format
@@ -140,6 +150,7 @@ export async function PATCH(request: NextRequest) {
       favicon_url: resolveStorageUrl(profile.faviconUrl),
       contact_numbers: profile.contactNumbers,
       updated_at: profile.updatedAt.toISOString(),
+      ats_generation: atsGeneration,
     });
   } catch (error) {
     console.error("Error updating profile:", error);

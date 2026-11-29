@@ -26,11 +26,13 @@ interface ContactNumber {
 interface ContactNumbersDisplayProps {
   contactNumbers: ContactNumber[];
   className?: string;
+  variant?: "card" | "compact";
 }
 
 export function ContactNumbersDisplay({
   contactNumbers,
   className = "",
+  variant = "card",
 }: ContactNumbersDisplayProps) {
   const [showNumbers, setShowNumbers] = useState(false);
   const [showDialog, setShowDialog] = useState(false);
@@ -60,6 +62,41 @@ export function ContactNumbersDisplay({
     const middle = "•".repeat(Math.max(number.length - 5, 3));
     return `${start}${middle}${end}`;
   };
+
+  if (variant === "compact") {
+    const primary = activeNumbers.find((contact) => contact.isPrimary) || activeNumbers[0];
+    return (
+      <div className={`contact-number-reveal${className ? ` ${className}` : ""}`}>
+        {showNumbers ? (
+          <a className="contact-number-reveal-link" href={`tel:${primary.number}`}>
+            <Phone className="h-4 w-4" />
+            <span>{primary.number}</span>
+            <span className="contact-number-reveal-hint">Call</span>
+          </a>
+        ) : (
+          <button type="button" className="contact-number-reveal-button" onClick={handleRevealNumbers}>
+            <Phone className="h-4 w-4" />
+            <span><small>Direct line</small><b>{maskNumber(primary.number)}</b></span>
+            <span className="contact-number-reveal-hint">Reveal</span>
+          </button>
+        )}
+        <Dialog open={showDialog} onOpenChange={setShowDialog}>
+          <DialogContent className="bg-transparent border-none shadow-none p-0 max-w-md">
+            <GlassCard className="p-6" hover={false}>
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-2 text-xl"><Shield className="w-5 h-5 text-primary" />Privacy Notice</DialogTitle>
+                <DialogDescription>Show the primary contact number for legitimate professional enquiries.</DialogDescription>
+              </DialogHeader>
+              <DialogFooter className="flex-col gap-2 mt-6">
+                <Button onClick={handleConfirmReveal} className="w-full">I Understand — Show Number</Button>
+                <Button variant="ghost" onClick={() => setShowDialog(false)} className="w-full">Cancel</Button>
+              </DialogFooter>
+            </GlassCard>
+          </DialogContent>
+        </Dialog>
+      </div>
+    );
+  }
 
   return (
     <div className={className}>

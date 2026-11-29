@@ -47,6 +47,10 @@ export const getActiveResumeServer = cache(async function getActiveResumeServer(
       uploaded_resume_id: resume.uploadedResumeId,
       location: resume.location || "",
       created_at: resume.createdAt.toISOString(),
+      ats_pdf_url: safeAssetUrl(resume.atsPdfPath) || null,
+      ats_pdf_generated_at: resume.atsPdfGeneratedAt?.toISOString() || null,
+      ats_pdf_source_hash: resume.atsPdfSourceHash,
+      ats_pdf_error: resume.atsPdfError,
     };
   } catch (error) {
     console.error("Error fetching active resume (server):", error);

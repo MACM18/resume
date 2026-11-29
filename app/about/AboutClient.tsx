@@ -47,8 +47,8 @@ function AboutHero({
         <h1>{data.title}</h1>
         <p className='cinematic-about-deck'>{data.subtitle}</p>
         <div className='cinematic-about-actions'>
-          <Link href='/projects'>See the work <ArrowRight size={17} /></Link>
-          <Link href='/contact'>Let&apos;s work together <ArrowUpRight size={18} /></Link>
+          <Link href='/#work'>See the work <ArrowRight size={17} /></Link>
+          <Link href='/#contact'>Let&apos;s work together <ArrowUpRight size={18} /></Link>
         </div>
         {contactEmail && <a href={`mailto:${contactEmail}`} className='cinematic-about-email'><Mail size={15} />{contactEmail}</a>}
       </CinematicOpeningFrame>

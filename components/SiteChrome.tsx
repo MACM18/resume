@@ -12,6 +12,7 @@ import { CinematicRouteIndex } from "@/components/portfolio/CinematicRouteIndex"
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = isAdminPathname(pathname);
+  const isResumeDownload = pathname === "/resume/download";
   const isCinematicPortfolio = pathname === "/"
     || pathname === "/about"
     || pathname === "/contact"
@@ -22,7 +23,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={isAdmin ? "admin-route" : undefined}>
-      {!isAdmin && !isCinematicPortfolio && <Suspense fallback={null}><Navigation /></Suspense>}
+      {!isAdmin && !isCinematicPortfolio && !isResumeDownload && <Suspense fallback={null}><Navigation /></Suspense>}
       {!isAdmin && isCinematicPortfolio && <CinematicRouteIndex />}
       <PageTransition>{children}</PageTransition>
       {!isAdmin && <ScrollToTopButton />}

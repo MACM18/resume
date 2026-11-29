@@ -97,7 +97,7 @@ export default function ResumeClient({ initialProfile, initialResume, initialPro
       {selectedProjects.length > 0 && <section className='cinematic-resume-work'><div className='cinematic-resume-work-heading'><SectionHeading eyebrow='05 / Selected work' title='Projects worth a closer look.' /></div><CinematicProjectSequence projects={selectedProjects} chapterNumber="05" /></section>}
 
       <CinematicResumeInterlude id='ending' chapter='06' eyebrow='The next scene' title='Interested in working together?' image='/images/cinematic-contact-v2.webp'>
-        <Link href='/contact' className='cinematic-resume-ending-link'>Start a conversation <ArrowUpRight size={18} /></Link>
+        <Link href='/#contact' className='cinematic-resume-ending-link'>Start a conversation <ArrowUpRight size={18} /></Link>
       </CinematicResumeInterlude>
     </div>
   </main></ErrorBoundary>;

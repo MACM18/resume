@@ -22,6 +22,13 @@ try {
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#story", permanent: true },
+      { source: "/projects", destination: "/#work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+    ];
+  },
   // Read tsconfig through the installed compiler API instead of spawning the
   // TypeScript CLI. This keeps builds working in restricted build containers.
   experimental: {

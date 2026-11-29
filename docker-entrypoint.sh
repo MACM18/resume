@@ -22,6 +22,13 @@ if [ "$SKIP_DB_MIGRATIONS" != "true" ] && [ -n "$DATABASE_URL" ]; then
     echo "ERROR: owner portfolio seeder is missing from the application image." >&2
     exit 1
   fi
+
+  echo "==> Checking the saved ATS résumé..."
+  if [ -f "scripts/ensure-ats-resume.ts" ] && [ -x "node_modules/.bin/tsx" ]; then
+    node_modules/.bin/tsx scripts/ensure-ats-resume.ts || echo "WARN: ATS résumé check failed; continuing startup."
+  else
+    echo "WARN: ATS résumé startup check is unavailable; an admin save will create the file."
+  fi
 else
   if [ "$SKIP_DB_MIGRATIONS" = "true" ]; then
     echo "==> SKIP_DB_MIGRATIONS is true; skipping database migrations."

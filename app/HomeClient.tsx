@@ -5,7 +5,7 @@ import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
 import { CinematicAchievementSequence } from "@/components/portfolio/CinematicAchievementSequence";
-import { CinematicStoryScene } from "@/components/portfolio/CinematicStoryScene";
+import { CinematicNarrativeSequence } from "@/components/portfolio/CinematicNarrativeSequence";
 import { CinematicSkillsSequence } from "@/components/portfolio/CinematicSkillsSequence";
 import { CinematicContactScene } from "@/components/portfolio/CinematicContactScene";
 import { CinematicChapterRail } from "@/components/portfolio/CinematicChapterRail";
@@ -46,7 +46,7 @@ function SelectedWork({ projects }: { projects: Project[] }) {
         <p className='cinematic-overline'><span>04</span> Selected work</p>
         <h2>The next chapter starts here.</h2>
         <p>New projects are taking shape. In the meantime, get in touch and tell me what you want to make possible.</p>
-        <Link href='/contact'>Start a conversation <ArrowUpRight size={17} /></Link>
+          <Link href='/#contact'>Start a conversation <ArrowUpRight size={17} /></Link>
       </section>
     );
   }
@@ -92,6 +92,7 @@ export default function HomeClient({
     ...initialProjects.filter((project) => project.featured),
     ...initialProjects.filter((project) => !project.featured),
   ];
+  const aboutData = profileData.about_page_data;
 
   if (!profileData) {
     return <DomainNotClaimed />;
@@ -119,7 +120,13 @@ export default function HomeClient({
           />
           <CinematicAchievementSequence achievements={homePageData.achievements} />
           <SelectedWork projects={selectedProjects} />
-          <CinematicStoryScene description={homePageData.about_card_description || homePageData.about_subtitle || ""} />
+          <CinematicNarrativeSequence
+            id="story"
+            chapter="05"
+            eyebrow={aboutData?.title || "The story"}
+            title={aboutData?.subtitle || "The path that shaped the work."}
+            paragraphs={aboutData?.story || []}
+          />
           <CinematicSkillsSequence expertise={homePageData.technicalExpertise} />
           <CinematicContactScene data={homePageData.callToAction} />
         </div>
@@ -136,9 +143,9 @@ export default function HomeClient({
           <div className='cinematic-site-footer-meta'>
             <span>© {new Date().getFullYear()} {homePageData.name}</span>
             <nav aria-label='Footer navigation'>
-              <Link href='/projects'>Projects</Link>
-              <Link href='/about'>About</Link>
-              <Link href='/contact'>Contact</Link>
+              <Link href='/#work'>Projects</Link>
+              <Link href='/#story'>About</Link>
+              <Link href='/#contact'>Contact</Link>
             </nav>
             <span>Designed and built by MACM</span>
           </div>
