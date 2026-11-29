@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowRight as ArrowRight, LuArrowUpRight as ArrowUpRight, LuMail as Mail } from "react-icons/lu";
+import { LuMail as Mail } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import type { AboutPageData, Profile } from "@/types/portfolio";
@@ -47,8 +47,8 @@ function AboutHero({
         <h1>{data.title}</h1>
         <p className='cinematic-about-deck'>{data.subtitle}</p>
         <div className='cinematic-about-actions'>
-          <Link href='/#work'>See the work <ArrowRight size={17} /></Link>
-          <Link href='/#contact'>Let&apos;s work together <ArrowUpRight size={18} /></Link>
+          <Link href='/#work'>See the work</Link>
+          <Link href='/#contact'>Let&apos;s work together</Link>
         </div>
         {contactEmail && <a href={`mailto:${contactEmail}`} className='cinematic-about-email'><Mail size={15} />{contactEmail}</a>}
       </CinematicOpeningFrame>

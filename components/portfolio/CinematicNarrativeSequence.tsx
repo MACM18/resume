@@ -20,55 +20,15 @@ function NarrativeBeat({
 }) {
   const active = useTransform(progress, (value) => scrollSceneActivity(value, index, count));
   const opacity = useTransform(active, [0, 0.4, 1], reducedMotion ? [0.22, 0.82, 1] : [0, 0.68, 1]);
-  const y = useTransform(active, [0, 1], reducedMotion ? ["1rem", "0rem"] : ["12vh", "0vh"]);
-  const scale = useTransform(active, [0, 1], reducedMotion ? [0.99, 1] : [0.88, 1]);
-  const words = paragraph.trim().split(/\s+/);
-  const reverse = index % 2 === 1;
+  const y = useTransform(active, [0, 1], reducedMotion ? ["0.5rem", "0rem"] : ["3rem", "0rem"]);
+  const scale = useTransform(active, [0, 1], reducedMotion ? [0.995, 1] : [0.97, 1]);
 
   return (
     <motion.article style={{ opacity, y, scale }}>
       <span>{String(index + 1).padStart(2, "0")} <i>/</i> {String(count).padStart(2, "0")}</span>
-      <p aria-label={paragraph}>
-        {words.map((word, wordIndex) => (
-          <NarrativeWord
-            key={`${word}-${wordIndex}`}
-            word={word}
-            index={wordIndex}
-            count={words.length}
-            progress={active}
-            reverse={reverse}
-            reducedMotion={reducedMotion}
-          />
-        ))}
-      </p>
+      <p>{paragraph}</p>
     </motion.article>
   );
-}
-
-function NarrativeWord({
-  word,
-  index,
-  count,
-  progress,
-  reverse,
-  reducedMotion,
-}: {
-  word: string;
-  index: number;
-  count: number;
-  progress: ReturnType<typeof useScroll>["scrollYProgress"];
-  reverse: boolean;
-  reducedMotion: boolean;
-}) {
-  const start = 0.1 + (index / Math.max(count - 1, 1)) * 0.58;
-  const settle = Math.min(0.96, start + 0.1);
-  const opacity = useTransform(progress, [0, start, settle, 1], [0, 0.24, 1, 1]);
-  const x = useTransform(progress, [0, start, settle, 1], reducedMotion ? ["0.35rem", "0.15rem", "0rem", "0rem"] : [reverse ? "-4vw" : "4vw", reverse ? "-1vw" : "1vw", "0vw", "0vw"]);
-  const y = useTransform(progress, [0, start, settle, 1], reducedMotion ? [".2rem", ".1rem", "0rem", "0rem"] : ["3vh", "1vh", "0vh", "0vh"]);
-  const rotate = useTransform(progress, [0, start, settle, 1], reducedMotion ? [0, 0, 0, 0] : [reverse ? -8 : 8, reverse ? -2 : 2, 0, 0]);
-  const blur = useTransform(progress, [0, start, settle, 1], reducedMotion ? ["1px", "1px", "0px", "0px"] : ["12px", "6px", "0px", "0px"]);
-
-  return <motion.span className="cinematic-narrative-word" style={{ opacity, x, y, rotate, filter: blur }}>{word}{index < count - 1 ? " " : ""}</motion.span>;
 }
 
 export function CinematicNarrativeSequence({

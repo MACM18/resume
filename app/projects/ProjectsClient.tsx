@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LuArrowDownRight as ArrowDownRight, LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
+import { LuArrowDownRight as ArrowDownRight } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ProjectsPageSkeleton } from "@/components/ui/loading-skeleton";
 import { CinematicArtwork } from "@/components/portfolio/CinematicArtwork";
@@ -45,7 +45,7 @@ export default function ProjectsClient({ initialProfile, initialProjects, hostna
 
       <footer id="ending" data-chapter="ending" className="cinematic-projects-footer">
         <span>End of selected work</span>
-        <Link href="/#contact">Have a project in mind? <ArrowUpRight size={16} /></Link>
+        <Link href="/#contact">Have a project in mind?</Link>
       </footer>
     </main>
   );

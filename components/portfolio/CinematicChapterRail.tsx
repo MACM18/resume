@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 const homeChapters = [
@@ -36,8 +36,9 @@ function createThreadPath(count: number, horizontal = false) {
 
 /** A scroll-linked chapter index shared by the portfolio's long-form pages. */
 export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: readonly Chapter[] }) {
-  const { scrollYProgress } = useScroll();
   const [active, setActive] = useState(chapters[0]?.[0] ?? "intro");
+  const threadProgress = useMotionValue(0);
+  const smoothThreadProgress = useSpring(threadProgress, { stiffness: 120, damping: 30, mass: 0.35 });
   const verticalPath = useMemo(() => createThreadPath(chapters.length), [chapters.length]);
   const horizontalPath = useMemo(() => createThreadPath(chapters.length, true), [chapters.length]);
   const activeIndex = Math.max(0, chapters.findIndex(([id]) => id === active));
@@ -47,17 +48,36 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
   useEffect(() => {
     const sections = chapters.map(([id]) => document.getElementById(id)).filter((section): section is HTMLElement => Boolean(section));
     if (!sections.length) return;
+    let frame = 0;
+    const updatePosition = () => {
+      frame = 0;
+      const marker = window.innerHeight * 0.46;
+      let index = 0;
+      for (let candidate = 1; candidate < sections.length; candidate += 1) {
+        if (sections[candidate].getBoundingClientRect().top <= marker) index = candidate;
+        else break;
+      }
+      const section = sections[index];
+      const bounds = section.getBoundingClientRect();
+      const localProgress = Math.max(0, Math.min(1, (marker - bounds.top) / Math.max(bounds.height, 1)));
+      setActive(section.id);
+      // Advance one chapter segment at a time. Tall pinned scenes therefore
+      // cannot draw the rail through several chapters while they are active.
+      threadProgress.set((index + localProgress) / sections.length);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updatePosition);
+    };
 
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.1, 0.3, 0.6] });
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [chapters]);
+    updatePosition();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [chapters, threadProgress]);
 
   return (
     <nav
@@ -72,11 +92,11 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
       </div>
       <motion.svg className="cinematic-chapter-thread cinematic-chapter-thread--vertical" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
         <path className="cinematic-chapter-thread-track" d={verticalPath} />
-        <motion.path className="cinematic-chapter-thread-draw" d={verticalPath} style={{ pathLength: scrollYProgress }} />
+        <motion.path className="cinematic-chapter-thread-draw" d={verticalPath} style={{ pathLength: smoothThreadProgress }} />
       </motion.svg>
       <motion.svg className="cinematic-chapter-thread cinematic-chapter-thread--horizontal" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
         <path className="cinematic-chapter-thread-track" d={horizontalPath} />
-        <motion.path className="cinematic-chapter-thread-draw" d={horizontalPath} style={{ pathLength: scrollYProgress }} />
+        <motion.path className="cinematic-chapter-thread-draw" d={horizontalPath} style={{ pathLength: smoothThreadProgress }} />
       </motion.svg>
       {chapters.map(([id, label], index) => (
         <Link

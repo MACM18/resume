@@ -12,8 +12,8 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { GlassCard } from "./GlassCard";
 import { Badge } from "@/components/ui/badge";
+import { GlassCard } from "./GlassCard";
 
 interface ContactNumber {
   id: string;
@@ -81,8 +81,8 @@ export function ContactNumbersDisplay({
           </button>
         )}
         <Dialog open={showDialog} onOpenChange={setShowDialog}>
-          <DialogContent className="bg-transparent border-none shadow-none p-0 max-w-md">
-            <GlassCard className="p-6" hover={false}>
+          <DialogContent className="contact-number-confirm-dialog max-w-md">
+            <div className="contact-number-confirm-card">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2 text-xl"><Shield className="w-5 h-5 text-primary" />Privacy Notice</DialogTitle>
                 <DialogDescription>Show the primary contact number for legitimate professional enquiries.</DialogDescription>
@@ -91,7 +91,7 @@ export function ContactNumbersDisplay({
                 <Button onClick={handleConfirmReveal} className="w-full">I Understand — Show Number</Button>
                 <Button variant="ghost" onClick={() => setShowDialog(false)} className="w-full">Cancel</Button>
               </DialogFooter>
-            </GlassCard>
+            </div>
           </DialogContent>
         </Dialog>
       </div>
@@ -223,8 +223,8 @@ export function ContactNumbersDisplay({
 
       {/* Confirmation Dialog */}
       <Dialog open={showDialog} onOpenChange={setShowDialog}>
-        <DialogContent className='bg-transparent border-none shadow-none p-0 max-w-md'>
-          <GlassCard className='p-6' hover={false}>
+        <DialogContent className='contact-number-confirm-dialog max-w-md'>
+          <div className='contact-number-confirm-card'>
             <DialogHeader>
               <DialogTitle className='flex items-center gap-2 text-xl'>
                 <Shield className='w-5 h-5 text-primary' />
@@ -253,7 +253,7 @@ export function ContactNumbersDisplay({
                 Cancel
               </Button>
             </DialogFooter>
-          </GlassCard>
+          </div>
         </DialogContent>
       </Dialog>
     </div>

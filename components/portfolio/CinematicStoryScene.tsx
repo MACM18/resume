@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { useRef } from "react";
 
 export function CinematicStoryScene({ title, description }: { title: string; description: string }) {
@@ -77,7 +76,7 @@ export function CinematicStoryScene({ title, description }: { title: string; des
         <motion.div className="cinematic-story-copy" style={{ x: copyX, y: copyY, opacity: copyOpacity }}>
           <span>How I got here</span>
           <p>{description || "I care about the details that make a digital experience feel simple, confident, and genuinely useful."}</p>
-          <Link href="/#contact">Start a conversation <ArrowUpRight size={18} /></Link>
+          <Link href="/#contact">Start a conversation</Link>
         </motion.div>
         <div className="cinematic-story-footer">
           <span>05 / 07 <i>—</i> Story</span>

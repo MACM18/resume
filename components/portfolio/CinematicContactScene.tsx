@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { LuArrowUpRight as ArrowUpRight, LuMail as Mail } from "react-icons/lu";
+import { LuMail as Mail } from "react-icons/lu";
 import { ContactForm } from "@/components/ContactForm";
 import { ContactNumbersDisplay } from "@/components/ContactNumbersDisplay";
 import type { Profile } from "@/types/portfolio";
@@ -50,7 +50,7 @@ export function CinematicContactScene({
             <p className="cinematic-contact-kicker">Tell me what you want to make possible</p>
             <h2>{data.title || "Have a project in mind?"}</h2>
             <p className="cinematic-contact-description">{data.description || "Tell me what you are working on and where you want to take it."}</p>
-            {data.email && <a className="cinematic-contact-email" href={`mailto:${data.email}`}><Mail size={16} />{data.email}<ArrowUpRight size={17} /></a>}
+            {data.email && <a className="cinematic-contact-email" href={`mailto:${data.email}`}><Mail size={16} />{data.email}</a>}
             {contactNumbers && contactNumbers.length > 0 && <div className="cinematic-contact-numbers"><ContactNumbersDisplay contactNumbers={contactNumbers} /></div>}
           </motion.div>
           <motion.div className="cinematic-contact-form-wrap" {...reveal} transition={reduceMotion ? undefined : { ...reveal.transition, delay: 0.12 }}>

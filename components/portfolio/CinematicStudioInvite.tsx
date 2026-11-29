@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { useRef } from "react";
 
 /** A scroll-pinned final shot introducing MACM Studio. */
@@ -50,7 +49,7 @@ export function CinematicStudioInvite({ chapter = "08", chapterCount = "08" }: {
             At macm.lk, design and development come together for businesses that need a clear, maintainable digital presence.
           </motion.p>
           <motion.div className="cinematic-studio-invite-action" style={{ opacity: copyOpacity, y: copyY }}>
-            <Link href="https://macm.lk" target="_blank" rel="noopener noreferrer">Explore MACM Studio <ArrowUpRight size={18} /></Link>
+            <Link href="https://macm.lk" target="_blank" rel="noopener noreferrer">Explore MACM Studio</Link>
             <span>Independent by design <i>—</i> Built to last</span>
           </motion.div>
         </motion.div>

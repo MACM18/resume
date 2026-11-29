@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LuArrowDownRight as ArrowDownRight, LuArrowLeft as ArrowLeft, LuArrowUpRight as ArrowUpRight, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
+import { LuArrowDownRight as ArrowDownRight, LuArrowLeft as ArrowLeft, LuExternalLink as ExternalLink, LuGithub as Github } from "react-icons/lu";
 import { GlassCard } from "@/components/GlassCard";
 import { Button } from "@/components/ui/button";
 import { projectImageUrl } from "@/lib/project-images";
@@ -56,7 +56,7 @@ export default function ProjectClient({ initialProject }: { initialProject: Proj
         technologies={project.tech || []}
       />
 
-      <footer id='ending' data-chapter='ending' className='cinematic-case-footer'><Link href='/#work'><ArrowLeft size={16} /> Back to all work</Link><Link href='/#contact'>Start a project <ArrowUpRight size={16} /></Link></footer>
+      <footer id='ending' data-chapter='ending' className='cinematic-case-footer'><Link href='/#work'><ArrowLeft size={16} /> Back to all work</Link><Link href='/#contact'>Start a project</Link></footer>
     </main>
   );
 }

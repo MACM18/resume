@@ -2768,3 +2768,26 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
   .cinematic-opening-resume{width:max-content}
   .contact-number-reveal-button,.contact-number-reveal-link{width:100%}
 }
+
+/* Keep the About copy editorial and readable while it moves with the story. */
+.cinematic-narrative-heading{top:22%;left:clamp(1.5rem,8vw,8rem);width:min(34vw,34rem);max-width:none}
+.cinematic-narrative-heading h2{max-width:9ch;font-size:clamp(2.8rem,5vw,5.25rem);line-height:.98;letter-spacing:-.045em!important;text-wrap:balance}
+.cinematic-narrative-beats{inset:18% clamp(1.5rem,9vw,9rem) 15% 47%;perspective:900px}
+.cinematic-narrative-beats article{max-width:100%;padding-left:clamp(1rem,2vw,2rem)}
+.cinematic-narrative-beats article>p{font-size:clamp(1.12rem,1.65vw,1.8rem);font-weight:400;line-height:1.52;letter-spacing:-.01em!important;text-wrap:pretty}
+.contact-number-confirm-dialog{width:min(calc(100vw - 2rem),29rem);max-height:min(84svh,42rem);overflow-y:auto;gap:0;padding:1.25rem;border:1px solid hsl(var(--primary)/.32);border-radius:1.1rem;background:linear-gradient(145deg,hsl(var(--background)/.98),hsl(var(--card)/.96));color:hsl(var(--foreground));box-shadow:0 28px 90px hsl(var(--background)/.72),0 0 48px hsl(var(--primary)/.14);backdrop-filter:blur(22px)}
+.contact-number-confirm-dialog>button{top:1rem;right:1rem;color:hsl(var(--foreground)/.72);opacity:1}
+.contact-number-confirm-dialog>button:hover{color:hsl(var(--foreground));background:hsl(var(--primary)/.12)}
+.contact-number-confirm-card{padding:.4rem .25rem .15rem}
+.contact-number-confirm-dialog [data-slot="dialog-description"]{color:hsl(var(--muted-foreground))}
+.contact-number-confirm-dialog [data-slot="dialog-title"]{padding-right:1.5rem}
+
+@media(max-width:767px){
+  .cinematic-narrative-heading{top:15%;left:1.35rem;width:auto;max-width:84vw}
+  .cinematic-narrative-heading h2{max-width:11ch;font-size:clamp(2.25rem,8vw,3.3rem);line-height:.98}
+  .cinematic-narrative-beats{inset:46% 1.35rem 15%}
+  .cinematic-narrative-beats article{padding-left:.9rem}
+  .cinematic-narrative-beats article>p{font-size:clamp(1.02rem,4.5vw,1.2rem);line-height:1.5}
+  .contact-number-confirm-dialog{padding:1rem;border-radius:1rem}
+  .contact-number-confirm-card{padding:.45rem .15rem .1rem}
+}

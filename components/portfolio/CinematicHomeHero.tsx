@@ -88,7 +88,7 @@ export function CinematicHomeHero({
             <div className="cinematic-opening-actions">
               <Link href="#work">Enter the work <ArrowDownRight size={18} /></Link>
               <Link href="#contact">Start a conversation <ArrowUpRight size={17} /></Link>
-              <Link className="cinematic-opening-resume" href="/resume/download"><Download size={17} /> Download résumé <ArrowUpRight size={15} /></Link>
+              <Link className="cinematic-opening-resume" href="/resume/download"><Download size={17} /> Download résumé</Link>
               <SaveContactButton
                 fullName={data.name}
                 email={data.callToAction.email}

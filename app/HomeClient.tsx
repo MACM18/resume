@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowUpRight as ArrowUpRight } from "react-icons/lu";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { CinematicProjectSequence } from "@/components/portfolio/CinematicProjectSequence";
@@ -46,7 +45,7 @@ function SelectedWork({ projects }: { projects: Project[] }) {
         <p className='cinematic-overline'><span>04</span> Selected work</p>
         <h2>The next chapter starts here.</h2>
         <p>New projects are taking shape. In the meantime, get in touch and tell me what you want to make possible.</p>
-          <Link href='/#contact'>Start a conversation <ArrowUpRight size={17} /></Link>
+          <Link href='/#contact'>Start a conversation</Link>
       </section>
     );
   }
@@ -136,9 +135,8 @@ export default function HomeClient({
             <a href='https://macm.lk' target='_blank' rel='noopener noreferrer' className='cinematic-site-footer-brand'>
               <Image src='https://cdn.macm.dev/macm-icon.webp' alt='' width={42} height={42} className='rounded' />
               <span><b>MACM</b><small>Independent digital practice · Sri Lanka</small></span>
-              <ArrowUpRight size={16} aria-hidden='true' />
             </a>
-            <a className='cinematic-site-footer-top' href='#intro'>Back to first light <ArrowUpRight size={15} aria-hidden='true' /></a>
+            <a className='cinematic-site-footer-top' href='#intro'>Back to first light</a>
           </div>
           <div className='cinematic-site-footer-meta'>
             <span>© {new Date().getFullYear()} {homePageData.name}</span>
