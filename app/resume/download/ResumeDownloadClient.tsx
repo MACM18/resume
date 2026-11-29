@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { LuDownload as Download, LuFileText as FileText } from "react-icons/lu";
 import type { Profile, Resume } from "@/types/portfolio";
 
@@ -14,7 +15,11 @@ export default function ResumeDownloadClient({
 
   return (
     <main className="portfolio-page resume-download-page min-h-[100svh] px-6 pb-16 pt-32 text-foreground sm:px-10 sm:pt-36 lg:px-16">
-      <div className="mx-auto flex min-h-[calc(100svh-12rem)] w-full max-w-6xl flex-col justify-center">
+      <div className="resume-download-atmosphere" aria-hidden="true">
+        <Image src="/images/resume-page-atmosphere-v1.webp" alt="" fill priority sizes="100vw" quality={72} draggable={false} />
+        <div className="resume-download-atmosphere-shade" />
+      </div>
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-12rem)] w-full max-w-6xl flex-col justify-center">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(19rem,.78fr)_minmax(0,1.22fr)] lg:gap-14">
           <header className="max-w-3xl">
             <p className="cinematic-overline"><span>RÉSUMÉ</span> / {name}</p>

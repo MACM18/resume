@@ -2763,3 +2763,6 @@ html:has(.cinematic-chapter-rail){scroll-behavior:smooth}
 
 /* The résumé route uses the shared portfolio canvas and leaves room for the shared route index. */
 .resume-download-page{position:relative;min-height:100svh;overflow:visible;background:transparent;color:inherit;padding:0}
+.resume-download-atmosphere{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+.resume-download-atmosphere img{object-fit:cover;object-position:center 55%;opacity:.72}
+.resume-download-atmosphere-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,14,.7),rgba(5,8,14,.3) 58%,rgba(5,8,14,.22)),linear-gradient(0deg,rgba(5,8,14,.55),transparent 46%,rgba(5,8,14,.45))}
