@@ -102,7 +102,13 @@ export function CinematicHomeHero({
                   const Icon = getDynamicIcon(social.icon);
                   if (!Icon) return null;
                   return (
-                    <a key={`${social.platform}-${social.href}`} href={social.href} target="_blank" rel="noopener noreferrer">
+                    <a
+                      key={`${social.platform}-${social.href}`}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${social.display_label || social.platform} (opens in a new tab)`}
+                    >
                       <Icon aria-hidden="true" />
                       <span>{social.display_label || social.platform}</span>
                     </a>
