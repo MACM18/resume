@@ -59,7 +59,13 @@ export function CinematicChapterRail({ chapters = homeChapters }: { chapters?: r
       }
       const section = sections[index];
       const bounds = section.getBoundingClientRect();
-      const localProgress = Math.max(0, Math.min(1, (marker - bounds.top) / Math.max(bounds.height, 1)));
+      let localProgress = Math.max(0, Math.min(1, (marker - bounds.top) / Math.max(bounds.height, 1)));
+      // The work chapter can be many screens tall. Let its thread advance a
+      // little, then hold it until the next chapter begins instead of drawing
+      // nearly the entire rail while someone browses the projects.
+      if (section.id === "work" && bounds.height > window.innerHeight * 2) {
+        localProgress = Math.min(localProgress, 0.25);
+      }
       setActive(section.id);
       // Advance one chapter segment at a time. Tall pinned scenes therefore
       // cannot draw the rail through several chapters while they are active.

@@ -2,8 +2,6 @@ import { headers } from "next/headers";
 import { getEffectiveDomain } from "@/lib/utils";
 import { getProfileDataServer } from "@/lib/profile.server";
 import { getActiveResumeServer } from "@/lib/resumes.server";
-import { getProjectsServer } from "@/lib/projects.server";
-import { getVisibleWorkExperiencesServer } from "@/lib/work-experiences.server";
 import { DomainNotClaimed } from "@/components/DomainNotClaimed";
 import ResumeDownloadClient from "./ResumeDownloadClient";
 
@@ -18,11 +16,9 @@ export default async function ResumeDownloadPage() {
 
   // Render the saved résumé bundle directly; PDF generation happens after
   // owner data changes and never during a public page view.
-  const [profileData, resume, projects, workHistory] = await Promise.all([
+  const [profileData, resume] = await Promise.all([
     getProfileDataServer(domain),
     getActiveResumeServer(domain),
-    getProjectsServer(domain),
-    getVisibleWorkExperiencesServer(domain),
   ]);
 
   if (!profileData) {
@@ -33,8 +29,6 @@ export default async function ResumeDownloadPage() {
     <ResumeDownloadClient
       initialProfile={profileData}
       initialResume={resume}
-      initialProjects={projects}
-      initialWork={workHistory}
     />
   );
 }
