@@ -2684,22 +2684,7 @@ html[data-site-mode="light"] .cinematic-artwork{mix-blend-mode:multiply;filter:s
 }
 
 @media(max-width:767px){
-  .cinematic-chapter-rail{
-    top:auto;right:4.4rem;bottom:calc(env(safe-area-inset-bottom) + .7rem);left:.8rem;display:grid;width:auto;height:4.1rem;min-height:0;grid-template-columns:repeat(var(--chapter-count),minmax(0,1fr));grid-template-rows:1.7rem 1.2rem;align-items:center;justify-content:stretch;gap:0;padding:.35rem .65rem .4rem;border:1px solid rgba(187,212,244,.2);border-radius:1rem;background:linear-gradient(145deg,rgba(13,20,31,.94),rgba(5,9,16,.91));box-shadow:0 14px 42px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(20px);transform:none
-  }
-  .cinematic-chapter-mobile-current{position:relative;z-index:2;display:flex;grid-column:1/-1;grid-row:1;align-items:center;gap:.55rem;min-width:0;color:#eef5ff;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
-  .cinematic-chapter-mobile-current>span{color:#93c5ff;font-size:.56rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .cinematic-chapter-mobile-current i{padding-inline:.12rem;color:rgba(221,235,252,.42);font-style:normal}
-  .cinematic-chapter-mobile-current strong{overflow:hidden;font-size:.65rem;font-weight:650;letter-spacing:.13em;text-overflow:ellipsis;white-space:nowrap}
-  .cinematic-chapter-thread--vertical{display:none}
-  .cinematic-chapter-thread--horizontal{top:auto;right:.7rem;bottom:1.08rem;left:.7rem;display:block;width:auto;height:.75rem}
-  .cinematic-chapter-link{z-index:2;display:grid;flex:initial;min-width:0;min-height:0;grid-column:auto;grid-row:2;grid-template-columns:1fr;justify-items:center;align-self:stretch;gap:0;padding:0}
-  .cinematic-chapter-number,.cinematic-chapter-label{display:none!important}
-  .cinematic-chapter-node{width:.4rem;height:.4rem;border-color:rgba(176,204,240,.56);background:#080e18;box-shadow:0 0 0 3px rgba(7,11,18,.88)}
-  .cinematic-chapter-link[aria-current="location"] .cinematic-chapter-node{transform:scale(1.15);border-color:#e4f2ff;background:#75b8ff;box-shadow:0 0 0 4px rgba(103,172,255,.2),0 0 13px rgba(87,163,255,.9)}
-  .cinematic-chapter-link[aria-current="location"] .cinematic-chapter-label{transform:none}
-  .cinematic-chapter-rail[data-active-chapter="contact"]{display:none}
-  body:has(.cinematic-chapter-rail[data-active-chapter="contact"]) .cinematic-back-to-top{display:none}
+  .cinematic-chapter-rail{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
