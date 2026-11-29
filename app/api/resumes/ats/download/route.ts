@@ -9,6 +9,7 @@ export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
   const format = request.nextUrl.searchParams.get("format") === "original" ? "original" : "ats";
+  const inline = request.nextUrl.searchParams.get("view") === "1";
   const activeFiles = await getActiveAtsResumeFile();
   const rawPath = format === "original" ? activeFiles?.originalPdfPath : activeFiles?.atsPdfPath;
   const path = rawPath ? extractStoragePath(rawPath) : null;
@@ -25,7 +26,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(new Uint8Array(file), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${format === "original" ? "MACM-Resume-Original" : "MACM-Resume-ATS"}.pdf"`,
+        "Content-Disposition": `${inline ? "inline" : "attachment"}; filename="${format === "original" ? "MACM-Resume-Original" : "MACM-Resume-ATS"}.pdf"`,
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
       },

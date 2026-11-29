@@ -10,19 +10,41 @@ export default function ResumeDownloadClient({
   initialResume: Resume | null;
 }) {
   const name = initialProfile.full_name || "MACM";
+  const previewFormat = initialResume?.ats_pdf_url ? "ats" : initialResume?.resume_url ? "original" : null;
 
   return (
     <main className="portfolio-page resume-download-page min-h-[100svh] px-6 pb-16 pt-32 text-foreground sm:px-10 sm:pt-36 lg:px-16">
       <div className="mx-auto flex min-h-[calc(100svh-12rem)] w-full max-w-6xl flex-col justify-center">
-        <header className="max-w-3xl">
-          <p className="cinematic-overline"><span>RÉSUMÉ</span> / {name}</p>
-          <h1 className="mt-6 max-w-[13ch] text-[clamp(2.8rem,7vw,6.5rem)] font-medium leading-[.94] tracking-[-.065em]">
-            Experience, clearly on paper.
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-foreground/65 sm:text-lg sm:leading-8">
-            Download a concise overview of my experience, skills, and selected work.
-          </p>
-        </header>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(19rem,.78fr)_minmax(0,1.22fr)] lg:gap-14">
+          <header className="max-w-3xl">
+            <p className="cinematic-overline"><span>RÉSUMÉ</span> / {name}</p>
+            <h1 className="mt-6 max-w-[13ch] text-[clamp(2.8rem,7vw,6.5rem)] font-medium leading-[.94] tracking-[-.065em]">
+              Experience, clearly on paper.
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-foreground/65 sm:text-lg sm:leading-8">
+              Download a concise overview of my experience, skills, and selected work.
+            </p>
+          </header>
+
+          <section className="resume-download-preview min-w-0" aria-label="Résumé preview">
+            <div className="mb-3 flex items-center justify-between gap-4 border-b border-foreground/15 pb-3">
+              <p className="text-xs font-semibold uppercase tracking-[.18em] text-foreground/65">Document preview</p>
+              <span className="text-[.65rem] uppercase tracking-[.14em] text-foreground/40">{previewFormat === "ats" ? "ATS PDF" : previewFormat === "original" ? "Original PDF" : "Preview unavailable"}</span>
+            </div>
+            {previewFormat ? (
+              <iframe
+                className="h-[58svh] min-h-[25rem] w-full border border-foreground/15 bg-white lg:h-[min(65svh,46rem)]"
+                src={`/api/resumes/ats/download?format=${previewFormat}&view=1#toolbar=0&navpanes=0`}
+                title={`${name} résumé PDF preview`}
+                loading="lazy"
+              />
+            ) : (
+              <div className="grid min-h-[25rem] place-items-center border border-foreground/15 bg-foreground/[.025] px-6 text-center">
+                <p className="max-w-sm text-sm leading-6 text-foreground/55">A résumé PDF preview will appear here once a document is available.</p>
+              </div>
+            )}
+          </section>
+        </div>
 
         {initialResume ? (
           <section className="mt-12 grid max-w-5xl border-y border-foreground/15 md:grid-cols-2" aria-label="Résumé downloads">
